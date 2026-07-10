@@ -49,7 +49,6 @@ export type ResourcePlanMinAggregateOutputType = {
   mitarbeiterId: string | null
   costCenter: string | null
   planningDate: Date | null
-  epicId: string | null
   sprintId: string | null
   piId: string | null
   calculatedCosts: runtime.Decimal | null
@@ -72,7 +71,6 @@ export type ResourcePlanMaxAggregateOutputType = {
   mitarbeiterId: string | null
   costCenter: string | null
   planningDate: Date | null
-  epicId: string | null
   sprintId: string | null
   piId: string | null
   calculatedCosts: runtime.Decimal | null
@@ -95,7 +93,6 @@ export type ResourcePlanCountAggregateOutputType = {
   mitarbeiterId: number
   costCenter: number
   planningDate: number
-  epicId: number
   sprintId: number
   piId: number
   calculatedCosts: number
@@ -130,7 +127,6 @@ export type ResourcePlanMinAggregateInputType = {
   mitarbeiterId?: true
   costCenter?: true
   planningDate?: true
-  epicId?: true
   sprintId?: true
   piId?: true
   calculatedCosts?: true
@@ -153,7 +149,6 @@ export type ResourcePlanMaxAggregateInputType = {
   mitarbeiterId?: true
   costCenter?: true
   planningDate?: true
-  epicId?: true
   sprintId?: true
   piId?: true
   calculatedCosts?: true
@@ -176,7 +171,6 @@ export type ResourcePlanCountAggregateInputType = {
   mitarbeiterId?: true
   costCenter?: true
   planningDate?: true
-  epicId?: true
   sprintId?: true
   piId?: true
   calculatedCosts?: true
@@ -286,7 +280,6 @@ export type ResourcePlanGroupByOutputType = {
   mitarbeiterId: string | null
   costCenter: string | null
   planningDate: Date | null
-  epicId: string | null
   sprintId: string | null
   piId: string | null
   calculatedCosts: runtime.Decimal | null
@@ -326,13 +319,12 @@ export type ResourcePlanWhereInput = {
   teamId?: Prisma.UuidFilter<"ResourcePlan"> | string
   roleId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costRateId?: Prisma.UuidFilter<"ResourcePlan"> | string
-  utilizationPercentage?: Prisma.IntNullableFilter<"ResourcePlan"> | number | null
+  utilizationPercentage?: Prisma.FloatNullableFilter<"ResourcePlan"> | number | null
   planningLevel?: Prisma.StringFilter<"ResourcePlan"> | string
   fteType?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   mitarbeiterId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costCenter?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   planningDate?: Prisma.DateTimeNullableFilter<"ResourcePlan"> | Date | string | null
-  epicId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   sprintId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   piId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ResourcePlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -346,7 +338,6 @@ export type ResourcePlanWhereInput = {
   role?: Prisma.XOR<Prisma.RoleNullableScalarRelationFilter, Prisma.RoleWhereInput> | null
   costRate?: Prisma.XOR<Prisma.CostRateScalarRelationFilter, Prisma.CostRateWhereInput>
   mitarbeiter?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
-  epic?: Prisma.XOR<Prisma.EpicNullableScalarRelationFilter, Prisma.EpicWhereInput> | null
   sprint?: Prisma.XOR<Prisma.SprintNullableScalarRelationFilter, Prisma.SprintWhereInput> | null
   programIncrement?: Prisma.XOR<Prisma.ProgramIncrementNullableScalarRelationFilter, Prisma.ProgramIncrementWhereInput> | null
   baseline?: Prisma.XOR<Prisma.BaselineNullableScalarRelationFilter, Prisma.BaselineWhereInput> | null
@@ -365,7 +356,6 @@ export type ResourcePlanOrderByWithRelationInput = {
   mitarbeiterId?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenter?: Prisma.SortOrderInput | Prisma.SortOrder
   planningDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  epicId?: Prisma.SortOrderInput | Prisma.SortOrder
   sprintId?: Prisma.SortOrderInput | Prisma.SortOrder
   piId?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -379,7 +369,6 @@ export type ResourcePlanOrderByWithRelationInput = {
   role?: Prisma.RoleOrderByWithRelationInput
   costRate?: Prisma.CostRateOrderByWithRelationInput
   mitarbeiter?: Prisma.MitarbeiterOrderByWithRelationInput
-  epic?: Prisma.EpicOrderByWithRelationInput
   sprint?: Prisma.SprintOrderByWithRelationInput
   programIncrement?: Prisma.ProgramIncrementOrderByWithRelationInput
   baseline?: Prisma.BaselineOrderByWithRelationInput
@@ -395,13 +384,12 @@ export type ResourcePlanWhereUniqueInput = Prisma.AtLeast<{
   teamId?: Prisma.UuidFilter<"ResourcePlan"> | string
   roleId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costRateId?: Prisma.UuidFilter<"ResourcePlan"> | string
-  utilizationPercentage?: Prisma.IntNullableFilter<"ResourcePlan"> | number | null
+  utilizationPercentage?: Prisma.FloatNullableFilter<"ResourcePlan"> | number | null
   planningLevel?: Prisma.StringFilter<"ResourcePlan"> | string
   fteType?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   mitarbeiterId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costCenter?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   planningDate?: Prisma.DateTimeNullableFilter<"ResourcePlan"> | Date | string | null
-  epicId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   sprintId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   piId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ResourcePlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -415,7 +403,6 @@ export type ResourcePlanWhereUniqueInput = Prisma.AtLeast<{
   role?: Prisma.XOR<Prisma.RoleNullableScalarRelationFilter, Prisma.RoleWhereInput> | null
   costRate?: Prisma.XOR<Prisma.CostRateScalarRelationFilter, Prisma.CostRateWhereInput>
   mitarbeiter?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
-  epic?: Prisma.XOR<Prisma.EpicNullableScalarRelationFilter, Prisma.EpicWhereInput> | null
   sprint?: Prisma.XOR<Prisma.SprintNullableScalarRelationFilter, Prisma.SprintWhereInput> | null
   programIncrement?: Prisma.XOR<Prisma.ProgramIncrementNullableScalarRelationFilter, Prisma.ProgramIncrementWhereInput> | null
   baseline?: Prisma.XOR<Prisma.BaselineNullableScalarRelationFilter, Prisma.BaselineWhereInput> | null
@@ -434,7 +421,6 @@ export type ResourcePlanOrderByWithAggregationInput = {
   mitarbeiterId?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenter?: Prisma.SortOrderInput | Prisma.SortOrder
   planningDate?: Prisma.SortOrderInput | Prisma.SortOrder
-  epicId?: Prisma.SortOrderInput | Prisma.SortOrder
   sprintId?: Prisma.SortOrderInput | Prisma.SortOrder
   piId?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -459,13 +445,12 @@ export type ResourcePlanScalarWhereWithAggregatesInput = {
   teamId?: Prisma.UuidWithAggregatesFilter<"ResourcePlan"> | string
   roleId?: Prisma.UuidNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   costRateId?: Prisma.UuidWithAggregatesFilter<"ResourcePlan"> | string
-  utilizationPercentage?: Prisma.IntNullableWithAggregatesFilter<"ResourcePlan"> | number | null
+  utilizationPercentage?: Prisma.FloatNullableWithAggregatesFilter<"ResourcePlan"> | number | null
   planningLevel?: Prisma.StringWithAggregatesFilter<"ResourcePlan"> | string
   fteType?: Prisma.StringNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   mitarbeiterId?: Prisma.UuidNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   costCenter?: Prisma.StringNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   planningDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ResourcePlan"> | Date | string | null
-  epicId?: Prisma.UuidNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   sprintId?: Prisma.UuidNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   piId?: Prisma.UuidNullableWithAggregatesFilter<"ResourcePlan"> | string | null
   calculatedCosts?: Prisma.DecimalNullableWithAggregatesFilter<"ResourcePlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -492,7 +477,6 @@ export type ResourcePlanCreateInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -511,7 +495,6 @@ export type ResourcePlanUncheckedCreateInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -523,7 +506,7 @@ export type ResourcePlanUncheckedCreateInput = {
 
 export type ResourcePlanUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -538,7 +521,6 @@ export type ResourcePlanUpdateInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -551,13 +533,12 @@ export type ResourcePlanUncheckedUpdateInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -580,7 +561,6 @@ export type ResourcePlanCreateManyInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -592,7 +572,7 @@ export type ResourcePlanCreateManyInput = {
 
 export type ResourcePlanUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -610,13 +590,12 @@ export type ResourcePlanUncheckedUpdateManyInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -649,7 +628,6 @@ export type ResourcePlanCountOrderByAggregateInput = {
   mitarbeiterId?: Prisma.SortOrder
   costCenter?: Prisma.SortOrder
   planningDate?: Prisma.SortOrder
-  epicId?: Prisma.SortOrder
   sprintId?: Prisma.SortOrder
   piId?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
@@ -677,7 +655,6 @@ export type ResourcePlanMaxOrderByAggregateInput = {
   mitarbeiterId?: Prisma.SortOrder
   costCenter?: Prisma.SortOrder
   planningDate?: Prisma.SortOrder
-  epicId?: Prisma.SortOrder
   sprintId?: Prisma.SortOrder
   piId?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
@@ -700,7 +677,6 @@ export type ResourcePlanMinOrderByAggregateInput = {
   mitarbeiterId?: Prisma.SortOrder
   costCenter?: Prisma.SortOrder
   planningDate?: Prisma.SortOrder
-  epicId?: Prisma.SortOrder
   sprintId?: Prisma.SortOrder
   piId?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
@@ -925,48 +901,6 @@ export type ResourcePlanUncheckedUpdateManyWithoutCostRateNestedInput = {
   deleteMany?: Prisma.ResourcePlanScalarWhereInput | Prisma.ResourcePlanScalarWhereInput[]
 }
 
-export type ResourcePlanCreateNestedManyWithoutEpicInput = {
-  create?: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput> | Prisma.ResourcePlanCreateWithoutEpicInput[] | Prisma.ResourcePlanUncheckedCreateWithoutEpicInput[]
-  connectOrCreate?: Prisma.ResourcePlanCreateOrConnectWithoutEpicInput | Prisma.ResourcePlanCreateOrConnectWithoutEpicInput[]
-  createMany?: Prisma.ResourcePlanCreateManyEpicInputEnvelope
-  connect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-}
-
-export type ResourcePlanUncheckedCreateNestedManyWithoutEpicInput = {
-  create?: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput> | Prisma.ResourcePlanCreateWithoutEpicInput[] | Prisma.ResourcePlanUncheckedCreateWithoutEpicInput[]
-  connectOrCreate?: Prisma.ResourcePlanCreateOrConnectWithoutEpicInput | Prisma.ResourcePlanCreateOrConnectWithoutEpicInput[]
-  createMany?: Prisma.ResourcePlanCreateManyEpicInputEnvelope
-  connect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-}
-
-export type ResourcePlanUpdateManyWithoutEpicNestedInput = {
-  create?: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput> | Prisma.ResourcePlanCreateWithoutEpicInput[] | Prisma.ResourcePlanUncheckedCreateWithoutEpicInput[]
-  connectOrCreate?: Prisma.ResourcePlanCreateOrConnectWithoutEpicInput | Prisma.ResourcePlanCreateOrConnectWithoutEpicInput[]
-  upsert?: Prisma.ResourcePlanUpsertWithWhereUniqueWithoutEpicInput | Prisma.ResourcePlanUpsertWithWhereUniqueWithoutEpicInput[]
-  createMany?: Prisma.ResourcePlanCreateManyEpicInputEnvelope
-  set?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  disconnect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  delete?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  connect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  update?: Prisma.ResourcePlanUpdateWithWhereUniqueWithoutEpicInput | Prisma.ResourcePlanUpdateWithWhereUniqueWithoutEpicInput[]
-  updateMany?: Prisma.ResourcePlanUpdateManyWithWhereWithoutEpicInput | Prisma.ResourcePlanUpdateManyWithWhereWithoutEpicInput[]
-  deleteMany?: Prisma.ResourcePlanScalarWhereInput | Prisma.ResourcePlanScalarWhereInput[]
-}
-
-export type ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput = {
-  create?: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput> | Prisma.ResourcePlanCreateWithoutEpicInput[] | Prisma.ResourcePlanUncheckedCreateWithoutEpicInput[]
-  connectOrCreate?: Prisma.ResourcePlanCreateOrConnectWithoutEpicInput | Prisma.ResourcePlanCreateOrConnectWithoutEpicInput[]
-  upsert?: Prisma.ResourcePlanUpsertWithWhereUniqueWithoutEpicInput | Prisma.ResourcePlanUpsertWithWhereUniqueWithoutEpicInput[]
-  createMany?: Prisma.ResourcePlanCreateManyEpicInputEnvelope
-  set?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  disconnect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  delete?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  connect?: Prisma.ResourcePlanWhereUniqueInput | Prisma.ResourcePlanWhereUniqueInput[]
-  update?: Prisma.ResourcePlanUpdateWithWhereUniqueWithoutEpicInput | Prisma.ResourcePlanUpdateWithWhereUniqueWithoutEpicInput[]
-  updateMany?: Prisma.ResourcePlanUpdateManyWithWhereWithoutEpicInput | Prisma.ResourcePlanUpdateManyWithWhereWithoutEpicInput[]
-  deleteMany?: Prisma.ResourcePlanScalarWhereInput | Prisma.ResourcePlanScalarWhereInput[]
-}
-
 export type ResourcePlanCreateNestedManyWithoutProgramIncrementInput = {
   create?: Prisma.XOR<Prisma.ResourcePlanCreateWithoutProgramIncrementInput, Prisma.ResourcePlanUncheckedCreateWithoutProgramIncrementInput> | Prisma.ResourcePlanCreateWithoutProgramIncrementInput[] | Prisma.ResourcePlanUncheckedCreateWithoutProgramIncrementInput[]
   connectOrCreate?: Prisma.ResourcePlanCreateOrConnectWithoutProgramIncrementInput | Prisma.ResourcePlanCreateOrConnectWithoutProgramIncrementInput[]
@@ -1049,6 +983,14 @@ export type ResourcePlanUncheckedUpdateManyWithoutSprintNestedInput = {
   update?: Prisma.ResourcePlanUpdateWithWhereUniqueWithoutSprintInput | Prisma.ResourcePlanUpdateWithWhereUniqueWithoutSprintInput[]
   updateMany?: Prisma.ResourcePlanUpdateManyWithWhereWithoutSprintInput | Prisma.ResourcePlanUpdateManyWithWhereWithoutSprintInput[]
   deleteMany?: Prisma.ResourcePlanScalarWhereInput | Prisma.ResourcePlanScalarWhereInput[]
+}
+
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type ResourcePlanCreateNestedManyWithoutMitarbeiterInput = {
@@ -1151,7 +1093,6 @@ export type ResourcePlanCreateWithoutProgramInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1169,7 +1110,6 @@ export type ResourcePlanUncheckedCreateWithoutProgramInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1215,13 +1155,12 @@ export type ResourcePlanScalarWhereInput = {
   teamId?: Prisma.UuidFilter<"ResourcePlan"> | string
   roleId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costRateId?: Prisma.UuidFilter<"ResourcePlan"> | string
-  utilizationPercentage?: Prisma.IntNullableFilter<"ResourcePlan"> | number | null
+  utilizationPercentage?: Prisma.FloatNullableFilter<"ResourcePlan"> | number | null
   planningLevel?: Prisma.StringFilter<"ResourcePlan"> | string
   fteType?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   mitarbeiterId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   costCenter?: Prisma.StringNullableFilter<"ResourcePlan"> | string | null
   planningDate?: Prisma.DateTimeNullableFilter<"ResourcePlan"> | Date | string | null
-  epicId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   sprintId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   piId?: Prisma.UuidNullableFilter<"ResourcePlan"> | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ResourcePlan"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1247,7 +1186,6 @@ export type ResourcePlanCreateWithoutProjectInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1265,7 +1203,6 @@ export type ResourcePlanUncheckedCreateWithoutProjectInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1317,7 +1254,6 @@ export type ResourcePlanCreateWithoutTeamInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1335,7 +1271,6 @@ export type ResourcePlanUncheckedCreateWithoutTeamInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1387,7 +1322,6 @@ export type ResourcePlanCreateWithoutRoleInput = {
   team: Prisma.TeamCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1405,7 +1339,6 @@ export type ResourcePlanUncheckedCreateWithoutRoleInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1457,7 +1390,6 @@ export type ResourcePlanCreateWithoutCostRateInput = {
   team: Prisma.TeamCreateNestedOneWithoutResourcePlansInput
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1475,7 +1407,6 @@ export type ResourcePlanUncheckedCreateWithoutCostRateInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1511,76 +1442,6 @@ export type ResourcePlanUpdateManyWithWhereWithoutCostRateInput = {
   data: Prisma.XOR<Prisma.ResourcePlanUpdateManyMutationInput, Prisma.ResourcePlanUncheckedUpdateManyWithoutCostRateInput>
 }
 
-export type ResourcePlanCreateWithoutEpicInput = {
-  id?: string
-  utilizationPercentage?: number | null
-  planningLevel?: string
-  fteType?: string | null
-  costCenter?: string | null
-  planningDate?: Date | string | null
-  calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isActive?: boolean
-  createdDate?: Date | string
-  updatedDate?: Date | string
-  program: Prisma.ProgramCreateNestedOneWithoutResourcePlansInput
-  project?: Prisma.ProjectCreateNestedOneWithoutResourcePlansInput
-  team: Prisma.TeamCreateNestedOneWithoutResourcePlansInput
-  role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
-  costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
-  mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
-  programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
-  baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
-}
-
-export type ResourcePlanUncheckedCreateWithoutEpicInput = {
-  id?: string
-  programId: string
-  projectId?: string | null
-  teamId: string
-  roleId?: string | null
-  costRateId: string
-  utilizationPercentage?: number | null
-  planningLevel?: string
-  fteType?: string | null
-  mitarbeiterId?: string | null
-  costCenter?: string | null
-  planningDate?: Date | string | null
-  sprintId?: string | null
-  piId?: string | null
-  calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  baselineId?: string | null
-  isActive?: boolean
-  createdDate?: Date | string
-  updatedDate?: Date | string
-}
-
-export type ResourcePlanCreateOrConnectWithoutEpicInput = {
-  where: Prisma.ResourcePlanWhereUniqueInput
-  create: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput>
-}
-
-export type ResourcePlanCreateManyEpicInputEnvelope = {
-  data: Prisma.ResourcePlanCreateManyEpicInput | Prisma.ResourcePlanCreateManyEpicInput[]
-  skipDuplicates?: boolean
-}
-
-export type ResourcePlanUpsertWithWhereUniqueWithoutEpicInput = {
-  where: Prisma.ResourcePlanWhereUniqueInput
-  update: Prisma.XOR<Prisma.ResourcePlanUpdateWithoutEpicInput, Prisma.ResourcePlanUncheckedUpdateWithoutEpicInput>
-  create: Prisma.XOR<Prisma.ResourcePlanCreateWithoutEpicInput, Prisma.ResourcePlanUncheckedCreateWithoutEpicInput>
-}
-
-export type ResourcePlanUpdateWithWhereUniqueWithoutEpicInput = {
-  where: Prisma.ResourcePlanWhereUniqueInput
-  data: Prisma.XOR<Prisma.ResourcePlanUpdateWithoutEpicInput, Prisma.ResourcePlanUncheckedUpdateWithoutEpicInput>
-}
-
-export type ResourcePlanUpdateManyWithWhereWithoutEpicInput = {
-  where: Prisma.ResourcePlanScalarWhereInput
-  data: Prisma.XOR<Prisma.ResourcePlanUpdateManyMutationInput, Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicInput>
-}
-
 export type ResourcePlanCreateWithoutProgramIncrementInput = {
   id?: string
   utilizationPercentage?: number | null
@@ -1598,7 +1459,6 @@ export type ResourcePlanCreateWithoutProgramIncrementInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
 }
@@ -1616,7 +1476,6 @@ export type ResourcePlanUncheckedCreateWithoutProgramIncrementInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: string | null
@@ -1668,7 +1527,6 @@ export type ResourcePlanCreateWithoutSprintInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
 }
@@ -1686,7 +1544,6 @@ export type ResourcePlanUncheckedCreateWithoutSprintInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: string | null
@@ -1737,7 +1594,6 @@ export type ResourcePlanCreateWithoutMitarbeiterInput = {
   team: Prisma.TeamCreateNestedOneWithoutResourcePlansInput
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
   baseline?: Prisma.BaselineCreateNestedOneWithoutResourcePlansInput
@@ -1755,7 +1611,6 @@ export type ResourcePlanUncheckedCreateWithoutMitarbeiterInput = {
   fteType?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1808,7 +1663,6 @@ export type ResourcePlanCreateWithoutBaselineInput = {
   role?: Prisma.RoleCreateNestedOneWithoutResourcePlansInput
   costRate: Prisma.CostRateCreateNestedOneWithoutResourcePlansInput
   mitarbeiter?: Prisma.MitarbeiterCreateNestedOneWithoutResourcePlansInput
-  epic?: Prisma.EpicCreateNestedOneWithoutResourcePlansInput
   sprint?: Prisma.SprintCreateNestedOneWithoutResourcePlansInput
   programIncrement?: Prisma.ProgramIncrementCreateNestedOneWithoutResourcePlansInput
 }
@@ -1826,7 +1680,6 @@ export type ResourcePlanUncheckedCreateWithoutBaselineInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1873,7 +1726,6 @@ export type ResourcePlanCreateManyProgramInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1885,7 +1737,7 @@ export type ResourcePlanCreateManyProgramInput = {
 
 export type ResourcePlanUpdateWithoutProgramInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1899,7 +1751,6 @@ export type ResourcePlanUpdateWithoutProgramInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -1911,13 +1762,12 @@ export type ResourcePlanUncheckedUpdateWithoutProgramInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1933,13 +1783,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutProgramInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1961,7 +1810,6 @@ export type ResourcePlanCreateManyProjectInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -1973,7 +1821,7 @@ export type ResourcePlanCreateManyProjectInput = {
 
 export type ResourcePlanUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1987,7 +1835,6 @@ export type ResourcePlanUpdateWithoutProjectInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -1999,13 +1846,12 @@ export type ResourcePlanUncheckedUpdateWithoutProjectInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2021,13 +1867,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutProjectInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2049,7 +1894,6 @@ export type ResourcePlanCreateManyTeamInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2061,7 +1905,7 @@ export type ResourcePlanCreateManyTeamInput = {
 
 export type ResourcePlanUpdateWithoutTeamInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2075,7 +1919,6 @@ export type ResourcePlanUpdateWithoutTeamInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -2087,13 +1930,12 @@ export type ResourcePlanUncheckedUpdateWithoutTeamInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2109,13 +1951,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutTeamInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2137,7 +1978,6 @@ export type ResourcePlanCreateManyRoleInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2149,7 +1989,7 @@ export type ResourcePlanCreateManyRoleInput = {
 
 export type ResourcePlanUpdateWithoutRoleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2163,7 +2003,6 @@ export type ResourcePlanUpdateWithoutRoleInput = {
   team?: Prisma.TeamUpdateOneRequiredWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -2175,13 +2014,12 @@ export type ResourcePlanUncheckedUpdateWithoutRoleInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2197,13 +2035,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutRoleInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2225,7 +2062,6 @@ export type ResourcePlanCreateManyCostRateInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2237,7 +2073,7 @@ export type ResourcePlanCreateManyCostRateInput = {
 
 export type ResourcePlanUpdateWithoutCostRateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2251,7 +2087,6 @@ export type ResourcePlanUpdateWithoutCostRateInput = {
   team?: Prisma.TeamUpdateOneRequiredWithoutResourcePlansNestedInput
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -2263,13 +2098,12 @@ export type ResourcePlanUncheckedUpdateWithoutCostRateInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2285,96 +2119,7 @@ export type ResourcePlanUncheckedUpdateManyWithoutCostRateInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
-  fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ResourcePlanCreateManyEpicInput = {
-  id?: string
-  programId: string
-  projectId?: string | null
-  teamId: string
-  roleId?: string | null
-  costRateId: string
-  utilizationPercentage?: number | null
-  planningLevel?: string
-  fteType?: string | null
-  mitarbeiterId?: string | null
-  costCenter?: string | null
-  planningDate?: Date | string | null
-  sprintId?: string | null
-  piId?: string | null
-  calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  baselineId?: string | null
-  isActive?: boolean
-  createdDate?: Date | string
-  updatedDate?: Date | string
-}
-
-export type ResourcePlanUpdateWithoutEpicInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
-  fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  program?: Prisma.ProgramUpdateOneRequiredWithoutResourcePlansNestedInput
-  project?: Prisma.ProjectUpdateOneWithoutResourcePlansNestedInput
-  team?: Prisma.TeamUpdateOneRequiredWithoutResourcePlansNestedInput
-  role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
-  costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
-  mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
-  programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
-  baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
-}
-
-export type ResourcePlanUncheckedUpdateWithoutEpicInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  programId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teamId?: Prisma.StringFieldUpdateOperationsInput | string
-  roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
-  fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ResourcePlanUncheckedUpdateManyWithoutEpicInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  programId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  teamId?: Prisma.StringFieldUpdateOperationsInput | string
-  roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2402,7 +2147,6 @@ export type ResourcePlanCreateManyProgramIncrementInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: string | null
@@ -2413,7 +2157,7 @@ export type ResourcePlanCreateManyProgramIncrementInput = {
 
 export type ResourcePlanUpdateWithoutProgramIncrementInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2428,7 +2172,6 @@ export type ResourcePlanUpdateWithoutProgramIncrementInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
 }
@@ -2440,13 +2183,12 @@ export type ResourcePlanUncheckedUpdateWithoutProgramIncrementInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2462,13 +2204,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutProgramIncrementInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2490,7 +2231,6 @@ export type ResourcePlanCreateManySprintInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: string | null
@@ -2501,7 +2241,7 @@ export type ResourcePlanCreateManySprintInput = {
 
 export type ResourcePlanUpdateWithoutSprintInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2516,7 +2256,6 @@ export type ResourcePlanUpdateWithoutSprintInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
 }
@@ -2528,13 +2267,12 @@ export type ResourcePlanUncheckedUpdateWithoutSprintInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2550,13 +2288,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutSprintInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2577,7 +2314,6 @@ export type ResourcePlanCreateManyMitarbeiterInput = {
   fteType?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2589,7 +2325,7 @@ export type ResourcePlanCreateManyMitarbeiterInput = {
 
 export type ResourcePlanUpdateWithoutMitarbeiterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2603,7 +2339,6 @@ export type ResourcePlanUpdateWithoutMitarbeiterInput = {
   team?: Prisma.TeamUpdateOneRequiredWithoutResourcePlansNestedInput
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
   baseline?: Prisma.BaselineUpdateOneWithoutResourcePlansNestedInput
@@ -2616,12 +2351,11 @@ export type ResourcePlanUncheckedUpdateWithoutMitarbeiterInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2638,12 +2372,11 @@ export type ResourcePlanUncheckedUpdateManyWithoutMitarbeiterInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2666,7 +2399,6 @@ export type ResourcePlanCreateManyBaselineInput = {
   mitarbeiterId?: string | null
   costCenter?: string | null
   planningDate?: Date | string | null
-  epicId?: string | null
   sprintId?: string | null
   piId?: string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2677,7 +2409,7 @@ export type ResourcePlanCreateManyBaselineInput = {
 
 export type ResourcePlanUpdateWithoutBaselineInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2692,7 +2424,6 @@ export type ResourcePlanUpdateWithoutBaselineInput = {
   role?: Prisma.RoleUpdateOneWithoutResourcePlansNestedInput
   costRate?: Prisma.CostRateUpdateOneRequiredWithoutResourcePlansNestedInput
   mitarbeiter?: Prisma.MitarbeiterUpdateOneWithoutResourcePlansNestedInput
-  epic?: Prisma.EpicUpdateOneWithoutResourcePlansNestedInput
   sprint?: Prisma.SprintUpdateOneWithoutResourcePlansNestedInput
   programIncrement?: Prisma.ProgramIncrementUpdateOneWithoutResourcePlansNestedInput
 }
@@ -2704,13 +2435,12 @@ export type ResourcePlanUncheckedUpdateWithoutBaselineInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2726,13 +2456,12 @@ export type ResourcePlanUncheckedUpdateManyWithoutBaselineInput = {
   teamId?: Prisma.StringFieldUpdateOperationsInput | string
   roleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costRateId?: Prisma.StringFieldUpdateOperationsInput | string
-  utilizationPercentage?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  utilizationPercentage?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   planningLevel?: Prisma.StringFieldUpdateOperationsInput | string
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mitarbeiterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   planningDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  epicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sprintId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   piId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
@@ -2756,7 +2485,6 @@ export type ResourcePlanSelect<ExtArgs extends runtime.Types.Extensions.Internal
   mitarbeiterId?: boolean
   costCenter?: boolean
   planningDate?: boolean
-  epicId?: boolean
   sprintId?: boolean
   piId?: boolean
   calculatedCosts?: boolean
@@ -2770,7 +2498,6 @@ export type ResourcePlanSelect<ExtArgs extends runtime.Types.Extensions.Internal
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2789,7 +2516,6 @@ export type ResourcePlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   mitarbeiterId?: boolean
   costCenter?: boolean
   planningDate?: boolean
-  epicId?: boolean
   sprintId?: boolean
   piId?: boolean
   calculatedCosts?: boolean
@@ -2803,7 +2529,6 @@ export type ResourcePlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2822,7 +2547,6 @@ export type ResourcePlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   mitarbeiterId?: boolean
   costCenter?: boolean
   planningDate?: boolean
-  epicId?: boolean
   sprintId?: boolean
   piId?: boolean
   calculatedCosts?: boolean
@@ -2836,7 +2560,6 @@ export type ResourcePlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2855,7 +2578,6 @@ export type ResourcePlanSelectScalar = {
   mitarbeiterId?: boolean
   costCenter?: boolean
   planningDate?: boolean
-  epicId?: boolean
   sprintId?: boolean
   piId?: boolean
   calculatedCosts?: boolean
@@ -2865,7 +2587,7 @@ export type ResourcePlanSelectScalar = {
   updatedDate?: boolean
 }
 
-export type ResourcePlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "teamId" | "roleId" | "costRateId" | "utilizationPercentage" | "planningLevel" | "fteType" | "mitarbeiterId" | "costCenter" | "planningDate" | "epicId" | "sprintId" | "piId" | "calculatedCosts" | "baselineId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["resourcePlan"]>
+export type ResourcePlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "teamId" | "roleId" | "costRateId" | "utilizationPercentage" | "planningLevel" | "fteType" | "mitarbeiterId" | "costCenter" | "planningDate" | "sprintId" | "piId" | "calculatedCosts" | "baselineId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["resourcePlan"]>
 export type ResourcePlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ResourcePlan$projectArgs<ExtArgs>
@@ -2873,7 +2595,6 @@ export type ResourcePlanInclude<ExtArgs extends runtime.Types.Extensions.Interna
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2885,7 +2606,6 @@ export type ResourcePlanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2897,7 +2617,6 @@ export type ResourcePlanIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
   role?: boolean | Prisma.ResourcePlan$roleArgs<ExtArgs>
   costRate?: boolean | Prisma.CostRateDefaultArgs<ExtArgs>
   mitarbeiter?: boolean | Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>
-  epic?: boolean | Prisma.ResourcePlan$epicArgs<ExtArgs>
   sprint?: boolean | Prisma.ResourcePlan$sprintArgs<ExtArgs>
   programIncrement?: boolean | Prisma.ResourcePlan$programIncrementArgs<ExtArgs>
   baseline?: boolean | Prisma.ResourcePlan$baselineArgs<ExtArgs>
@@ -2912,7 +2631,6 @@ export type $ResourcePlanPayload<ExtArgs extends runtime.Types.Extensions.Intern
     role: Prisma.$RolePayload<ExtArgs> | null
     costRate: Prisma.$CostRatePayload<ExtArgs>
     mitarbeiter: Prisma.$MitarbeiterPayload<ExtArgs> | null
-    epic: Prisma.$EpicPayload<ExtArgs> | null
     sprint: Prisma.$SprintPayload<ExtArgs> | null
     programIncrement: Prisma.$ProgramIncrementPayload<ExtArgs> | null
     baseline: Prisma.$BaselinePayload<ExtArgs> | null
@@ -2930,7 +2648,6 @@ export type $ResourcePlanPayload<ExtArgs extends runtime.Types.Extensions.Intern
     mitarbeiterId: string | null
     costCenter: string | null
     planningDate: Date | null
-    epicId: string | null
     sprintId: string | null
     piId: string | null
     calculatedCosts: runtime.Decimal | null
@@ -3338,7 +3055,6 @@ export interface Prisma__ResourcePlanClient<T, Null = never, ExtArgs extends run
   role<T extends Prisma.ResourcePlan$roleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$roleArgs<ExtArgs>>): Prisma.Prisma__RoleClient<runtime.Types.Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   costRate<T extends Prisma.CostRateDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostRateDefaultArgs<ExtArgs>>): Prisma.Prisma__CostRateClient<runtime.Types.Result.GetResult<Prisma.$CostRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   mitarbeiter<T extends Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$mitarbeiterArgs<ExtArgs>>): Prisma.Prisma__MitarbeiterClient<runtime.Types.Result.GetResult<Prisma.$MitarbeiterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  epic<T extends Prisma.ResourcePlan$epicArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$epicArgs<ExtArgs>>): Prisma.Prisma__EpicClient<runtime.Types.Result.GetResult<Prisma.$EpicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sprint<T extends Prisma.ResourcePlan$sprintArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$sprintArgs<ExtArgs>>): Prisma.Prisma__SprintClient<runtime.Types.Result.GetResult<Prisma.$SprintPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   programIncrement<T extends Prisma.ResourcePlan$programIncrementArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$programIncrementArgs<ExtArgs>>): Prisma.Prisma__ProgramIncrementClient<runtime.Types.Result.GetResult<Prisma.$ProgramIncrementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   baseline<T extends Prisma.ResourcePlan$baselineArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ResourcePlan$baselineArgs<ExtArgs>>): Prisma.Prisma__BaselineClient<runtime.Types.Result.GetResult<Prisma.$BaselinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -3377,13 +3093,12 @@ export interface ResourcePlanFieldRefs {
   readonly teamId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly roleId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly costRateId: Prisma.FieldRef<"ResourcePlan", 'String'>
-  readonly utilizationPercentage: Prisma.FieldRef<"ResourcePlan", 'Int'>
+  readonly utilizationPercentage: Prisma.FieldRef<"ResourcePlan", 'Float'>
   readonly planningLevel: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly fteType: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly mitarbeiterId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly costCenter: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly planningDate: Prisma.FieldRef<"ResourcePlan", 'DateTime'>
-  readonly epicId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly sprintId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly piId: Prisma.FieldRef<"ResourcePlan", 'String'>
   readonly calculatedCosts: Prisma.FieldRef<"ResourcePlan", 'Decimal'>
@@ -3841,25 +3556,6 @@ export type ResourcePlan$mitarbeiterArgs<ExtArgs extends runtime.Types.Extension
    */
   include?: Prisma.MitarbeiterInclude<ExtArgs> | null
   where?: Prisma.MitarbeiterWhereInput
-}
-
-/**
- * ResourcePlan.epic
- */
-export type ResourcePlan$epicArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Epic
-   */
-  select?: Prisma.EpicSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Epic
-   */
-  omit?: Prisma.EpicOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.EpicInclude<ExtArgs> | null
-  where?: Prisma.EpicWhereInput
 }
 
 /**

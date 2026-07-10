@@ -44,7 +44,11 @@ export type CostCenterMinAggregateOutputType = {
   currency: string | null
   approvalStatus: $Enums.ApprovalStatus | null
   urlLink: string | null
+  startDate: Date | null
+  endDate: Date | null
+  ownerId: string | null
   programId: string | null
+  projectId: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -60,7 +64,11 @@ export type CostCenterMaxAggregateOutputType = {
   currency: string | null
   approvalStatus: $Enums.ApprovalStatus | null
   urlLink: string | null
+  startDate: Date | null
+  endDate: Date | null
+  ownerId: string | null
   programId: string | null
+  projectId: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -76,7 +84,11 @@ export type CostCenterCountAggregateOutputType = {
   currency: number
   approvalStatus: number
   urlLink: number
+  startDate: number
+  endDate: number
+  ownerId: number
   programId: number
+  projectId: number
   isActive: number
   createdDate: number
   updatedDate: number
@@ -102,7 +114,11 @@ export type CostCenterMinAggregateInputType = {
   currency?: true
   approvalStatus?: true
   urlLink?: true
+  startDate?: true
+  endDate?: true
+  ownerId?: true
   programId?: true
+  projectId?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -118,7 +134,11 @@ export type CostCenterMaxAggregateInputType = {
   currency?: true
   approvalStatus?: true
   urlLink?: true
+  startDate?: true
+  endDate?: true
+  ownerId?: true
   programId?: true
+  projectId?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -134,7 +154,11 @@ export type CostCenterCountAggregateInputType = {
   currency?: true
   approvalStatus?: true
   urlLink?: true
+  startDate?: true
+  endDate?: true
+  ownerId?: true
   programId?: true
+  projectId?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -237,7 +261,11 @@ export type CostCenterGroupByOutputType = {
   currency: string | null
   approvalStatus: $Enums.ApprovalStatus
   urlLink: string | null
+  startDate: Date | null
+  endDate: Date | null
+  ownerId: string | null
   programId: string
+  projectId: string | null
   isActive: boolean
   createdDate: Date
   updatedDate: Date
@@ -276,12 +304,19 @@ export type CostCenterWhereInput = {
   currency?: Prisma.StringNullableFilter<"CostCenter"> | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFilter<"CostCenter"> | $Enums.ApprovalStatus
   urlLink?: Prisma.StringNullableFilter<"CostCenter"> | string | null
+  startDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  ownerId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   programId?: Prisma.UuidFilter<"CostCenter"> | string
+  projectId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   isActive?: Prisma.BoolFilter<"CostCenter"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
+  owner?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
   epics?: Prisma.EpicListRelationFilter
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotListRelationFilter
 }
 
 export type CostCenterOrderByWithRelationInput = {
@@ -294,12 +329,19 @@ export type CostCenterOrderByWithRelationInput = {
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   approvalStatus?: Prisma.SortOrder
   urlLink?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   programId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   program?: Prisma.ProgramOrderByWithRelationInput
+  project?: Prisma.ProjectOrderByWithRelationInput
+  owner?: Prisma.MitarbeiterOrderByWithRelationInput
   epics?: Prisma.EpicOrderByRelationAggregateInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotOrderByRelationAggregateInput
 }
 
 export type CostCenterWhereUniqueInput = Prisma.AtLeast<{
@@ -315,12 +357,19 @@ export type CostCenterWhereUniqueInput = Prisma.AtLeast<{
   currency?: Prisma.StringNullableFilter<"CostCenter"> | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFilter<"CostCenter"> | $Enums.ApprovalStatus
   urlLink?: Prisma.StringNullableFilter<"CostCenter"> | string | null
+  startDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  ownerId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   programId?: Prisma.UuidFilter<"CostCenter"> | string
+  projectId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   isActive?: Prisma.BoolFilter<"CostCenter"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
+  project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
+  owner?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
   epics?: Prisma.EpicListRelationFilter
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotListRelationFilter
 }, "id">
 
 export type CostCenterOrderByWithAggregationInput = {
@@ -333,7 +382,11 @@ export type CostCenterOrderByWithAggregationInput = {
   currency?: Prisma.SortOrderInput | Prisma.SortOrder
   approvalStatus?: Prisma.SortOrder
   urlLink?: Prisma.SortOrderInput | Prisma.SortOrder
+  startDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  endDate?: Prisma.SortOrderInput | Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   programId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -357,7 +410,11 @@ export type CostCenterScalarWhereWithAggregatesInput = {
   currency?: Prisma.StringNullableWithAggregatesFilter<"CostCenter"> | string | null
   approvalStatus?: Prisma.EnumApprovalStatusWithAggregatesFilter<"CostCenter"> | $Enums.ApprovalStatus
   urlLink?: Prisma.StringNullableWithAggregatesFilter<"CostCenter"> | string | null
+  startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"CostCenter"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"CostCenter"> | Date | string | null
+  ownerId?: Prisma.UuidNullableWithAggregatesFilter<"CostCenter"> | string | null
   programId?: Prisma.UuidWithAggregatesFilter<"CostCenter"> | string
+  projectId?: Prisma.UuidNullableWithAggregatesFilter<"CostCenter"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"CostCenter"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"CostCenter"> | Date | string
   updatedDate?: Prisma.DateTimeWithAggregatesFilter<"CostCenter"> | Date | string
@@ -373,11 +430,16 @@ export type CostCenterCreateInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutCostCentersInput
+  project?: Prisma.ProjectCreateNestedOneWithoutCostCentersInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput
   epics?: Prisma.EpicCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterUncheckedCreateInput = {
@@ -390,11 +452,16 @@ export type CostCenterUncheckedCreateInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
   programId: string
+  projectId?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterUpdateInput = {
@@ -407,11 +474,16 @@ export type CostCenterUpdateInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutCostCentersNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutCostCentersNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput
   epics?: Prisma.EpicUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterUncheckedUpdateInput = {
@@ -424,11 +496,16 @@ export type CostCenterUncheckedUpdateInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   epics?: Prisma.EpicUncheckedUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterCreateManyInput = {
@@ -441,7 +518,11 @@ export type CostCenterCreateManyInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
   programId: string
+  projectId?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -457,6 +538,8 @@ export type CostCenterUpdateManyMutationInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -472,7 +555,11 @@ export type CostCenterUncheckedUpdateManyInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -488,6 +575,11 @@ export type CostCenterOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type CostCenterScalarRelationFilter = {
+  is?: Prisma.CostCenterWhereInput
+  isNot?: Prisma.CostCenterWhereInput
+}
+
 export type CostCenterCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -498,7 +590,11 @@ export type CostCenterCountOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   approvalStatus?: Prisma.SortOrder
   urlLink?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -518,7 +614,11 @@ export type CostCenterMaxOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   approvalStatus?: Prisma.SortOrder
   urlLink?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -534,7 +634,11 @@ export type CostCenterMinOrderByAggregateInput = {
   currency?: Prisma.SortOrder
   approvalStatus?: Prisma.SortOrder
   urlLink?: Prisma.SortOrder
+  startDate?: Prisma.SortOrder
+  endDate?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   programId?: Prisma.SortOrder
+  projectId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -542,11 +646,6 @@ export type CostCenterMinOrderByAggregateInput = {
 
 export type CostCenterSumOrderByAggregateInput = {
   budget?: Prisma.SortOrder
-}
-
-export type CostCenterScalarRelationFilter = {
-  is?: Prisma.CostCenterWhereInput
-  isNot?: Prisma.CostCenterWhereInput
 }
 
 export type CostCenterCreateNestedManyWithoutProgramInput = {
@@ -591,6 +690,62 @@ export type CostCenterUncheckedUpdateManyWithoutProgramNestedInput = {
   deleteMany?: Prisma.CostCenterScalarWhereInput | Prisma.CostCenterScalarWhereInput[]
 }
 
+export type CostCenterCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput> | Prisma.CostCenterCreateWithoutProjectInput[] | Prisma.CostCenterUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutProjectInput | Prisma.CostCenterCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.CostCenterCreateManyProjectInputEnvelope
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+}
+
+export type CostCenterUncheckedCreateNestedManyWithoutProjectInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput> | Prisma.CostCenterCreateWithoutProjectInput[] | Prisma.CostCenterUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutProjectInput | Prisma.CostCenterCreateOrConnectWithoutProjectInput[]
+  createMany?: Prisma.CostCenterCreateManyProjectInputEnvelope
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+}
+
+export type CostCenterUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput> | Prisma.CostCenterCreateWithoutProjectInput[] | Prisma.CostCenterUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutProjectInput | Prisma.CostCenterCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.CostCenterUpsertWithWhereUniqueWithoutProjectInput | Prisma.CostCenterUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.CostCenterCreateManyProjectInputEnvelope
+  set?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  disconnect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  delete?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  update?: Prisma.CostCenterUpdateWithWhereUniqueWithoutProjectInput | Prisma.CostCenterUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.CostCenterUpdateManyWithWhereWithoutProjectInput | Prisma.CostCenterUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.CostCenterScalarWhereInput | Prisma.CostCenterScalarWhereInput[]
+}
+
+export type CostCenterUncheckedUpdateManyWithoutProjectNestedInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput> | Prisma.CostCenterCreateWithoutProjectInput[] | Prisma.CostCenterUncheckedCreateWithoutProjectInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutProjectInput | Prisma.CostCenterCreateOrConnectWithoutProjectInput[]
+  upsert?: Prisma.CostCenterUpsertWithWhereUniqueWithoutProjectInput | Prisma.CostCenterUpsertWithWhereUniqueWithoutProjectInput[]
+  createMany?: Prisma.CostCenterCreateManyProjectInputEnvelope
+  set?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  disconnect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  delete?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  update?: Prisma.CostCenterUpdateWithWhereUniqueWithoutProjectInput | Prisma.CostCenterUpdateWithWhereUniqueWithoutProjectInput[]
+  updateMany?: Prisma.CostCenterUpdateManyWithWhereWithoutProjectInput | Prisma.CostCenterUpdateManyWithWhereWithoutProjectInput[]
+  deleteMany?: Prisma.CostCenterScalarWhereInput | Prisma.CostCenterScalarWhereInput[]
+}
+
+export type CostCenterCreateNestedOneWithoutActualCostsSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutActualCostsSnapshotsInput
+  connect?: Prisma.CostCenterWhereUniqueInput
+}
+
+export type CostCenterUpdateOneRequiredWithoutActualCostsSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutActualCostsSnapshotsInput
+  upsert?: Prisma.CostCenterUpsertWithoutActualCostsSnapshotsInput
+  connect?: Prisma.CostCenterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CostCenterUpdateToOneWithWhereWithoutActualCostsSnapshotsInput, Prisma.CostCenterUpdateWithoutActualCostsSnapshotsInput>, Prisma.CostCenterUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
 export type EnumCostCenterTypeFieldUpdateOperationsInput = {
   set?: $Enums.CostCenterType
 }
@@ -613,6 +768,48 @@ export type CostCenterUpdateOneRequiredWithoutEpicsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CostCenterUpdateToOneWithWhereWithoutEpicsInput, Prisma.CostCenterUpdateWithoutEpicsInput>, Prisma.CostCenterUncheckedUpdateWithoutEpicsInput>
 }
 
+export type CostCenterCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput> | Prisma.CostCenterCreateWithoutOwnerInput[] | Prisma.CostCenterUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutOwnerInput | Prisma.CostCenterCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.CostCenterCreateManyOwnerInputEnvelope
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+}
+
+export type CostCenterUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput> | Prisma.CostCenterCreateWithoutOwnerInput[] | Prisma.CostCenterUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutOwnerInput | Prisma.CostCenterCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.CostCenterCreateManyOwnerInputEnvelope
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+}
+
+export type CostCenterUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput> | Prisma.CostCenterCreateWithoutOwnerInput[] | Prisma.CostCenterUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutOwnerInput | Prisma.CostCenterCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.CostCenterUpsertWithWhereUniqueWithoutOwnerInput | Prisma.CostCenterUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.CostCenterCreateManyOwnerInputEnvelope
+  set?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  disconnect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  delete?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  update?: Prisma.CostCenterUpdateWithWhereUniqueWithoutOwnerInput | Prisma.CostCenterUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.CostCenterUpdateManyWithWhereWithoutOwnerInput | Prisma.CostCenterUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.CostCenterScalarWhereInput | Prisma.CostCenterScalarWhereInput[]
+}
+
+export type CostCenterUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput> | Prisma.CostCenterCreateWithoutOwnerInput[] | Prisma.CostCenterUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.CostCenterCreateOrConnectWithoutOwnerInput | Prisma.CostCenterCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.CostCenterUpsertWithWhereUniqueWithoutOwnerInput | Prisma.CostCenterUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.CostCenterCreateManyOwnerInputEnvelope
+  set?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  disconnect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  delete?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  connect?: Prisma.CostCenterWhereUniqueInput | Prisma.CostCenterWhereUniqueInput[]
+  update?: Prisma.CostCenterUpdateWithWhereUniqueWithoutOwnerInput | Prisma.CostCenterUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.CostCenterUpdateManyWithWhereWithoutOwnerInput | Prisma.CostCenterUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.CostCenterScalarWhereInput | Prisma.CostCenterScalarWhereInput[]
+}
+
 export type CostCenterCreateWithoutProgramInput = {
   id?: string
   name: string
@@ -623,10 +820,15 @@ export type CostCenterCreateWithoutProgramInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
+  project?: Prisma.ProjectCreateNestedOneWithoutCostCentersInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput
   epics?: Prisma.EpicCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterUncheckedCreateWithoutProgramInput = {
@@ -639,10 +841,15 @@ export type CostCenterUncheckedCreateWithoutProgramInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
+  projectId?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterCreateOrConnectWithoutProgramInput = {
@@ -684,10 +891,182 @@ export type CostCenterScalarWhereInput = {
   currency?: Prisma.StringNullableFilter<"CostCenter"> | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFilter<"CostCenter"> | $Enums.ApprovalStatus
   urlLink?: Prisma.StringNullableFilter<"CostCenter"> | string | null
+  startDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  endDate?: Prisma.DateTimeNullableFilter<"CostCenter"> | Date | string | null
+  ownerId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   programId?: Prisma.UuidFilter<"CostCenter"> | string
+  projectId?: Prisma.UuidNullableFilter<"CostCenter"> | string | null
   isActive?: Prisma.BoolFilter<"CostCenter"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"CostCenter"> | Date | string
+}
+
+export type CostCenterCreateWithoutProjectInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutCostCentersInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput
+  epics?: Prisma.EpicCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterUncheckedCreateWithoutProjectInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
+  programId: string
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterCreateOrConnectWithoutProjectInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput>
+}
+
+export type CostCenterCreateManyProjectInputEnvelope = {
+  data: Prisma.CostCenterCreateManyProjectInput | Prisma.CostCenterCreateManyProjectInput[]
+  skipDuplicates?: boolean
+}
+
+export type CostCenterUpsertWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  update: Prisma.XOR<Prisma.CostCenterUpdateWithoutProjectInput, Prisma.CostCenterUncheckedUpdateWithoutProjectInput>
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutProjectInput, Prisma.CostCenterUncheckedCreateWithoutProjectInput>
+}
+
+export type CostCenterUpdateWithWhereUniqueWithoutProjectInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  data: Prisma.XOR<Prisma.CostCenterUpdateWithoutProjectInput, Prisma.CostCenterUncheckedUpdateWithoutProjectInput>
+}
+
+export type CostCenterUpdateManyWithWhereWithoutProjectInput = {
+  where: Prisma.CostCenterScalarWhereInput
+  data: Prisma.XOR<Prisma.CostCenterUpdateManyMutationInput, Prisma.CostCenterUncheckedUpdateManyWithoutProjectInput>
+}
+
+export type CostCenterCreateWithoutActualCostsSnapshotsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutCostCentersInput
+  project?: Prisma.ProjectCreateNestedOneWithoutCostCentersInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput
+  epics?: Prisma.EpicCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterUncheckedCreateWithoutActualCostsSnapshotsInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
+  programId: string
+  projectId?: string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterCreateOrConnectWithoutActualCostsSnapshotsInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedCreateWithoutActualCostsSnapshotsInput>
+}
+
+export type CostCenterUpsertWithoutActualCostsSnapshotsInput = {
+  update: Prisma.XOR<Prisma.CostCenterUpdateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedUpdateWithoutActualCostsSnapshotsInput>
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedCreateWithoutActualCostsSnapshotsInput>
+  where?: Prisma.CostCenterWhereInput
+}
+
+export type CostCenterUpdateToOneWithWhereWithoutActualCostsSnapshotsInput = {
+  where?: Prisma.CostCenterWhereInput
+  data: Prisma.XOR<Prisma.CostCenterUpdateWithoutActualCostsSnapshotsInput, Prisma.CostCenterUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
+export type CostCenterUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutCostCentersNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutCostCentersNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterUncheckedUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterCreateWithoutEpicsInput = {
@@ -700,10 +1079,15 @@ export type CostCenterCreateWithoutEpicsInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutCostCentersInput
+  project?: Prisma.ProjectCreateNestedOneWithoutCostCentersInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterUncheckedCreateWithoutEpicsInput = {
@@ -716,10 +1100,15 @@ export type CostCenterUncheckedCreateWithoutEpicsInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
   programId: string
+  projectId?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostCenterCreateOrConnectWithoutEpicsInput = {
@@ -748,10 +1137,15 @@ export type CostCenterUpdateWithoutEpicsInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutCostCentersNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutCostCentersNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterUncheckedUpdateWithoutEpicsInput = {
@@ -764,10 +1158,83 @@ export type CostCenterUncheckedUpdateWithoutEpicsInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterCreateWithoutOwnerInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutCostCentersInput
+  project?: Prisma.ProjectCreateNestedOneWithoutCostCentersInput
+  epics?: Prisma.EpicCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterUncheckedCreateWithoutOwnerInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  programId: string
+  projectId?: string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutCostCenterInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedCreateNestedManyWithoutCostCenterInput
+}
+
+export type CostCenterCreateOrConnectWithoutOwnerInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput>
+}
+
+export type CostCenterCreateManyOwnerInputEnvelope = {
+  data: Prisma.CostCenterCreateManyOwnerInput | Prisma.CostCenterCreateManyOwnerInput[]
+  skipDuplicates?: boolean
+}
+
+export type CostCenterUpsertWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  update: Prisma.XOR<Prisma.CostCenterUpdateWithoutOwnerInput, Prisma.CostCenterUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.CostCenterCreateWithoutOwnerInput, Prisma.CostCenterUncheckedCreateWithoutOwnerInput>
+}
+
+export type CostCenterUpdateWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.CostCenterWhereUniqueInput
+  data: Prisma.XOR<Prisma.CostCenterUpdateWithoutOwnerInput, Prisma.CostCenterUncheckedUpdateWithoutOwnerInput>
+}
+
+export type CostCenterUpdateManyWithWhereWithoutOwnerInput = {
+  where: Prisma.CostCenterScalarWhereInput
+  data: Prisma.XOR<Prisma.CostCenterUpdateManyMutationInput, Prisma.CostCenterUncheckedUpdateManyWithoutOwnerInput>
 }
 
 export type CostCenterCreateManyProgramInput = {
@@ -780,6 +1247,10 @@ export type CostCenterCreateManyProgramInput = {
   currency?: string | null
   approvalStatus?: $Enums.ApprovalStatus
   urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
+  projectId?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -795,10 +1266,15 @@ export type CostCenterUpdateWithoutProgramInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  project?: Prisma.ProjectUpdateOneWithoutCostCentersNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput
   epics?: Prisma.EpicUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterUncheckedUpdateWithoutProgramInput = {
@@ -811,10 +1287,15 @@ export type CostCenterUncheckedUpdateWithoutProgramInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   epics?: Prisma.EpicUncheckedUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostCenterUncheckedUpdateManyWithoutProgramInput = {
@@ -827,6 +1308,170 @@ export type CostCenterUncheckedUpdateManyWithoutProgramInput = {
   currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
   urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CostCenterCreateManyProjectInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  ownerId?: string | null
+  programId: string
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+}
+
+export type CostCenterUpdateWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutCostCentersNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterUncheckedUpdateWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterUncheckedUpdateManyWithoutProjectInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CostCenterCreateManyOwnerInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.CostCenterType
+  dlv?: string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string | null
+  approvalStatus?: $Enums.ApprovalStatus
+  urlLink?: string | null
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  programId: string
+  projectId?: string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+}
+
+export type CostCenterUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutCostCentersNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutCostCentersNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutCostCenterNestedInput
+  actualCostsSnapshots?: Prisma.CostCenterActualCostsSnapshotUncheckedUpdateManyWithoutCostCenterNestedInput
+}
+
+export type CostCenterUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumCostCenterTypeFieldUpdateOperationsInput | $Enums.CostCenterType
+  dlv?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvalStatus?: Prisma.EnumApprovalStatusFieldUpdateOperationsInput | $Enums.ApprovalStatus
+  urlLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -839,10 +1484,12 @@ export type CostCenterUncheckedUpdateManyWithoutProgramInput = {
 
 export type CostCenterCountOutputType = {
   epics: number
+  actualCostsSnapshots: number
 }
 
 export type CostCenterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   epics?: boolean | CostCenterCountOutputTypeCountEpicsArgs
+  actualCostsSnapshots?: boolean | CostCenterCountOutputTypeCountActualCostsSnapshotsArgs
 }
 
 /**
@@ -862,6 +1509,13 @@ export type CostCenterCountOutputTypeCountEpicsArgs<ExtArgs extends runtime.Type
   where?: Prisma.EpicWhereInput
 }
 
+/**
+ * CostCenterCountOutputType without action
+ */
+export type CostCenterCountOutputTypeCountActualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostCenterActualCostsSnapshotWhereInput
+}
+
 
 export type CostCenterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -873,12 +1527,19 @@ export type CostCenterSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   currency?: boolean
   approvalStatus?: boolean
   urlLink?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  ownerId?: boolean
   programId?: boolean
+  projectId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
   epics?: boolean | Prisma.CostCenter$epicsArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.CostCenter$actualCostsSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.CostCenterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["costCenter"]>
 
@@ -892,11 +1553,17 @@ export type CostCenterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   currency?: boolean
   approvalStatus?: boolean
   urlLink?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  ownerId?: boolean
   programId?: boolean
+  projectId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["costCenter"]>
 
 export type CostCenterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -909,11 +1576,17 @@ export type CostCenterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   currency?: boolean
   approvalStatus?: boolean
   urlLink?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  ownerId?: boolean
   programId?: boolean
+  projectId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["costCenter"]>
 
 export type CostCenterSelectScalar = {
@@ -926,30 +1599,44 @@ export type CostCenterSelectScalar = {
   currency?: boolean
   approvalStatus?: boolean
   urlLink?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  ownerId?: boolean
   programId?: boolean
+  projectId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type CostCenterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "type" | "dlv" | "budget" | "currency" | "approvalStatus" | "urlLink" | "programId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["costCenter"]>
+export type CostCenterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "type" | "dlv" | "budget" | "currency" | "approvalStatus" | "urlLink" | "startDate" | "endDate" | "ownerId" | "programId" | "projectId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["costCenter"]>
 export type CostCenterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
   epics?: boolean | Prisma.CostCenter$epicsArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.CostCenter$actualCostsSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.CostCenterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CostCenterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
 }
 export type CostCenterIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
+  project?: boolean | Prisma.CostCenter$projectArgs<ExtArgs>
+  owner?: boolean | Prisma.CostCenter$ownerArgs<ExtArgs>
 }
 
 export type $CostCenterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CostCenter"
   objects: {
     program: Prisma.$ProgramPayload<ExtArgs>
+    project: Prisma.$ProjectPayload<ExtArgs> | null
+    owner: Prisma.$MitarbeiterPayload<ExtArgs> | null
     epics: Prisma.$EpicPayload<ExtArgs>[]
+    actualCostsSnapshots: Prisma.$CostCenterActualCostsSnapshotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -961,7 +1648,11 @@ export type $CostCenterPayload<ExtArgs extends runtime.Types.Extensions.Internal
     currency: string | null
     approvalStatus: $Enums.ApprovalStatus
     urlLink: string | null
+    startDate: Date | null
+    endDate: Date | null
+    ownerId: string | null
     programId: string
+    projectId: string | null
     isActive: boolean
     createdDate: Date
     updatedDate: Date
@@ -1360,7 +2051,10 @@ readonly fields: CostCenterFieldRefs;
 export interface Prisma__CostCenterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   program<T extends Prisma.ProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  project<T extends Prisma.CostCenter$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostCenter$projectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  owner<T extends Prisma.CostCenter$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostCenter$ownerArgs<ExtArgs>>): Prisma.Prisma__MitarbeiterClient<runtime.Types.Result.GetResult<Prisma.$MitarbeiterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   epics<T extends Prisma.CostCenter$epicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostCenter$epicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  actualCostsSnapshots<T extends Prisma.CostCenter$actualCostsSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostCenter$actualCostsSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostCenterActualCostsSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1399,7 +2093,11 @@ export interface CostCenterFieldRefs {
   readonly currency: Prisma.FieldRef<"CostCenter", 'String'>
   readonly approvalStatus: Prisma.FieldRef<"CostCenter", 'ApprovalStatus'>
   readonly urlLink: Prisma.FieldRef<"CostCenter", 'String'>
+  readonly startDate: Prisma.FieldRef<"CostCenter", 'DateTime'>
+  readonly endDate: Prisma.FieldRef<"CostCenter", 'DateTime'>
+  readonly ownerId: Prisma.FieldRef<"CostCenter", 'String'>
   readonly programId: Prisma.FieldRef<"CostCenter", 'String'>
+  readonly projectId: Prisma.FieldRef<"CostCenter", 'String'>
   readonly isActive: Prisma.FieldRef<"CostCenter", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"CostCenter", 'DateTime'>
   readonly updatedDate: Prisma.FieldRef<"CostCenter", 'DateTime'>
@@ -1799,6 +2497,44 @@ export type CostCenterDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * CostCenter.project
+ */
+export type CostCenter$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Project
+   */
+  select?: Prisma.ProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Project
+   */
+  omit?: Prisma.ProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectInclude<ExtArgs> | null
+  where?: Prisma.ProjectWhereInput
+}
+
+/**
+ * CostCenter.owner
+ */
+export type CostCenter$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Mitarbeiter
+   */
+  select?: Prisma.MitarbeiterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Mitarbeiter
+   */
+  omit?: Prisma.MitarbeiterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MitarbeiterInclude<ExtArgs> | null
+  where?: Prisma.MitarbeiterWhereInput
+}
+
+/**
  * CostCenter.epics
  */
 export type CostCenter$epicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1820,6 +2556,30 @@ export type CostCenter$epicsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.EpicScalarFieldEnum | Prisma.EpicScalarFieldEnum[]
+}
+
+/**
+ * CostCenter.actualCostsSnapshots
+ */
+export type CostCenter$actualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostCenterActualCostsSnapshot
+   */
+  select?: Prisma.CostCenterActualCostsSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostCenterActualCostsSnapshot
+   */
+  omit?: Prisma.CostCenterActualCostsSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostCenterActualCostsSnapshotInclude<ExtArgs> | null
+  where?: Prisma.CostCenterActualCostsSnapshotWhereInput
+  orderBy?: Prisma.CostCenterActualCostsSnapshotOrderByWithRelationInput | Prisma.CostCenterActualCostsSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.CostCenterActualCostsSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostCenterActualCostsSnapshotScalarFieldEnum | Prisma.CostCenterActualCostsSnapshotScalarFieldEnum[]
 }
 
 /**

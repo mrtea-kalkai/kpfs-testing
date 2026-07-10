@@ -28,11 +28,13 @@ export type AggregateProject = {
 
 export type ProjectAvgAggregateOutputType = {
   budget: runtime.Decimal | null
+  cachedPlanCosts: runtime.Decimal | null
   progress: number | null
 }
 
 export type ProjectSumAggregateOutputType = {
   budget: runtime.Decimal | null
+  cachedPlanCosts: runtime.Decimal | null
   progress: number | null
 }
 
@@ -53,6 +55,8 @@ export type ProjectMinAggregateOutputType = {
   closureStartDate: Date | null
   closureEndDate: Date | null
   budget: runtime.Decimal | null
+  cachedPlanCosts: runtime.Decimal | null
+  planCostsUpdatedAt: Date | null
   projectManager: string | null
   priority: $Enums.Priority | null
   progress: number | null
@@ -79,6 +83,8 @@ export type ProjectMaxAggregateOutputType = {
   closureStartDate: Date | null
   closureEndDate: Date | null
   budget: runtime.Decimal | null
+  cachedPlanCosts: runtime.Decimal | null
+  planCostsUpdatedAt: Date | null
   projectManager: string | null
   priority: $Enums.Priority | null
   progress: number | null
@@ -105,6 +111,8 @@ export type ProjectCountAggregateOutputType = {
   closureStartDate: number
   closureEndDate: number
   budget: number
+  cachedPlanCosts: number
+  planCostsUpdatedAt: number
   projectManager: number
   priority: number
   progress: number
@@ -118,11 +126,13 @@ export type ProjectCountAggregateOutputType = {
 
 export type ProjectAvgAggregateInputType = {
   budget?: true
+  cachedPlanCosts?: true
   progress?: true
 }
 
 export type ProjectSumAggregateInputType = {
   budget?: true
+  cachedPlanCosts?: true
   progress?: true
 }
 
@@ -143,6 +153,8 @@ export type ProjectMinAggregateInputType = {
   closureStartDate?: true
   closureEndDate?: true
   budget?: true
+  cachedPlanCosts?: true
+  planCostsUpdatedAt?: true
   projectManager?: true
   priority?: true
   progress?: true
@@ -169,6 +181,8 @@ export type ProjectMaxAggregateInputType = {
   closureStartDate?: true
   closureEndDate?: true
   budget?: true
+  cachedPlanCosts?: true
+  planCostsUpdatedAt?: true
   projectManager?: true
   priority?: true
   progress?: true
@@ -195,6 +209,8 @@ export type ProjectCountAggregateInputType = {
   closureStartDate?: true
   closureEndDate?: true
   budget?: true
+  cachedPlanCosts?: true
+  planCostsUpdatedAt?: true
   projectManager?: true
   priority?: true
   progress?: true
@@ -308,6 +324,8 @@ export type ProjectGroupByOutputType = {
   closureStartDate: Date | null
   closureEndDate: Date | null
   budget: runtime.Decimal | null
+  cachedPlanCosts: runtime.Decimal | null
+  planCostsUpdatedAt: Date | null
   projectManager: string | null
   priority: $Enums.Priority
   progress: number | null
@@ -357,6 +375,8 @@ export type ProjectWhereInput = {
   closureStartDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   closureEndDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   projectManager?: Prisma.StringNullableFilter<"Project"> | string | null
   priority?: Prisma.EnumPriorityFilter<"Project"> | $Enums.Priority
   progress?: Prisma.IntNullableFilter<"Project"> | number | null
@@ -370,11 +390,16 @@ export type ProjectWhereInput = {
   epics?: Prisma.EpicListRelationFilter
   actualHours?: Prisma.ActualHourListRelationFilter
   baselines?: Prisma.BaselineListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   costPlans?: Prisma.CostPlanListRelationFilter
   creditPlans?: Prisma.CreditPlanListRelationFilter
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  costCenters?: Prisma.CostCenterListRelationFilter
   userPermissions?: Prisma.UserPermissionListRelationFilter
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotListRelationFilter
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownListRelationFilter
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -394,6 +419,8 @@ export type ProjectOrderByWithRelationInput = {
   closureStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
   closureEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
   budget?: Prisma.SortOrderInput | Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrderInput | Prisma.SortOrder
+  planCostsUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   projectManager?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   progress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -407,11 +434,16 @@ export type ProjectOrderByWithRelationInput = {
   epics?: Prisma.EpicOrderByRelationAggregateInput
   actualHours?: Prisma.ActualHourOrderByRelationAggregateInput
   baselines?: Prisma.BaselineOrderByRelationAggregateInput
+  basisplanungen?: Prisma.BasisplanungOrderByRelationAggregateInput
   budgets?: Prisma.BudgetOrderByRelationAggregateInput
   costPlans?: Prisma.CostPlanOrderByRelationAggregateInput
   creditPlans?: Prisma.CreditPlanOrderByRelationAggregateInput
   resourcePlans?: Prisma.ResourcePlanOrderByRelationAggregateInput
+  costCenters?: Prisma.CostCenterOrderByRelationAggregateInput
   userPermissions?: Prisma.UserPermissionOrderByRelationAggregateInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotOrderByRelationAggregateInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownOrderByRelationAggregateInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -434,6 +466,8 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   closureStartDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   closureEndDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   projectManager?: Prisma.StringNullableFilter<"Project"> | string | null
   priority?: Prisma.EnumPriorityFilter<"Project"> | $Enums.Priority
   progress?: Prisma.IntNullableFilter<"Project"> | number | null
@@ -447,11 +481,16 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   epics?: Prisma.EpicListRelationFilter
   actualHours?: Prisma.ActualHourListRelationFilter
   baselines?: Prisma.BaselineListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   costPlans?: Prisma.CostPlanListRelationFilter
   creditPlans?: Prisma.CreditPlanListRelationFilter
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  costCenters?: Prisma.CostCenterListRelationFilter
   userPermissions?: Prisma.UserPermissionListRelationFilter
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotListRelationFilter
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownListRelationFilter
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownListRelationFilter
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -471,6 +510,8 @@ export type ProjectOrderByWithAggregationInput = {
   closureStartDate?: Prisma.SortOrderInput | Prisma.SortOrder
   closureEndDate?: Prisma.SortOrderInput | Prisma.SortOrder
   budget?: Prisma.SortOrderInput | Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrderInput | Prisma.SortOrder
+  planCostsUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   projectManager?: Prisma.SortOrderInput | Prisma.SortOrder
   priority?: Prisma.SortOrder
   progress?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -505,6 +546,8 @@ export type ProjectScalarWhereWithAggregatesInput = {
   closureStartDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   closureEndDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalNullableWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.DecimalNullableWithAggregatesFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   projectManager?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   priority?: Prisma.EnumPriorityWithAggregatesFilter<"Project"> | $Enums.Priority
   progress?: Prisma.IntNullableWithAggregatesFilter<"Project"> | number | null
@@ -530,6 +573,8 @@ export type ProjectCreateInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -542,11 +587,16 @@ export type ProjectCreateInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -566,6 +616,8 @@ export type ProjectUncheckedCreateInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -577,11 +629,16 @@ export type ProjectUncheckedCreateInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -600,6 +657,8 @@ export type ProjectUpdateInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -612,11 +671,16 @@ export type ProjectUpdateInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -636,6 +700,8 @@ export type ProjectUncheckedUpdateInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -647,11 +713,16 @@ export type ProjectUncheckedUpdateInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -671,6 +742,8 @@ export type ProjectCreateManyInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -696,6 +769,8 @@ export type ProjectUpdateManyMutationInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -721,6 +796,8 @@ export type ProjectUncheckedUpdateManyInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -757,6 +834,8 @@ export type ProjectCountOrderByAggregateInput = {
   closureStartDate?: Prisma.SortOrder
   closureEndDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrder
+  planCostsUpdatedAt?: Prisma.SortOrder
   projectManager?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   progress?: Prisma.SortOrder
@@ -768,6 +847,7 @@ export type ProjectCountOrderByAggregateInput = {
 
 export type ProjectAvgOrderByAggregateInput = {
   budget?: Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrder
   progress?: Prisma.SortOrder
 }
 
@@ -788,6 +868,8 @@ export type ProjectMaxOrderByAggregateInput = {
   closureStartDate?: Prisma.SortOrder
   closureEndDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrder
+  planCostsUpdatedAt?: Prisma.SortOrder
   projectManager?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   progress?: Prisma.SortOrder
@@ -814,6 +896,8 @@ export type ProjectMinOrderByAggregateInput = {
   closureStartDate?: Prisma.SortOrder
   closureEndDate?: Prisma.SortOrder
   budget?: Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrder
+  planCostsUpdatedAt?: Prisma.SortOrder
   projectManager?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   progress?: Prisma.SortOrder
@@ -825,6 +909,7 @@ export type ProjectMinOrderByAggregateInput = {
 
 export type ProjectSumOrderByAggregateInput = {
   budget?: Prisma.SortOrder
+  cachedPlanCosts?: Prisma.SortOrder
   progress?: Prisma.SortOrder
 }
 
@@ -888,6 +973,48 @@ export type EnumProjectStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProjectStatus
 }
 
+export type ProjectCreateNestedOneWithoutActualCostsSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutActualCostsSnapshotsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutActualCostsSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutActualCostsSnapshotsInput
+  upsert?: Prisma.ProjectUpsertWithoutActualCostsSnapshotsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutActualCostsSnapshotsInput, Prisma.ProjectUpdateWithoutActualCostsSnapshotsInput>, Prisma.ProjectUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
+export type ProjectCreateNestedOneWithoutPlanCostsBreakdownsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutPlanCostsBreakdownsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPlanCostsBreakdownsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutPlanCostsBreakdownsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutPlanCostsBreakdownsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutPlanCostsBreakdownsInput
+  upsert?: Prisma.ProjectUpsertWithoutPlanCostsBreakdownsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutPlanCostsBreakdownsInput, Prisma.ProjectUpdateWithoutPlanCostsBreakdownsInput>, Prisma.ProjectUncheckedUpdateWithoutPlanCostsBreakdownsInput>
+}
+
+export type ProjectCreateNestedOneWithoutIstCostsBreakdownsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutIstCostsBreakdownsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIstCostsBreakdownsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutIstCostsBreakdownsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutIstCostsBreakdownsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutIstCostsBreakdownsInput
+  upsert?: Prisma.ProjectUpsertWithoutIstCostsBreakdownsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutIstCostsBreakdownsInput, Prisma.ProjectUpdateWithoutIstCostsBreakdownsInput>, Prisma.ProjectUncheckedUpdateWithoutIstCostsBreakdownsInput>
+}
+
 export type ProjectCreateNestedOneWithoutTeamsInput = {
   create?: Prisma.XOR<Prisma.ProjectCreateWithoutTeamsInput, Prisma.ProjectUncheckedCreateWithoutTeamsInput>
   connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutTeamsInput
@@ -900,6 +1027,22 @@ export type ProjectUpdateOneRequiredWithoutTeamsNestedInput = {
   upsert?: Prisma.ProjectUpsertWithoutTeamsInput
   connect?: Prisma.ProjectWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutTeamsInput, Prisma.ProjectUpdateWithoutTeamsInput>, Prisma.ProjectUncheckedUpdateWithoutTeamsInput>
+}
+
+export type ProjectCreateNestedOneWithoutCostCentersInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCostCentersInput, Prisma.ProjectUncheckedCreateWithoutCostCentersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCostCentersInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneWithoutCostCentersNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCostCentersInput, Prisma.ProjectUncheckedCreateWithoutCostCentersInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCostCentersInput
+  upsert?: Prisma.ProjectUpsertWithoutCostCentersInput
+  disconnect?: Prisma.ProjectWhereInput | boolean
+  delete?: Prisma.ProjectWhereInput | boolean
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutCostCentersInput, Prisma.ProjectUpdateWithoutCostCentersInput>, Prisma.ProjectUncheckedUpdateWithoutCostCentersInput>
 }
 
 export type ProjectCreateNestedOneWithoutEpicsInput = {
@@ -1008,6 +1151,20 @@ export type ProjectUncheckedUpdateManyWithoutActiveBaselineNestedInput = {
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
+export type ProjectCreateNestedOneWithoutBasisplanungenInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutBasisplanungenInput, Prisma.ProjectUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutBasisplanungenInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutBasisplanungenNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutBasisplanungenInput, Prisma.ProjectUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutBasisplanungenInput
+  upsert?: Prisma.ProjectUpsertWithoutBasisplanungenInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutBasisplanungenInput, Prisma.ProjectUpdateWithoutBasisplanungenInput>, Prisma.ProjectUncheckedUpdateWithoutBasisplanungenInput>
+}
+
 export type ProjectCreateNestedOneWithoutBudgetsInput = {
   create?: Prisma.XOR<Prisma.ProjectCreateWithoutBudgetsInput, Prisma.ProjectUncheckedCreateWithoutBudgetsInput>
   connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutBudgetsInput
@@ -1088,6 +1245,8 @@ export type ProjectCreateWithoutProgramInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1099,11 +1258,16 @@ export type ProjectCreateWithoutProgramInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutProgramInput = {
@@ -1122,6 +1286,8 @@ export type ProjectUncheckedCreateWithoutProgramInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1133,11 +1299,16 @@ export type ProjectUncheckedCreateWithoutProgramInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutProgramInput = {
@@ -1186,6 +1357,8 @@ export type ProjectScalarWhereInput = {
   closureStartDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   closureEndDate?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   budget?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.DecimalNullableFilter<"Project"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   projectManager?: Prisma.StringNullableFilter<"Project"> | string | null
   priority?: Prisma.EnumPriorityFilter<"Project"> | $Enums.Priority
   progress?: Prisma.IntNullableFilter<"Project"> | number | null
@@ -1193,6 +1366,546 @@ export type ProjectScalarWhereInput = {
   activeBaselineId?: Prisma.UuidNullableFilter<"Project"> | string | null
   createdDate?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"Project"> | Date | string
+}
+
+export type ProjectCreateWithoutActualCostsSnapshotsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProjectsInput
+  activeBaseline?: Prisma.BaselineCreateNestedOneWithoutProjectsWithActiveBaselineInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutActualCostsSnapshotsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  programId: string
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  activeBaselineId?: string | null
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutActualCostsSnapshotsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedCreateWithoutActualCostsSnapshotsInput>
+}
+
+export type ProjectUpsertWithoutActualCostsSnapshotsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedUpdateWithoutActualCostsSnapshotsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedCreateWithoutActualCostsSnapshotsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutActualCostsSnapshotsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutActualCostsSnapshotsInput, Prisma.ProjectUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
+export type ProjectUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProjectsNestedInput
+  activeBaseline?: Prisma.BaselineUpdateOneWithoutProjectsWithActiveBaselineNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activeBaselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutPlanCostsBreakdownsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProjectsInput
+  activeBaseline?: Prisma.BaselineCreateNestedOneWithoutProjectsWithActiveBaselineInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutPlanCostsBreakdownsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  programId: string
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  activeBaselineId?: string | null
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutPlanCostsBreakdownsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutPlanCostsBreakdownsInput>
+}
+
+export type ProjectUpsertWithoutPlanCostsBreakdownsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedUpdateWithoutPlanCostsBreakdownsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutPlanCostsBreakdownsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutPlanCostsBreakdownsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutPlanCostsBreakdownsInput, Prisma.ProjectUncheckedUpdateWithoutPlanCostsBreakdownsInput>
+}
+
+export type ProjectUpdateWithoutPlanCostsBreakdownsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProjectsNestedInput
+  activeBaseline?: Prisma.BaselineUpdateOneWithoutProjectsWithActiveBaselineNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutPlanCostsBreakdownsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activeBaselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutIstCostsBreakdownsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProjectsInput
+  activeBaseline?: Prisma.BaselineCreateNestedOneWithoutProjectsWithActiveBaselineInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutIstCostsBreakdownsInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  programId: string
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  activeBaselineId?: string | null
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutIstCostsBreakdownsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutIstCostsBreakdownsInput>
+}
+
+export type ProjectUpsertWithoutIstCostsBreakdownsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedUpdateWithoutIstCostsBreakdownsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedCreateWithoutIstCostsBreakdownsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutIstCostsBreakdownsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutIstCostsBreakdownsInput, Prisma.ProjectUncheckedUpdateWithoutIstCostsBreakdownsInput>
+}
+
+export type ProjectUpdateWithoutIstCostsBreakdownsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProjectsNestedInput
+  activeBaseline?: Prisma.BaselineUpdateOneWithoutProjectsWithActiveBaselineNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutIstCostsBreakdownsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activeBaselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutTeamsInput = {
@@ -1211,6 +1924,8 @@ export type ProjectCreateWithoutTeamsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1222,11 +1937,16 @@ export type ProjectCreateWithoutTeamsInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutTeamsInput = {
@@ -1246,6 +1966,8 @@ export type ProjectUncheckedCreateWithoutTeamsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1256,11 +1978,16 @@ export type ProjectUncheckedCreateWithoutTeamsInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutTeamsInput = {
@@ -1295,6 +2022,8 @@ export type ProjectUpdateWithoutTeamsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1306,11 +2035,16 @@ export type ProjectUpdateWithoutTeamsInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutTeamsInput = {
@@ -1330,6 +2064,8 @@ export type ProjectUncheckedUpdateWithoutTeamsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1340,11 +2076,196 @@ export type ProjectUncheckedUpdateWithoutTeamsInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectCreateWithoutCostCentersInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProjectsInput
+  activeBaseline?: Prisma.BaselineCreateNestedOneWithoutProjectsWithActiveBaselineInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutCostCentersInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  programId: string
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  activeBaselineId?: string | null
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutCostCentersInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCostCentersInput, Prisma.ProjectUncheckedCreateWithoutCostCentersInput>
+}
+
+export type ProjectUpsertWithoutCostCentersInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutCostCentersInput, Prisma.ProjectUncheckedUpdateWithoutCostCentersInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCostCentersInput, Prisma.ProjectUncheckedCreateWithoutCostCentersInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutCostCentersInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutCostCentersInput, Prisma.ProjectUncheckedUpdateWithoutCostCentersInput>
+}
+
+export type ProjectUpdateWithoutCostCentersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProjectsNestedInput
+  activeBaseline?: Prisma.BaselineUpdateOneWithoutProjectsWithActiveBaselineNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutCostCentersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activeBaselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutEpicsInput = {
@@ -1363,6 +2284,8 @@ export type ProjectCreateWithoutEpicsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1374,11 +2297,16 @@ export type ProjectCreateWithoutEpicsInput = {
   teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutEpicsInput = {
@@ -1398,6 +2326,8 @@ export type ProjectUncheckedCreateWithoutEpicsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1408,11 +2338,16 @@ export type ProjectUncheckedCreateWithoutEpicsInput = {
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutEpicsInput = {
@@ -1447,6 +2382,8 @@ export type ProjectUpdateWithoutEpicsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1458,11 +2395,16 @@ export type ProjectUpdateWithoutEpicsInput = {
   teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutEpicsInput = {
@@ -1482,6 +2424,8 @@ export type ProjectUncheckedUpdateWithoutEpicsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1492,11 +2436,16 @@ export type ProjectUncheckedUpdateWithoutEpicsInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutResourcePlansInput = {
@@ -1515,6 +2464,8 @@ export type ProjectCreateWithoutResourcePlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1527,10 +2478,15 @@ export type ProjectCreateWithoutResourcePlansInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutResourcePlansInput = {
@@ -1550,6 +2506,8 @@ export type ProjectUncheckedCreateWithoutResourcePlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1561,10 +2519,15 @@ export type ProjectUncheckedCreateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutResourcePlansInput = {
@@ -1599,6 +2562,8 @@ export type ProjectUpdateWithoutResourcePlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1611,10 +2576,15 @@ export type ProjectUpdateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutResourcePlansInput = {
@@ -1634,6 +2604,8 @@ export type ProjectUncheckedUpdateWithoutResourcePlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1645,10 +2617,15 @@ export type ProjectUncheckedUpdateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutActualHoursInput = {
@@ -1667,6 +2644,8 @@ export type ProjectCreateWithoutActualHoursInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1678,11 +2657,16 @@ export type ProjectCreateWithoutActualHoursInput = {
   teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutActualHoursInput = {
@@ -1702,6 +2686,8 @@ export type ProjectUncheckedCreateWithoutActualHoursInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1712,11 +2698,16 @@ export type ProjectUncheckedCreateWithoutActualHoursInput = {
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutActualHoursInput = {
@@ -1751,6 +2742,8 @@ export type ProjectUpdateWithoutActualHoursInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1762,11 +2755,16 @@ export type ProjectUpdateWithoutActualHoursInput = {
   teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutActualHoursInput = {
@@ -1786,6 +2784,8 @@ export type ProjectUncheckedUpdateWithoutActualHoursInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1796,11 +2796,16 @@ export type ProjectUncheckedUpdateWithoutActualHoursInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutBaselinesInput = {
@@ -1819,6 +2824,8 @@ export type ProjectCreateWithoutBaselinesInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1830,11 +2837,16 @@ export type ProjectCreateWithoutBaselinesInput = {
   teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutBaselinesInput = {
@@ -1854,6 +2866,8 @@ export type ProjectUncheckedCreateWithoutBaselinesInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1864,11 +2878,16 @@ export type ProjectUncheckedCreateWithoutBaselinesInput = {
   teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutBaselinesInput = {
@@ -1892,6 +2911,8 @@ export type ProjectCreateWithoutActiveBaselineInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1903,11 +2924,16 @@ export type ProjectCreateWithoutActiveBaselineInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutActiveBaselineInput = {
@@ -1927,6 +2953,8 @@ export type ProjectUncheckedCreateWithoutActiveBaselineInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -1937,11 +2965,16 @@ export type ProjectUncheckedCreateWithoutActiveBaselineInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutActiveBaselineInput = {
@@ -1981,6 +3014,8 @@ export type ProjectUpdateWithoutBaselinesInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1992,11 +3027,16 @@ export type ProjectUpdateWithoutBaselinesInput = {
   teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutBaselinesInput = {
@@ -2016,6 +3056,8 @@ export type ProjectUncheckedUpdateWithoutBaselinesInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2026,11 +3068,16 @@ export type ProjectUncheckedUpdateWithoutBaselinesInput = {
   teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUpsertWithWhereUniqueWithoutActiveBaselineInput = {
@@ -2049,6 +3096,186 @@ export type ProjectUpdateManyWithWhereWithoutActiveBaselineInput = {
   data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutActiveBaselineInput>
 }
 
+export type ProjectCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProjectsInput
+  activeBaseline?: Prisma.BaselineCreateNestedOneWithoutProjectsWithActiveBaselineInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  internalId: string
+  description?: string | null
+  programId: string
+  projectType?: $Enums.ProjectType
+  status?: $Enums.ProjectStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
+  projectManager?: string | null
+  priority?: $Enums.Priority
+  progress?: number | null
+  isActive?: boolean
+  activeBaselineId?: string | null
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProjectInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutBasisplanungenInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutBasisplanungenInput, Prisma.ProjectUncheckedCreateWithoutBasisplanungenInput>
+}
+
+export type ProjectUpsertWithoutBasisplanungenInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutBasisplanungenInput, Prisma.ProjectUncheckedUpdateWithoutBasisplanungenInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutBasisplanungenInput, Prisma.ProjectUncheckedCreateWithoutBasisplanungenInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutBasisplanungenInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutBasisplanungenInput, Prisma.ProjectUncheckedUpdateWithoutBasisplanungenInput>
+}
+
+export type ProjectUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProjectsNestedInput
+  activeBaseline?: Prisma.BaselineUpdateOneWithoutProjectsWithActiveBaselineNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  internalId?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectType?: Prisma.EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  activeBaselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProjectNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+}
+
 export type ProjectCreateWithoutBudgetsInput = {
   id?: string
   name: string
@@ -2065,6 +3292,8 @@ export type ProjectCreateWithoutBudgetsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2077,10 +3306,15 @@ export type ProjectCreateWithoutBudgetsInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutBudgetsInput = {
@@ -2100,6 +3334,8 @@ export type ProjectUncheckedCreateWithoutBudgetsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2111,10 +3347,15 @@ export type ProjectUncheckedCreateWithoutBudgetsInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutBudgetsInput = {
@@ -2149,6 +3390,8 @@ export type ProjectUpdateWithoutBudgetsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2161,10 +3404,15 @@ export type ProjectUpdateWithoutBudgetsInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutBudgetsInput = {
@@ -2184,6 +3432,8 @@ export type ProjectUncheckedUpdateWithoutBudgetsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2195,10 +3445,15 @@ export type ProjectUncheckedUpdateWithoutBudgetsInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutCostPlansInput = {
@@ -2217,6 +3472,8 @@ export type ProjectCreateWithoutCostPlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2229,10 +3486,15 @@ export type ProjectCreateWithoutCostPlansInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCostPlansInput = {
@@ -2252,6 +3514,8 @@ export type ProjectUncheckedCreateWithoutCostPlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2263,10 +3527,15 @@ export type ProjectUncheckedCreateWithoutCostPlansInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCostPlansInput = {
@@ -2301,6 +3570,8 @@ export type ProjectUpdateWithoutCostPlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2313,10 +3584,15 @@ export type ProjectUpdateWithoutCostPlansInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCostPlansInput = {
@@ -2336,6 +3612,8 @@ export type ProjectUncheckedUpdateWithoutCostPlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2347,10 +3625,15 @@ export type ProjectUncheckedUpdateWithoutCostPlansInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutCreditPlansInput = {
@@ -2369,6 +3652,8 @@ export type ProjectCreateWithoutCreditPlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2381,10 +3666,15 @@ export type ProjectCreateWithoutCreditPlansInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCreditPlansInput = {
@@ -2404,6 +3694,8 @@ export type ProjectUncheckedCreateWithoutCreditPlansInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2415,10 +3707,15 @@ export type ProjectUncheckedCreateWithoutCreditPlansInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
   userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCreditPlansInput = {
@@ -2453,6 +3750,8 @@ export type ProjectUpdateWithoutCreditPlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2465,10 +3764,15 @@ export type ProjectUpdateWithoutCreditPlansInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCreditPlansInput = {
@@ -2488,6 +3792,8 @@ export type ProjectUncheckedUpdateWithoutCreditPlansInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2499,10 +3805,15 @@ export type ProjectUncheckedUpdateWithoutCreditPlansInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutUserPermissionsInput = {
@@ -2521,6 +3832,8 @@ export type ProjectCreateWithoutUserPermissionsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2533,10 +3846,15 @@ export type ProjectCreateWithoutUserPermissionsInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUserPermissionsInput = {
@@ -2556,6 +3874,8 @@ export type ProjectUncheckedCreateWithoutUserPermissionsInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2567,10 +3887,15 @@ export type ProjectUncheckedCreateWithoutUserPermissionsInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProjectInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProjectInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProjectInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProjectInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProjectInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProjectInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProjectInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProjectInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProjectInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedCreateNestedManyWithoutProjectInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUserPermissionsInput = {
@@ -2605,6 +3930,8 @@ export type ProjectUpdateWithoutUserPermissionsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2617,10 +3944,15 @@ export type ProjectUpdateWithoutUserPermissionsInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUserPermissionsInput = {
@@ -2640,6 +3972,8 @@ export type ProjectUncheckedUpdateWithoutUserPermissionsInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2651,10 +3985,15 @@ export type ProjectUncheckedUpdateWithoutUserPermissionsInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyProgramInput = {
@@ -2673,6 +4012,8 @@ export type ProjectCreateManyProgramInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2698,6 +4039,8 @@ export type ProjectUpdateWithoutProgramInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2709,11 +4052,16 @@ export type ProjectUpdateWithoutProgramInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutProgramInput = {
@@ -2732,6 +4080,8 @@ export type ProjectUncheckedUpdateWithoutProgramInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2743,11 +4093,16 @@ export type ProjectUncheckedUpdateWithoutProgramInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutProgramInput = {
@@ -2766,6 +4121,8 @@ export type ProjectUncheckedUpdateManyWithoutProgramInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2792,6 +4149,8 @@ export type ProjectCreateManyActiveBaselineInput = {
   closureStartDate?: Date | string | null
   closureEndDate?: Date | string | null
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Date | string | null
   projectManager?: string | null
   priority?: $Enums.Priority
   progress?: number | null
@@ -2816,6 +4175,8 @@ export type ProjectUpdateWithoutActiveBaselineInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2827,11 +4188,16 @@ export type ProjectUpdateWithoutActiveBaselineInput = {
   epics?: Prisma.EpicUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutActiveBaselineInput = {
@@ -2851,6 +4217,8 @@ export type ProjectUncheckedUpdateWithoutActiveBaselineInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2861,11 +4229,16 @@ export type ProjectUncheckedUpdateWithoutActiveBaselineInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProjectNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProjectNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProjectNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProjectNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProjectNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProjectNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProjectNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProjectNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProjectNestedInput
   userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProjectNestedInput
+  actualCostsSnapshots?: Prisma.ProjectActualCostsSnapshotUncheckedUpdateManyWithoutProjectNestedInput
+  planCostsBreakdowns?: Prisma.ProjectPlanCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
+  istCostsBreakdowns?: Prisma.ProjectIstCostsBreakdownUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutActiveBaselineInput = {
@@ -2885,6 +4258,8 @@ export type ProjectUncheckedUpdateManyWithoutActiveBaselineInput = {
   closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  cachedPlanCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  planCostsUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   projectManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
   progress?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2903,11 +4278,16 @@ export type ProjectCountOutputType = {
   epics: number
   actualHours: number
   baselines: number
+  basisplanungen: number
   budgets: number
   costPlans: number
   creditPlans: number
   resourcePlans: number
+  costCenters: number
   userPermissions: number
+  actualCostsSnapshots: number
+  planCostsBreakdowns: number
+  istCostsBreakdowns: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2915,11 +4295,16 @@ export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   epics?: boolean | ProjectCountOutputTypeCountEpicsArgs
   actualHours?: boolean | ProjectCountOutputTypeCountActualHoursArgs
   baselines?: boolean | ProjectCountOutputTypeCountBaselinesArgs
+  basisplanungen?: boolean | ProjectCountOutputTypeCountBasisplanungenArgs
   budgets?: boolean | ProjectCountOutputTypeCountBudgetsArgs
   costPlans?: boolean | ProjectCountOutputTypeCountCostPlansArgs
   creditPlans?: boolean | ProjectCountOutputTypeCountCreditPlansArgs
   resourcePlans?: boolean | ProjectCountOutputTypeCountResourcePlansArgs
+  costCenters?: boolean | ProjectCountOutputTypeCountCostCentersArgs
   userPermissions?: boolean | ProjectCountOutputTypeCountUserPermissionsArgs
+  actualCostsSnapshots?: boolean | ProjectCountOutputTypeCountActualCostsSnapshotsArgs
+  planCostsBreakdowns?: boolean | ProjectCountOutputTypeCountPlanCostsBreakdownsArgs
+  istCostsBreakdowns?: boolean | ProjectCountOutputTypeCountIstCostsBreakdownsArgs
 }
 
 /**
@@ -2963,6 +4348,13 @@ export type ProjectCountOutputTypeCountBaselinesArgs<ExtArgs extends runtime.Typ
 /**
  * ProjectCountOutputType without action
  */
+export type ProjectCountOutputTypeCountBasisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BasisplanungWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
 export type ProjectCountOutputTypeCountBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BudgetWhereInput
 }
@@ -2991,8 +4383,36 @@ export type ProjectCountOutputTypeCountResourcePlansArgs<ExtArgs extends runtime
 /**
  * ProjectCountOutputType without action
  */
+export type ProjectCountOutputTypeCountCostCentersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostCenterWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
 export type ProjectCountOutputTypeCountUserPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserPermissionWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountActualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectActualCostsSnapshotWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountPlanCostsBreakdownsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectPlanCostsBreakdownWhereInput
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountIstCostsBreakdownsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProjectIstCostsBreakdownWhereInput
 }
 
 
@@ -3013,6 +4433,8 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   closureStartDate?: boolean
   closureEndDate?: boolean
   budget?: boolean
+  cachedPlanCosts?: boolean
+  planCostsUpdatedAt?: boolean
   projectManager?: boolean
   priority?: boolean
   progress?: boolean
@@ -3026,11 +4448,16 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   epics?: boolean | Prisma.Project$epicsArgs<ExtArgs>
   actualHours?: boolean | Prisma.Project$actualHoursArgs<ExtArgs>
   baselines?: boolean | Prisma.Project$baselinesArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.Project$basisplanungenArgs<ExtArgs>
   budgets?: boolean | Prisma.Project$budgetsArgs<ExtArgs>
   costPlans?: boolean | Prisma.Project$costPlansArgs<ExtArgs>
   creditPlans?: boolean | Prisma.Project$creditPlansArgs<ExtArgs>
   resourcePlans?: boolean | Prisma.Project$resourcePlansArgs<ExtArgs>
+  costCenters?: boolean | Prisma.Project$costCentersArgs<ExtArgs>
   userPermissions?: boolean | Prisma.Project$userPermissionsArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.Project$actualCostsSnapshotsArgs<ExtArgs>
+  planCostsBreakdowns?: boolean | Prisma.Project$planCostsBreakdownsArgs<ExtArgs>
+  istCostsBreakdowns?: boolean | Prisma.Project$istCostsBreakdownsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -3051,6 +4478,8 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   closureStartDate?: boolean
   closureEndDate?: boolean
   budget?: boolean
+  cachedPlanCosts?: boolean
+  planCostsUpdatedAt?: boolean
   projectManager?: boolean
   priority?: boolean
   progress?: boolean
@@ -3079,6 +4508,8 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   closureStartDate?: boolean
   closureEndDate?: boolean
   budget?: boolean
+  cachedPlanCosts?: boolean
+  planCostsUpdatedAt?: boolean
   projectManager?: boolean
   priority?: boolean
   progress?: boolean
@@ -3107,6 +4538,8 @@ export type ProjectSelectScalar = {
   closureStartDate?: boolean
   closureEndDate?: boolean
   budget?: boolean
+  cachedPlanCosts?: boolean
+  planCostsUpdatedAt?: boolean
   projectManager?: boolean
   priority?: boolean
   progress?: boolean
@@ -3116,7 +4549,7 @@ export type ProjectSelectScalar = {
   updatedDate?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "internalId" | "description" | "programId" | "projectType" | "status" | "startDate" | "endDate" | "initializationStartDate" | "initializationEndDate" | "executionStartDate" | "executionEndDate" | "closureStartDate" | "closureEndDate" | "budget" | "projectManager" | "priority" | "progress" | "isActive" | "activeBaselineId" | "createdDate" | "updatedDate", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "internalId" | "description" | "programId" | "projectType" | "status" | "startDate" | "endDate" | "initializationStartDate" | "initializationEndDate" | "executionStartDate" | "executionEndDate" | "closureStartDate" | "closureEndDate" | "budget" | "cachedPlanCosts" | "planCostsUpdatedAt" | "projectManager" | "priority" | "progress" | "isActive" | "activeBaselineId" | "createdDate" | "updatedDate", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   activeBaseline?: boolean | Prisma.Project$activeBaselineArgs<ExtArgs>
@@ -3124,11 +4557,16 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   epics?: boolean | Prisma.Project$epicsArgs<ExtArgs>
   actualHours?: boolean | Prisma.Project$actualHoursArgs<ExtArgs>
   baselines?: boolean | Prisma.Project$baselinesArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.Project$basisplanungenArgs<ExtArgs>
   budgets?: boolean | Prisma.Project$budgetsArgs<ExtArgs>
   costPlans?: boolean | Prisma.Project$costPlansArgs<ExtArgs>
   creditPlans?: boolean | Prisma.Project$creditPlansArgs<ExtArgs>
   resourcePlans?: boolean | Prisma.Project$resourcePlansArgs<ExtArgs>
+  costCenters?: boolean | Prisma.Project$costCentersArgs<ExtArgs>
   userPermissions?: boolean | Prisma.Project$userPermissionsArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.Project$actualCostsSnapshotsArgs<ExtArgs>
+  planCostsBreakdowns?: boolean | Prisma.Project$planCostsBreakdownsArgs<ExtArgs>
+  istCostsBreakdowns?: boolean | Prisma.Project$istCostsBreakdownsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3149,11 +4587,16 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     epics: Prisma.$EpicPayload<ExtArgs>[]
     actualHours: Prisma.$ActualHourPayload<ExtArgs>[]
     baselines: Prisma.$BaselinePayload<ExtArgs>[]
+    basisplanungen: Prisma.$BasisplanungPayload<ExtArgs>[]
     budgets: Prisma.$BudgetPayload<ExtArgs>[]
     costPlans: Prisma.$CostPlanPayload<ExtArgs>[]
     creditPlans: Prisma.$CreditPlanPayload<ExtArgs>[]
     resourcePlans: Prisma.$ResourcePlanPayload<ExtArgs>[]
+    costCenters: Prisma.$CostCenterPayload<ExtArgs>[]
     userPermissions: Prisma.$UserPermissionPayload<ExtArgs>[]
+    actualCostsSnapshots: Prisma.$ProjectActualCostsSnapshotPayload<ExtArgs>[]
+    planCostsBreakdowns: Prisma.$ProjectPlanCostsBreakdownPayload<ExtArgs>[]
+    istCostsBreakdowns: Prisma.$ProjectIstCostsBreakdownPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3172,6 +4615,8 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     closureStartDate: Date | null
     closureEndDate: Date | null
     budget: runtime.Decimal | null
+    cachedPlanCosts: runtime.Decimal | null
+    planCostsUpdatedAt: Date | null
     projectManager: string | null
     priority: $Enums.Priority
     progress: number | null
@@ -3579,11 +5024,16 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   epics<T extends Prisma.Project$epicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$epicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   actualHours<T extends Prisma.Project$actualHoursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$actualHoursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActualHourPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   baselines<T extends Prisma.Project$baselinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$baselinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BaselinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  basisplanungen<T extends Prisma.Project$basisplanungenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$basisplanungenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BasisplanungPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   budgets<T extends Prisma.Project$budgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$budgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costPlans<T extends Prisma.Project$costPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$costPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditPlans<T extends Prisma.Project$creditPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$creditPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resourcePlans<T extends Prisma.Project$resourcePlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$resourcePlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  costCenters<T extends Prisma.Project$costCentersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$costCentersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostCenterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userPermissions<T extends Prisma.Project$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  actualCostsSnapshots<T extends Prisma.Project$actualCostsSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$actualCostsSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectActualCostsSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  planCostsBreakdowns<T extends Prisma.Project$planCostsBreakdownsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$planCostsBreakdownsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPlanCostsBreakdownPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  istCostsBreakdowns<T extends Prisma.Project$istCostsBreakdownsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$istCostsBreakdownsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectIstCostsBreakdownPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3629,6 +5079,8 @@ export interface ProjectFieldRefs {
   readonly closureStartDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly closureEndDate: Prisma.FieldRef<"Project", 'DateTime'>
   readonly budget: Prisma.FieldRef<"Project", 'Decimal'>
+  readonly cachedPlanCosts: Prisma.FieldRef<"Project", 'Decimal'>
+  readonly planCostsUpdatedAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly projectManager: Prisma.FieldRef<"Project", 'String'>
   readonly priority: Prisma.FieldRef<"Project", 'Priority'>
   readonly progress: Prisma.FieldRef<"Project", 'Int'>
@@ -4147,6 +5599,30 @@ export type Project$baselinesArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+ * Project.basisplanungen
+ */
+export type Project$basisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Basisplanung
+   */
+  select?: Prisma.BasisplanungSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Basisplanung
+   */
+  omit?: Prisma.BasisplanungOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BasisplanungInclude<ExtArgs> | null
+  where?: Prisma.BasisplanungWhereInput
+  orderBy?: Prisma.BasisplanungOrderByWithRelationInput | Prisma.BasisplanungOrderByWithRelationInput[]
+  cursor?: Prisma.BasisplanungWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BasisplanungScalarFieldEnum | Prisma.BasisplanungScalarFieldEnum[]
+}
+
+/**
  * Project.budgets
  */
 export type Project$budgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4243,6 +5719,30 @@ export type Project$resourcePlansArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Project.costCenters
+ */
+export type Project$costCentersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostCenter
+   */
+  select?: Prisma.CostCenterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostCenter
+   */
+  omit?: Prisma.CostCenterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostCenterInclude<ExtArgs> | null
+  where?: Prisma.CostCenterWhereInput
+  orderBy?: Prisma.CostCenterOrderByWithRelationInput | Prisma.CostCenterOrderByWithRelationInput[]
+  cursor?: Prisma.CostCenterWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostCenterScalarFieldEnum | Prisma.CostCenterScalarFieldEnum[]
+}
+
+/**
  * Project.userPermissions
  */
 export type Project$userPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4264,6 +5764,78 @@ export type Project$userPermissionsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.UserPermissionScalarFieldEnum | Prisma.UserPermissionScalarFieldEnum[]
+}
+
+/**
+ * Project.actualCostsSnapshots
+ */
+export type Project$actualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectActualCostsSnapshot
+   */
+  select?: Prisma.ProjectActualCostsSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectActualCostsSnapshot
+   */
+  omit?: Prisma.ProjectActualCostsSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectActualCostsSnapshotInclude<ExtArgs> | null
+  where?: Prisma.ProjectActualCostsSnapshotWhereInput
+  orderBy?: Prisma.ProjectActualCostsSnapshotOrderByWithRelationInput | Prisma.ProjectActualCostsSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectActualCostsSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectActualCostsSnapshotScalarFieldEnum | Prisma.ProjectActualCostsSnapshotScalarFieldEnum[]
+}
+
+/**
+ * Project.planCostsBreakdowns
+ */
+export type Project$planCostsBreakdownsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectPlanCostsBreakdown
+   */
+  select?: Prisma.ProjectPlanCostsBreakdownSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectPlanCostsBreakdown
+   */
+  omit?: Prisma.ProjectPlanCostsBreakdownOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectPlanCostsBreakdownInclude<ExtArgs> | null
+  where?: Prisma.ProjectPlanCostsBreakdownWhereInput
+  orderBy?: Prisma.ProjectPlanCostsBreakdownOrderByWithRelationInput | Prisma.ProjectPlanCostsBreakdownOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectPlanCostsBreakdownWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectPlanCostsBreakdownScalarFieldEnum | Prisma.ProjectPlanCostsBreakdownScalarFieldEnum[]
+}
+
+/**
+ * Project.istCostsBreakdowns
+ */
+export type Project$istCostsBreakdownsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectIstCostsBreakdown
+   */
+  select?: Prisma.ProjectIstCostsBreakdownSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectIstCostsBreakdown
+   */
+  omit?: Prisma.ProjectIstCostsBreakdownOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectIstCostsBreakdownInclude<ExtArgs> | null
+  where?: Prisma.ProjectIstCostsBreakdownWhereInput
+  orderBy?: Prisma.ProjectIstCostsBreakdownOrderByWithRelationInput | Prisma.ProjectIstCostsBreakdownOrderByWithRelationInput[]
+  cursor?: Prisma.ProjectIstCostsBreakdownWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProjectIstCostsBreakdownScalarFieldEnum | Prisma.ProjectIstCostsBreakdownScalarFieldEnum[]
 }
 
 /**

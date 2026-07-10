@@ -32,6 +32,8 @@ export type MitarbeiterMinAggregateOutputType = {
   email: string | null
   anstellung: $Enums.FteType | null
   supplier: string | null
+  departement: string | null
+  verwaltungseinheit: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -45,6 +47,8 @@ export type MitarbeiterMaxAggregateOutputType = {
   email: string | null
   anstellung: $Enums.FteType | null
   supplier: string | null
+  departement: string | null
+  verwaltungseinheit: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -58,6 +62,8 @@ export type MitarbeiterCountAggregateOutputType = {
   email: number
   anstellung: number
   supplier: number
+  departement: number
+  verwaltungseinheit: number
   costCenters: number
   isActive: number
   createdDate: number
@@ -74,6 +80,8 @@ export type MitarbeiterMinAggregateInputType = {
   email?: true
   anstellung?: true
   supplier?: true
+  departement?: true
+  verwaltungseinheit?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -87,6 +95,8 @@ export type MitarbeiterMaxAggregateInputType = {
   email?: true
   anstellung?: true
   supplier?: true
+  departement?: true
+  verwaltungseinheit?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -100,6 +110,8 @@ export type MitarbeiterCountAggregateInputType = {
   email?: true
   anstellung?: true
   supplier?: true
+  departement?: true
+  verwaltungseinheit?: true
   costCenters?: true
   isActive?: true
   createdDate?: true
@@ -187,6 +199,8 @@ export type MitarbeiterGroupByOutputType = {
   email: string | null
   anstellung: $Enums.FteType | null
   supplier: string | null
+  departement: string | null
+  verwaltungseinheit: string | null
   costCenters: runtime.JsonValue | null
   isActive: boolean
   createdDate: Date
@@ -222,11 +236,15 @@ export type MitarbeiterWhereInput = {
   email?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
   anstellung?: Prisma.EnumFteTypeNullableFilter<"Mitarbeiter"> | $Enums.FteType | null
   supplier?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
+  departement?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
+  verwaltungseinheit?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
   costCenters?: Prisma.JsonNullableFilter<"Mitarbeiter">
   isActive?: Prisma.BoolFilter<"Mitarbeiter"> | boolean
   createdDate?: Prisma.DateTimeFilter<"Mitarbeiter"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"Mitarbeiter"> | Date | string
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  ownedCostCenters?: Prisma.CostCenterListRelationFilter
+  ownedEpics?: Prisma.EpicListRelationFilter
 }
 
 export type MitarbeiterOrderByWithRelationInput = {
@@ -237,11 +255,15 @@ export type MitarbeiterOrderByWithRelationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   anstellung?: Prisma.SortOrderInput | Prisma.SortOrder
   supplier?: Prisma.SortOrderInput | Prisma.SortOrder
+  departement?: Prisma.SortOrderInput | Prisma.SortOrder
+  verwaltungseinheit?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenters?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
   resourcePlans?: Prisma.ResourcePlanOrderByRelationAggregateInput
+  ownedCostCenters?: Prisma.CostCenterOrderByRelationAggregateInput
+  ownedEpics?: Prisma.EpicOrderByRelationAggregateInput
 }
 
 export type MitarbeiterWhereUniqueInput = Prisma.AtLeast<{
@@ -255,11 +277,15 @@ export type MitarbeiterWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
   anstellung?: Prisma.EnumFteTypeNullableFilter<"Mitarbeiter"> | $Enums.FteType | null
   supplier?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
+  departement?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
+  verwaltungseinheit?: Prisma.StringNullableFilter<"Mitarbeiter"> | string | null
   costCenters?: Prisma.JsonNullableFilter<"Mitarbeiter">
   isActive?: Prisma.BoolFilter<"Mitarbeiter"> | boolean
   createdDate?: Prisma.DateTimeFilter<"Mitarbeiter"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"Mitarbeiter"> | Date | string
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  ownedCostCenters?: Prisma.CostCenterListRelationFilter
+  ownedEpics?: Prisma.EpicListRelationFilter
 }, "id" | "personalNumber">
 
 export type MitarbeiterOrderByWithAggregationInput = {
@@ -270,6 +296,8 @@ export type MitarbeiterOrderByWithAggregationInput = {
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   anstellung?: Prisma.SortOrderInput | Prisma.SortOrder
   supplier?: Prisma.SortOrderInput | Prisma.SortOrder
+  departement?: Prisma.SortOrderInput | Prisma.SortOrder
+  verwaltungseinheit?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenters?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -290,6 +318,8 @@ export type MitarbeiterScalarWhereWithAggregatesInput = {
   email?: Prisma.StringNullableWithAggregatesFilter<"Mitarbeiter"> | string | null
   anstellung?: Prisma.EnumFteTypeNullableWithAggregatesFilter<"Mitarbeiter"> | $Enums.FteType | null
   supplier?: Prisma.StringNullableWithAggregatesFilter<"Mitarbeiter"> | string | null
+  departement?: Prisma.StringNullableWithAggregatesFilter<"Mitarbeiter"> | string | null
+  verwaltungseinheit?: Prisma.StringNullableWithAggregatesFilter<"Mitarbeiter"> | string | null
   costCenters?: Prisma.JsonNullableWithAggregatesFilter<"Mitarbeiter">
   isActive?: Prisma.BoolWithAggregatesFilter<"Mitarbeiter"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"Mitarbeiter"> | Date | string
@@ -304,11 +334,15 @@ export type MitarbeiterCreateInput = {
   email?: string | null
   anstellung?: $Enums.FteType | null
   supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutMitarbeiterInput
+  ownedCostCenters?: Prisma.CostCenterCreateNestedManyWithoutOwnerInput
+  ownedEpics?: Prisma.EpicCreateNestedManyWithoutOwnerInput
 }
 
 export type MitarbeiterUncheckedCreateInput = {
@@ -319,11 +353,15 @@ export type MitarbeiterUncheckedCreateInput = {
   email?: string | null
   anstellung?: $Enums.FteType | null
   supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutMitarbeiterInput
+  ownedCostCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutOwnerInput
+  ownedEpics?: Prisma.EpicUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type MitarbeiterUpdateInput = {
@@ -334,11 +372,15 @@ export type MitarbeiterUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutMitarbeiterNestedInput
+  ownedCostCenters?: Prisma.CostCenterUpdateManyWithoutOwnerNestedInput
+  ownedEpics?: Prisma.EpicUpdateManyWithoutOwnerNestedInput
 }
 
 export type MitarbeiterUncheckedUpdateInput = {
@@ -349,11 +391,15 @@ export type MitarbeiterUncheckedUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutMitarbeiterNestedInput
+  ownedCostCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedEpics?: Prisma.EpicUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 export type MitarbeiterCreateManyInput = {
@@ -364,6 +410,8 @@ export type MitarbeiterCreateManyInput = {
   email?: string | null
   anstellung?: $Enums.FteType | null
   supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdDate?: Date | string
@@ -378,6 +426,8 @@ export type MitarbeiterUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,6 +442,8 @@ export type MitarbeiterUncheckedUpdateManyInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -411,6 +463,8 @@ export type MitarbeiterCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   anstellung?: Prisma.SortOrder
   supplier?: Prisma.SortOrder
+  departement?: Prisma.SortOrder
+  verwaltungseinheit?: Prisma.SortOrder
   costCenters?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -425,6 +479,8 @@ export type MitarbeiterMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   anstellung?: Prisma.SortOrder
   supplier?: Prisma.SortOrder
+  departement?: Prisma.SortOrder
+  verwaltungseinheit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -438,9 +494,43 @@ export type MitarbeiterMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   anstellung?: Prisma.SortOrder
   supplier?: Prisma.SortOrder
+  departement?: Prisma.SortOrder
+  verwaltungseinheit?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
+}
+
+export type MitarbeiterCreateNestedOneWithoutOwnedCostCentersInput = {
+  create?: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedCostCentersInput>
+  connectOrCreate?: Prisma.MitarbeiterCreateOrConnectWithoutOwnedCostCentersInput
+  connect?: Prisma.MitarbeiterWhereUniqueInput
+}
+
+export type MitarbeiterUpdateOneWithoutOwnedCostCentersNestedInput = {
+  create?: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedCostCentersInput>
+  connectOrCreate?: Prisma.MitarbeiterCreateOrConnectWithoutOwnedCostCentersInput
+  upsert?: Prisma.MitarbeiterUpsertWithoutOwnedCostCentersInput
+  disconnect?: Prisma.MitarbeiterWhereInput | boolean
+  delete?: Prisma.MitarbeiterWhereInput | boolean
+  connect?: Prisma.MitarbeiterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MitarbeiterUpdateToOneWithWhereWithoutOwnedCostCentersInput, Prisma.MitarbeiterUpdateWithoutOwnedCostCentersInput>, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedCostCentersInput>
+}
+
+export type MitarbeiterCreateNestedOneWithoutOwnedEpicsInput = {
+  create?: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedEpicsInput>
+  connectOrCreate?: Prisma.MitarbeiterCreateOrConnectWithoutOwnedEpicsInput
+  connect?: Prisma.MitarbeiterWhereUniqueInput
+}
+
+export type MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput = {
+  create?: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedEpicsInput>
+  connectOrCreate?: Prisma.MitarbeiterCreateOrConnectWithoutOwnedEpicsInput
+  upsert?: Prisma.MitarbeiterUpsertWithoutOwnedEpicsInput
+  disconnect?: Prisma.MitarbeiterWhereInput | boolean
+  delete?: Prisma.MitarbeiterWhereInput | boolean
+  connect?: Prisma.MitarbeiterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MitarbeiterUpdateToOneWithWhereWithoutOwnedEpicsInput, Prisma.MitarbeiterUpdateWithoutOwnedEpicsInput>, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedEpicsInput>
 }
 
 export type MitarbeiterCreateNestedOneWithoutResourcePlansInput = {
@@ -463,6 +553,182 @@ export type NullableEnumFteTypeFieldUpdateOperationsInput = {
   set?: $Enums.FteType | null
 }
 
+export type MitarbeiterCreateWithoutOwnedCostCentersInput = {
+  id?: string
+  personalNumber: string
+  lastName: string
+  firstName: string
+  email?: string | null
+  anstellung?: $Enums.FteType | null
+  supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutMitarbeiterInput
+  ownedEpics?: Prisma.EpicCreateNestedManyWithoutOwnerInput
+}
+
+export type MitarbeiterUncheckedCreateWithoutOwnedCostCentersInput = {
+  id?: string
+  personalNumber: string
+  lastName: string
+  firstName: string
+  email?: string | null
+  anstellung?: $Enums.FteType | null
+  supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutMitarbeiterInput
+  ownedEpics?: Prisma.EpicUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type MitarbeiterCreateOrConnectWithoutOwnedCostCentersInput = {
+  where: Prisma.MitarbeiterWhereUniqueInput
+  create: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedCostCentersInput>
+}
+
+export type MitarbeiterUpsertWithoutOwnedCostCentersInput = {
+  update: Prisma.XOR<Prisma.MitarbeiterUpdateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedCostCentersInput>
+  create: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedCostCentersInput>
+  where?: Prisma.MitarbeiterWhereInput
+}
+
+export type MitarbeiterUpdateToOneWithWhereWithoutOwnedCostCentersInput = {
+  where?: Prisma.MitarbeiterWhereInput
+  data: Prisma.XOR<Prisma.MitarbeiterUpdateWithoutOwnedCostCentersInput, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedCostCentersInput>
+}
+
+export type MitarbeiterUpdateWithoutOwnedCostCentersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personalNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutMitarbeiterNestedInput
+  ownedEpics?: Prisma.EpicUpdateManyWithoutOwnerNestedInput
+}
+
+export type MitarbeiterUncheckedUpdateWithoutOwnedCostCentersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personalNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutMitarbeiterNestedInput
+  ownedEpics?: Prisma.EpicUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
+export type MitarbeiterCreateWithoutOwnedEpicsInput = {
+  id?: string
+  personalNumber: string
+  lastName: string
+  firstName: string
+  email?: string | null
+  anstellung?: $Enums.FteType | null
+  supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutMitarbeiterInput
+  ownedCostCenters?: Prisma.CostCenterCreateNestedManyWithoutOwnerInput
+}
+
+export type MitarbeiterUncheckedCreateWithoutOwnedEpicsInput = {
+  id?: string
+  personalNumber: string
+  lastName: string
+  firstName: string
+  email?: string | null
+  anstellung?: $Enums.FteType | null
+  supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutMitarbeiterInput
+  ownedCostCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type MitarbeiterCreateOrConnectWithoutOwnedEpicsInput = {
+  where: Prisma.MitarbeiterWhereUniqueInput
+  create: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedEpicsInput>
+}
+
+export type MitarbeiterUpsertWithoutOwnedEpicsInput = {
+  update: Prisma.XOR<Prisma.MitarbeiterUpdateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedEpicsInput>
+  create: Prisma.XOR<Prisma.MitarbeiterCreateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedCreateWithoutOwnedEpicsInput>
+  where?: Prisma.MitarbeiterWhereInput
+}
+
+export type MitarbeiterUpdateToOneWithWhereWithoutOwnedEpicsInput = {
+  where?: Prisma.MitarbeiterWhereInput
+  data: Prisma.XOR<Prisma.MitarbeiterUpdateWithoutOwnedEpicsInput, Prisma.MitarbeiterUncheckedUpdateWithoutOwnedEpicsInput>
+}
+
+export type MitarbeiterUpdateWithoutOwnedEpicsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personalNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutMitarbeiterNestedInput
+  ownedCostCenters?: Prisma.CostCenterUpdateManyWithoutOwnerNestedInput
+}
+
+export type MitarbeiterUncheckedUpdateWithoutOwnedEpicsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  personalNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
+  supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutMitarbeiterNestedInput
+  ownedCostCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutOwnerNestedInput
+}
+
 export type MitarbeiterCreateWithoutResourcePlansInput = {
   id?: string
   personalNumber: string
@@ -471,10 +737,14 @@ export type MitarbeiterCreateWithoutResourcePlansInput = {
   email?: string | null
   anstellung?: $Enums.FteType | null
   supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
+  ownedCostCenters?: Prisma.CostCenterCreateNestedManyWithoutOwnerInput
+  ownedEpics?: Prisma.EpicCreateNestedManyWithoutOwnerInput
 }
 
 export type MitarbeiterUncheckedCreateWithoutResourcePlansInput = {
@@ -485,10 +755,14 @@ export type MitarbeiterUncheckedCreateWithoutResourcePlansInput = {
   email?: string | null
   anstellung?: $Enums.FteType | null
   supplier?: string | null
+  departement?: string | null
+  verwaltungseinheit?: string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
+  ownedCostCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutOwnerInput
+  ownedEpics?: Prisma.EpicUncheckedCreateNestedManyWithoutOwnerInput
 }
 
 export type MitarbeiterCreateOrConnectWithoutResourcePlansInput = {
@@ -515,10 +789,14 @@ export type MitarbeiterUpdateWithoutResourcePlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedCostCenters?: Prisma.CostCenterUpdateManyWithoutOwnerNestedInput
+  ownedEpics?: Prisma.EpicUpdateManyWithoutOwnerNestedInput
 }
 
 export type MitarbeiterUncheckedUpdateWithoutResourcePlansInput = {
@@ -529,10 +807,14 @@ export type MitarbeiterUncheckedUpdateWithoutResourcePlansInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   anstellung?: Prisma.NullableEnumFteTypeFieldUpdateOperationsInput | $Enums.FteType | null
   supplier?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  departement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  verwaltungseinheit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenters?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedCostCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutOwnerNestedInput
+  ownedEpics?: Prisma.EpicUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -542,10 +824,14 @@ export type MitarbeiterUncheckedUpdateWithoutResourcePlansInput = {
 
 export type MitarbeiterCountOutputType = {
   resourcePlans: number
+  ownedCostCenters: number
+  ownedEpics: number
 }
 
 export type MitarbeiterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   resourcePlans?: boolean | MitarbeiterCountOutputTypeCountResourcePlansArgs
+  ownedCostCenters?: boolean | MitarbeiterCountOutputTypeCountOwnedCostCentersArgs
+  ownedEpics?: boolean | MitarbeiterCountOutputTypeCountOwnedEpicsArgs
 }
 
 /**
@@ -565,6 +851,20 @@ export type MitarbeiterCountOutputTypeCountResourcePlansArgs<ExtArgs extends run
   where?: Prisma.ResourcePlanWhereInput
 }
 
+/**
+ * MitarbeiterCountOutputType without action
+ */
+export type MitarbeiterCountOutputTypeCountOwnedCostCentersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostCenterWhereInput
+}
+
+/**
+ * MitarbeiterCountOutputType without action
+ */
+export type MitarbeiterCountOutputTypeCountOwnedEpicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EpicWhereInput
+}
+
 
 export type MitarbeiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -574,11 +874,15 @@ export type MitarbeiterSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   email?: boolean
   anstellung?: boolean
   supplier?: boolean
+  departement?: boolean
+  verwaltungseinheit?: boolean
   costCenters?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
   resourcePlans?: boolean | Prisma.Mitarbeiter$resourcePlansArgs<ExtArgs>
+  ownedCostCenters?: boolean | Prisma.Mitarbeiter$ownedCostCentersArgs<ExtArgs>
+  ownedEpics?: boolean | Prisma.Mitarbeiter$ownedEpicsArgs<ExtArgs>
   _count?: boolean | Prisma.MitarbeiterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mitarbeiter"]>
 
@@ -590,6 +894,8 @@ export type MitarbeiterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   email?: boolean
   anstellung?: boolean
   supplier?: boolean
+  departement?: boolean
+  verwaltungseinheit?: boolean
   costCenters?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -604,6 +910,8 @@ export type MitarbeiterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   email?: boolean
   anstellung?: boolean
   supplier?: boolean
+  departement?: boolean
+  verwaltungseinheit?: boolean
   costCenters?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -618,15 +926,19 @@ export type MitarbeiterSelectScalar = {
   email?: boolean
   anstellung?: boolean
   supplier?: boolean
+  departement?: boolean
+  verwaltungseinheit?: boolean
   costCenters?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type MitarbeiterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personalNumber" | "lastName" | "firstName" | "email" | "anstellung" | "supplier" | "costCenters" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["mitarbeiter"]>
+export type MitarbeiterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "personalNumber" | "lastName" | "firstName" | "email" | "anstellung" | "supplier" | "departement" | "verwaltungseinheit" | "costCenters" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["mitarbeiter"]>
 export type MitarbeiterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   resourcePlans?: boolean | Prisma.Mitarbeiter$resourcePlansArgs<ExtArgs>
+  ownedCostCenters?: boolean | Prisma.Mitarbeiter$ownedCostCentersArgs<ExtArgs>
+  ownedEpics?: boolean | Prisma.Mitarbeiter$ownedEpicsArgs<ExtArgs>
   _count?: boolean | Prisma.MitarbeiterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MitarbeiterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -636,6 +948,8 @@ export type $MitarbeiterPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "Mitarbeiter"
   objects: {
     resourcePlans: Prisma.$ResourcePlanPayload<ExtArgs>[]
+    ownedCostCenters: Prisma.$CostCenterPayload<ExtArgs>[]
+    ownedEpics: Prisma.$EpicPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -645,6 +959,8 @@ export type $MitarbeiterPayload<ExtArgs extends runtime.Types.Extensions.Interna
     email: string | null
     anstellung: $Enums.FteType | null
     supplier: string | null
+    departement: string | null
+    verwaltungseinheit: string | null
     costCenters: runtime.JsonValue | null
     isActive: boolean
     createdDate: Date
@@ -1044,6 +1360,8 @@ readonly fields: MitarbeiterFieldRefs;
 export interface Prisma__MitarbeiterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   resourcePlans<T extends Prisma.Mitarbeiter$resourcePlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mitarbeiter$resourcePlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedCostCenters<T extends Prisma.Mitarbeiter$ownedCostCentersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mitarbeiter$ownedCostCentersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostCenterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ownedEpics<T extends Prisma.Mitarbeiter$ownedEpicsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mitarbeiter$ownedEpicsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1080,6 +1398,8 @@ export interface MitarbeiterFieldRefs {
   readonly email: Prisma.FieldRef<"Mitarbeiter", 'String'>
   readonly anstellung: Prisma.FieldRef<"Mitarbeiter", 'FteType'>
   readonly supplier: Prisma.FieldRef<"Mitarbeiter", 'String'>
+  readonly departement: Prisma.FieldRef<"Mitarbeiter", 'String'>
+  readonly verwaltungseinheit: Prisma.FieldRef<"Mitarbeiter", 'String'>
   readonly costCenters: Prisma.FieldRef<"Mitarbeiter", 'Json'>
   readonly isActive: Prisma.FieldRef<"Mitarbeiter", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"Mitarbeiter", 'DateTime'>
@@ -1493,6 +1813,54 @@ export type Mitarbeiter$resourcePlansArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.ResourcePlanScalarFieldEnum | Prisma.ResourcePlanScalarFieldEnum[]
+}
+
+/**
+ * Mitarbeiter.ownedCostCenters
+ */
+export type Mitarbeiter$ownedCostCentersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostCenter
+   */
+  select?: Prisma.CostCenterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostCenter
+   */
+  omit?: Prisma.CostCenterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostCenterInclude<ExtArgs> | null
+  where?: Prisma.CostCenterWhereInput
+  orderBy?: Prisma.CostCenterOrderByWithRelationInput | Prisma.CostCenterOrderByWithRelationInput[]
+  cursor?: Prisma.CostCenterWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostCenterScalarFieldEnum | Prisma.CostCenterScalarFieldEnum[]
+}
+
+/**
+ * Mitarbeiter.ownedEpics
+ */
+export type Mitarbeiter$ownedEpicsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Epic
+   */
+  select?: Prisma.EpicSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Epic
+   */
+  omit?: Prisma.EpicOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EpicInclude<ExtArgs> | null
+  where?: Prisma.EpicWhereInput
+  orderBy?: Prisma.EpicOrderByWithRelationInput | Prisma.EpicOrderByWithRelationInput[]
+  cursor?: Prisma.EpicWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EpicScalarFieldEnum | Prisma.EpicScalarFieldEnum[]
 }
 
 /**

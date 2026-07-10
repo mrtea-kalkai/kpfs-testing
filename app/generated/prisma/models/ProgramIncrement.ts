@@ -209,6 +209,7 @@ export type ProgramIncrementWhereInput = {
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   sprints?: Prisma.SprintListRelationFilter
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
 }
 
 export type ProgramIncrementOrderByWithRelationInput = {
@@ -223,6 +224,7 @@ export type ProgramIncrementOrderByWithRelationInput = {
   program?: Prisma.ProgramOrderByWithRelationInput
   sprints?: Prisma.SprintOrderByRelationAggregateInput
   resourcePlans?: Prisma.ResourcePlanOrderByRelationAggregateInput
+  basisplanungen?: Prisma.BasisplanungOrderByRelationAggregateInput
 }
 
 export type ProgramIncrementWhereUniqueInput = Prisma.AtLeast<{
@@ -240,6 +242,7 @@ export type ProgramIncrementWhereUniqueInput = Prisma.AtLeast<{
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   sprints?: Prisma.SprintListRelationFilter
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
 }, "id">
 
 export type ProgramIncrementOrderByWithAggregationInput = {
@@ -281,6 +284,7 @@ export type ProgramIncrementCreateInput = {
   program: Prisma.ProgramCreateNestedOneWithoutProgramIncrementsInput
   sprints?: Prisma.SprintCreateNestedManyWithoutProgramIncrementInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementUncheckedCreateInput = {
@@ -294,6 +298,7 @@ export type ProgramIncrementUncheckedCreateInput = {
   updatedDate?: Date | string
   sprints?: Prisma.SprintUncheckedCreateNestedManyWithoutProgramIncrementInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementUpdateInput = {
@@ -307,6 +312,7 @@ export type ProgramIncrementUpdateInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutProgramIncrementsNestedInput
   sprints?: Prisma.SprintUpdateManyWithoutProgramIncrementNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementUncheckedUpdateInput = {
@@ -320,6 +326,7 @@ export type ProgramIncrementUncheckedUpdateInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sprints?: Prisma.SprintUncheckedUpdateManyWithoutProgramIncrementNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementCreateManyInput = {
@@ -479,6 +486,22 @@ export type ProgramIncrementUpdateOneWithoutResourcePlansNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramIncrementUpdateToOneWithWhereWithoutResourcePlansInput, Prisma.ProgramIncrementUpdateWithoutResourcePlansInput>, Prisma.ProgramIncrementUncheckedUpdateWithoutResourcePlansInput>
 }
 
+export type ProgramIncrementCreateNestedOneWithoutBasisplanungenInput = {
+  create?: Prisma.XOR<Prisma.ProgramIncrementCreateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProgramIncrementCreateOrConnectWithoutBasisplanungenInput
+  connect?: Prisma.ProgramIncrementWhereUniqueInput
+}
+
+export type ProgramIncrementUpdateOneWithoutBasisplanungenNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramIncrementCreateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProgramIncrementCreateOrConnectWithoutBasisplanungenInput
+  upsert?: Prisma.ProgramIncrementUpsertWithoutBasisplanungenInput
+  disconnect?: Prisma.ProgramIncrementWhereInput | boolean
+  delete?: Prisma.ProgramIncrementWhereInput | boolean
+  connect?: Prisma.ProgramIncrementWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramIncrementUpdateToOneWithWhereWithoutBasisplanungenInput, Prisma.ProgramIncrementUpdateWithoutBasisplanungenInput>, Prisma.ProgramIncrementUncheckedUpdateWithoutBasisplanungenInput>
+}
+
 export type ProgramIncrementCreateWithoutProgramInput = {
   id?: string
   name: string
@@ -489,6 +512,7 @@ export type ProgramIncrementCreateWithoutProgramInput = {
   updatedDate?: Date | string
   sprints?: Prisma.SprintCreateNestedManyWithoutProgramIncrementInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementUncheckedCreateWithoutProgramInput = {
@@ -501,6 +525,7 @@ export type ProgramIncrementUncheckedCreateWithoutProgramInput = {
   updatedDate?: Date | string
   sprints?: Prisma.SprintUncheckedCreateNestedManyWithoutProgramIncrementInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementCreateOrConnectWithoutProgramInput = {
@@ -553,6 +578,7 @@ export type ProgramIncrementCreateWithoutSprintsInput = {
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutProgramIncrementsInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementUncheckedCreateWithoutSprintsInput = {
@@ -565,6 +591,7 @@ export type ProgramIncrementUncheckedCreateWithoutSprintsInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementCreateOrConnectWithoutSprintsInput = {
@@ -593,6 +620,7 @@ export type ProgramIncrementUpdateWithoutSprintsInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutProgramIncrementsNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementUncheckedUpdateWithoutSprintsInput = {
@@ -605,6 +633,7 @@ export type ProgramIncrementUncheckedUpdateWithoutSprintsInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementCreateWithoutResourcePlansInput = {
@@ -617,6 +646,7 @@ export type ProgramIncrementCreateWithoutResourcePlansInput = {
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutProgramIncrementsInput
   sprints?: Prisma.SprintCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementUncheckedCreateWithoutResourcePlansInput = {
@@ -629,6 +659,7 @@ export type ProgramIncrementUncheckedCreateWithoutResourcePlansInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   sprints?: Prisma.SprintUncheckedCreateNestedManyWithoutProgramIncrementInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramIncrementInput
 }
 
 export type ProgramIncrementCreateOrConnectWithoutResourcePlansInput = {
@@ -657,6 +688,7 @@ export type ProgramIncrementUpdateWithoutResourcePlansInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutProgramIncrementsNestedInput
   sprints?: Prisma.SprintUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementUncheckedUpdateWithoutResourcePlansInput = {
@@ -669,6 +701,75 @@ export type ProgramIncrementUncheckedUpdateWithoutResourcePlansInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sprints?: Prisma.SprintUncheckedUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramIncrementNestedInput
+}
+
+export type ProgramIncrementCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutProgramIncrementsInput
+  sprints?: Prisma.SprintCreateNestedManyWithoutProgramIncrementInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramIncrementInput
+}
+
+export type ProgramIncrementUncheckedCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  programId: string
+  startDate: Date | string
+  endDate: Date | string
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  sprints?: Prisma.SprintUncheckedCreateNestedManyWithoutProgramIncrementInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramIncrementInput
+}
+
+export type ProgramIncrementCreateOrConnectWithoutBasisplanungenInput = {
+  where: Prisma.ProgramIncrementWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramIncrementCreateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedCreateWithoutBasisplanungenInput>
+}
+
+export type ProgramIncrementUpsertWithoutBasisplanungenInput = {
+  update: Prisma.XOR<Prisma.ProgramIncrementUpdateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedUpdateWithoutBasisplanungenInput>
+  create: Prisma.XOR<Prisma.ProgramIncrementCreateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedCreateWithoutBasisplanungenInput>
+  where?: Prisma.ProgramIncrementWhereInput
+}
+
+export type ProgramIncrementUpdateToOneWithWhereWithoutBasisplanungenInput = {
+  where?: Prisma.ProgramIncrementWhereInput
+  data: Prisma.XOR<Prisma.ProgramIncrementUpdateWithoutBasisplanungenInput, Prisma.ProgramIncrementUncheckedUpdateWithoutBasisplanungenInput>
+}
+
+export type ProgramIncrementUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutProgramIncrementsNestedInput
+  sprints?: Prisma.SprintUpdateManyWithoutProgramIncrementNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramIncrementNestedInput
+}
+
+export type ProgramIncrementUncheckedUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sprints?: Prisma.SprintUncheckedUpdateManyWithoutProgramIncrementNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementCreateManyProgramInput = {
@@ -691,6 +792,7 @@ export type ProgramIncrementUpdateWithoutProgramInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sprints?: Prisma.SprintUpdateManyWithoutProgramIncrementNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementUncheckedUpdateWithoutProgramInput = {
@@ -703,6 +805,7 @@ export type ProgramIncrementUncheckedUpdateWithoutProgramInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sprints?: Prisma.SprintUncheckedUpdateManyWithoutProgramIncrementNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramIncrementNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramIncrementNestedInput
 }
 
 export type ProgramIncrementUncheckedUpdateManyWithoutProgramInput = {
@@ -723,11 +826,13 @@ export type ProgramIncrementUncheckedUpdateManyWithoutProgramInput = {
 export type ProgramIncrementCountOutputType = {
   sprints: number
   resourcePlans: number
+  basisplanungen: number
 }
 
 export type ProgramIncrementCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sprints?: boolean | ProgramIncrementCountOutputTypeCountSprintsArgs
   resourcePlans?: boolean | ProgramIncrementCountOutputTypeCountResourcePlansArgs
+  basisplanungen?: boolean | ProgramIncrementCountOutputTypeCountBasisplanungenArgs
 }
 
 /**
@@ -754,6 +859,13 @@ export type ProgramIncrementCountOutputTypeCountResourcePlansArgs<ExtArgs extend
   where?: Prisma.ResourcePlanWhereInput
 }
 
+/**
+ * ProgramIncrementCountOutputType without action
+ */
+export type ProgramIncrementCountOutputTypeCountBasisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BasisplanungWhereInput
+}
+
 
 export type ProgramIncrementSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -767,6 +879,7 @@ export type ProgramIncrementSelect<ExtArgs extends runtime.Types.Extensions.Inte
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   sprints?: boolean | Prisma.ProgramIncrement$sprintsArgs<ExtArgs>
   resourcePlans?: boolean | Prisma.ProgramIncrement$resourcePlansArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.ProgramIncrement$basisplanungenArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramIncrementCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["programIncrement"]>
 
@@ -810,6 +923,7 @@ export type ProgramIncrementInclude<ExtArgs extends runtime.Types.Extensions.Int
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   sprints?: boolean | Prisma.ProgramIncrement$sprintsArgs<ExtArgs>
   resourcePlans?: boolean | Prisma.ProgramIncrement$resourcePlansArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.ProgramIncrement$basisplanungenArgs<ExtArgs>
   _count?: boolean | Prisma.ProgramIncrementCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProgramIncrementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -825,6 +939,7 @@ export type $ProgramIncrementPayload<ExtArgs extends runtime.Types.Extensions.In
     program: Prisma.$ProgramPayload<ExtArgs>
     sprints: Prisma.$SprintPayload<ExtArgs>[]
     resourcePlans: Prisma.$ResourcePlanPayload<ExtArgs>[]
+    basisplanungen: Prisma.$BasisplanungPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1232,6 +1347,7 @@ export interface Prisma__ProgramIncrementClient<T, Null = never, ExtArgs extends
   program<T extends Prisma.ProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   sprints<T extends Prisma.ProgramIncrement$sprintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramIncrement$sprintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SprintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   resourcePlans<T extends Prisma.ProgramIncrement$resourcePlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramIncrement$resourcePlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  basisplanungen<T extends Prisma.ProgramIncrement$basisplanungenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramIncrement$basisplanungenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BasisplanungPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1710,6 +1826,30 @@ export type ProgramIncrement$resourcePlansArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ResourcePlanScalarFieldEnum | Prisma.ResourcePlanScalarFieldEnum[]
+}
+
+/**
+ * ProgramIncrement.basisplanungen
+ */
+export type ProgramIncrement$basisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Basisplanung
+   */
+  select?: Prisma.BasisplanungSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Basisplanung
+   */
+  omit?: Prisma.BasisplanungOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BasisplanungInclude<ExtArgs> | null
+  where?: Prisma.BasisplanungWhereInput
+  orderBy?: Prisma.BasisplanungOrderByWithRelationInput | Prisma.BasisplanungOrderByWithRelationInput[]
+  cursor?: Prisma.BasisplanungWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BasisplanungScalarFieldEnum | Prisma.BasisplanungScalarFieldEnum[]
 }
 
 /**

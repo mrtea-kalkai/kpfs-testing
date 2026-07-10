@@ -3,13 +3,26 @@ import KcAdminClient from "@keycloak/keycloak-admin-client";
 /**
  * Keycloak realm coordinates for this app.
  *
- * The platform provisions a managed Keycloak realm per app. The realm name
- * is `app-<projectId>` and the issuer URL follows the same pattern.
+ * The platform provisions a managed Keycloak realm per app and injects its
+ * issuer URL as `KEYCLOAK_ISSUER_URL`, e.g.
+ * `https://<host>/realms/<realm-name>`. Derive the base URL and realm name
+ * from it directly instead of hardcoding either.
  */
-const KEYCLOAK_BASE_URL =
-  process.env.KEYCLOAK_BASE_URL || "https://keycloak.ch.kalk.ai";
-const KEYCLOAK_REALM =
-  process.env.KEYCLOAK_REALM || "app-e18f599f-0777-4a98-aa46-af9b014f760a";
+function parseIssuer(issuerUrl: string): { baseUrl: string; realm: string } {
+  const url = new URL(issuerUrl);
+  const match = url.pathname.match(/^(.*)\/realms\/([^/]+)\/?$/);
+  if (!match) {
+    throw new Error(
+      `KEYCLOAK_ISSUER_URL is not in the expected "<base>/realms/<realm>" form: ${issuerUrl}`,
+    );
+  }
+  const [, basePath, realm] = match;
+  return { baseUrl: `${url.origin}${basePath}`, realm };
+}
+
+const KEYCLOAK_ISSUER_URL = process.env.KEYCLOAK_ISSUER_URL!;
+const { baseUrl: KEYCLOAK_BASE_URL, realm: KEYCLOAK_REALM } =
+  parseIssuer(KEYCLOAK_ISSUER_URL);
 
 /**
  * Resolve the credentials used for admin (server-to-server) operations
@@ -20,9 +33,8 @@ const KEYCLOAK_REALM =
  * keeps user-login (the `app` client) and admin operations cleanly
  * separated — rotating one secret does not affect the other.
  *
- * Falls back to the regular login client's secret (with its dev-override
- * variant) so existing setups keep working if no dedicated admin client
- * is configured.
+ * Falls back to the regular login client's credentials so existing setups
+ * keep working if no dedicated admin client is configured.
  */
 function getAdminClientCredentials(): {
   clientId: string;
@@ -36,9 +48,7 @@ function getAdminClientCredentials(): {
   }
 
   const fallbackClientId = process.env.KEYCLOAK_CLIENT_ID;
-  const fallbackClientSecret =
-    process.env.KEYCLOAK_CLIENT_SECRET_OVERRIDE ||
-    process.env.KEYCLOAK_CLIENT_SECRET;
+  const fallbackClientSecret = process.env.KEYCLOAK_CLIENT_SECRET;
 
   if (!fallbackClientId || !fallbackClientSecret) {
     throw new Error(

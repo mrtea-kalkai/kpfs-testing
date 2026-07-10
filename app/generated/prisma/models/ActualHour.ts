@@ -42,14 +42,21 @@ export type ActualHourMinAggregateOutputType = {
   projectId: string | null
   bookingDate: Date | null
   employeeName: string | null
+  personnelNumber: string | null
   pspElement: string | null
   epicName: string | null
   serviceType: string | null
+  serviceTypeCode: string | null
   roleName: string | null
   fteType: string | null
+  senderCostCenter: string | null
+  accountingText: string | null
+  shortText: string | null
+  longText: string | null
   hours: runtime.Decimal | null
   calculatedCosts: runtime.Decimal | null
   hasErrors: boolean | null
+  status: string | null
   importDate: Date | null
   isActive: boolean | null
   createdDate: Date | null
@@ -62,14 +69,21 @@ export type ActualHourMaxAggregateOutputType = {
   projectId: string | null
   bookingDate: Date | null
   employeeName: string | null
+  personnelNumber: string | null
   pspElement: string | null
   epicName: string | null
   serviceType: string | null
+  serviceTypeCode: string | null
   roleName: string | null
   fteType: string | null
+  senderCostCenter: string | null
+  accountingText: string | null
+  shortText: string | null
+  longText: string | null
   hours: runtime.Decimal | null
   calculatedCosts: runtime.Decimal | null
   hasErrors: boolean | null
+  status: string | null
   importDate: Date | null
   isActive: boolean | null
   createdDate: Date | null
@@ -82,14 +96,21 @@ export type ActualHourCountAggregateOutputType = {
   projectId: number
   bookingDate: number
   employeeName: number
+  personnelNumber: number
   pspElement: number
   epicName: number
   serviceType: number
+  serviceTypeCode: number
   roleName: number
   fteType: number
+  senderCostCenter: number
+  accountingText: number
+  shortText: number
+  longText: number
   hours: number
   calculatedCosts: number
   hasErrors: number
+  status: number
   importDate: number
   isActive: number
   createdDate: number
@@ -114,14 +135,21 @@ export type ActualHourMinAggregateInputType = {
   projectId?: true
   bookingDate?: true
   employeeName?: true
+  personnelNumber?: true
   pspElement?: true
   epicName?: true
   serviceType?: true
+  serviceTypeCode?: true
   roleName?: true
   fteType?: true
+  senderCostCenter?: true
+  accountingText?: true
+  shortText?: true
+  longText?: true
   hours?: true
   calculatedCosts?: true
   hasErrors?: true
+  status?: true
   importDate?: true
   isActive?: true
   createdDate?: true
@@ -134,14 +162,21 @@ export type ActualHourMaxAggregateInputType = {
   projectId?: true
   bookingDate?: true
   employeeName?: true
+  personnelNumber?: true
   pspElement?: true
   epicName?: true
   serviceType?: true
+  serviceTypeCode?: true
   roleName?: true
   fteType?: true
+  senderCostCenter?: true
+  accountingText?: true
+  shortText?: true
+  longText?: true
   hours?: true
   calculatedCosts?: true
   hasErrors?: true
+  status?: true
   importDate?: true
   isActive?: true
   createdDate?: true
@@ -154,14 +189,21 @@ export type ActualHourCountAggregateInputType = {
   projectId?: true
   bookingDate?: true
   employeeName?: true
+  personnelNumber?: true
   pspElement?: true
   epicName?: true
   serviceType?: true
+  serviceTypeCode?: true
   roleName?: true
   fteType?: true
+  senderCostCenter?: true
+  accountingText?: true
+  shortText?: true
+  longText?: true
   hours?: true
   calculatedCosts?: true
   hasErrors?: true
+  status?: true
   importDate?: true
   isActive?: true
   createdDate?: true
@@ -261,14 +303,21 @@ export type ActualHourGroupByOutputType = {
   projectId: string | null
   bookingDate: Date
   employeeName: string | null
+  personnelNumber: string | null
   pspElement: string | null
   epicName: string | null
   serviceType: string | null
+  serviceTypeCode: string | null
   roleName: string | null
   fteType: string | null
+  senderCostCenter: string | null
+  accountingText: string | null
+  shortText: string | null
+  longText: string | null
   hours: runtime.Decimal | null
   calculatedCosts: runtime.Decimal | null
   hasErrors: boolean | null
+  status: string | null
   importDate: Date | null
   isActive: boolean
   createdDate: Date
@@ -304,14 +353,21 @@ export type ActualHourWhereInput = {
   projectId?: Prisma.UuidNullableFilter<"ActualHour"> | string | null
   bookingDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
   employeeName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  personnelNumber?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   pspElement?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   epicName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   serviceType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  serviceTypeCode?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   roleName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   fteType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  senderCostCenter?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  accountingText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  shortText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  longText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   hours?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.BoolNullableFilter<"ActualHour"> | boolean | null
+  status?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   importDate?: Prisma.DateTimeNullableFilter<"ActualHour"> | Date | string | null
   isActive?: Prisma.BoolFilter<"ActualHour"> | boolean
   createdDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
@@ -326,14 +382,21 @@ export type ActualHourOrderByWithRelationInput = {
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   bookingDate?: Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  personnelNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   pspElement?: Prisma.SortOrderInput | Prisma.SortOrder
   epicName?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceType?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceTypeCode?: Prisma.SortOrderInput | Prisma.SortOrder
   roleName?: Prisma.SortOrderInput | Prisma.SortOrder
   fteType?: Prisma.SortOrderInput | Prisma.SortOrder
+  senderCostCenter?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountingText?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortText?: Prisma.SortOrderInput | Prisma.SortOrder
+  longText?: Prisma.SortOrderInput | Prisma.SortOrder
   hours?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrderInput | Prisma.SortOrder
   hasErrors?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
   importDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -351,14 +414,21 @@ export type ActualHourWhereUniqueInput = Prisma.AtLeast<{
   projectId?: Prisma.UuidNullableFilter<"ActualHour"> | string | null
   bookingDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
   employeeName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  personnelNumber?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   pspElement?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   epicName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   serviceType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  serviceTypeCode?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   roleName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   fteType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  senderCostCenter?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  accountingText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  shortText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  longText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   hours?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.BoolNullableFilter<"ActualHour"> | boolean | null
+  status?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   importDate?: Prisma.DateTimeNullableFilter<"ActualHour"> | Date | string | null
   isActive?: Prisma.BoolFilter<"ActualHour"> | boolean
   createdDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
@@ -373,14 +443,21 @@ export type ActualHourOrderByWithAggregationInput = {
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   bookingDate?: Prisma.SortOrder
   employeeName?: Prisma.SortOrderInput | Prisma.SortOrder
+  personnelNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   pspElement?: Prisma.SortOrderInput | Prisma.SortOrder
   epicName?: Prisma.SortOrderInput | Prisma.SortOrder
   serviceType?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceTypeCode?: Prisma.SortOrderInput | Prisma.SortOrder
   roleName?: Prisma.SortOrderInput | Prisma.SortOrder
   fteType?: Prisma.SortOrderInput | Prisma.SortOrder
+  senderCostCenter?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountingText?: Prisma.SortOrderInput | Prisma.SortOrder
+  shortText?: Prisma.SortOrderInput | Prisma.SortOrder
+  longText?: Prisma.SortOrderInput | Prisma.SortOrder
   hours?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrderInput | Prisma.SortOrder
   hasErrors?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrderInput | Prisma.SortOrder
   importDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -401,14 +478,21 @@ export type ActualHourScalarWhereWithAggregatesInput = {
   projectId?: Prisma.UuidNullableWithAggregatesFilter<"ActualHour"> | string | null
   bookingDate?: Prisma.DateTimeWithAggregatesFilter<"ActualHour"> | Date | string
   employeeName?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  personnelNumber?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   pspElement?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   epicName?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   serviceType?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  serviceTypeCode?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   roleName?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   fteType?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  senderCostCenter?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  accountingText?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  shortText?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
+  longText?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   hours?: Prisma.DecimalNullableWithAggregatesFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.DecimalNullableWithAggregatesFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.BoolNullableWithAggregatesFilter<"ActualHour"> | boolean | null
+  status?: Prisma.StringNullableWithAggregatesFilter<"ActualHour"> | string | null
   importDate?: Prisma.DateTimeNullableWithAggregatesFilter<"ActualHour"> | Date | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"ActualHour"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"ActualHour"> | Date | string
@@ -419,14 +503,21 @@ export type ActualHourCreateInput = {
   id?: string
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -441,14 +532,21 @@ export type ActualHourUncheckedCreateInput = {
   projectId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -459,14 +557,21 @@ export type ActualHourUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -481,14 +586,21 @@ export type ActualHourUncheckedUpdateInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -501,14 +613,21 @@ export type ActualHourCreateManyInput = {
   projectId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -519,14 +638,21 @@ export type ActualHourUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -539,14 +665,21 @@ export type ActualHourUncheckedUpdateManyInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -569,14 +702,21 @@ export type ActualHourCountOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   bookingDate?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  personnelNumber?: Prisma.SortOrder
   pspElement?: Prisma.SortOrder
   epicName?: Prisma.SortOrder
   serviceType?: Prisma.SortOrder
+  serviceTypeCode?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   fteType?: Prisma.SortOrder
+  senderCostCenter?: Prisma.SortOrder
+  accountingText?: Prisma.SortOrder
+  shortText?: Prisma.SortOrder
+  longText?: Prisma.SortOrder
   hours?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
   hasErrors?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   importDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -594,14 +734,21 @@ export type ActualHourMaxOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   bookingDate?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  personnelNumber?: Prisma.SortOrder
   pspElement?: Prisma.SortOrder
   epicName?: Prisma.SortOrder
   serviceType?: Prisma.SortOrder
+  serviceTypeCode?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   fteType?: Prisma.SortOrder
+  senderCostCenter?: Prisma.SortOrder
+  accountingText?: Prisma.SortOrder
+  shortText?: Prisma.SortOrder
+  longText?: Prisma.SortOrder
   hours?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
   hasErrors?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   importDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -614,14 +761,21 @@ export type ActualHourMinOrderByAggregateInput = {
   projectId?: Prisma.SortOrder
   bookingDate?: Prisma.SortOrder
   employeeName?: Prisma.SortOrder
+  personnelNumber?: Prisma.SortOrder
   pspElement?: Prisma.SortOrder
   epicName?: Prisma.SortOrder
   serviceType?: Prisma.SortOrder
+  serviceTypeCode?: Prisma.SortOrder
   roleName?: Prisma.SortOrder
   fteType?: Prisma.SortOrder
+  senderCostCenter?: Prisma.SortOrder
+  accountingText?: Prisma.SortOrder
+  shortText?: Prisma.SortOrder
+  longText?: Prisma.SortOrder
   hours?: Prisma.SortOrder
   calculatedCosts?: Prisma.SortOrder
   hasErrors?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   importDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -725,14 +879,21 @@ export type ActualHourCreateWithoutProgramInput = {
   id?: string
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -745,14 +906,21 @@ export type ActualHourUncheckedCreateWithoutProgramInput = {
   projectId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -794,14 +962,21 @@ export type ActualHourScalarWhereInput = {
   projectId?: Prisma.UuidNullableFilter<"ActualHour"> | string | null
   bookingDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
   employeeName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  personnelNumber?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   pspElement?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   epicName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   serviceType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  serviceTypeCode?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   roleName?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   fteType?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  senderCostCenter?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  accountingText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  shortText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
+  longText?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   hours?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.DecimalNullableFilter<"ActualHour"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.BoolNullableFilter<"ActualHour"> | boolean | null
+  status?: Prisma.StringNullableFilter<"ActualHour"> | string | null
   importDate?: Prisma.DateTimeNullableFilter<"ActualHour"> | Date | string | null
   isActive?: Prisma.BoolFilter<"ActualHour"> | boolean
   createdDate?: Prisma.DateTimeFilter<"ActualHour"> | Date | string
@@ -812,14 +987,21 @@ export type ActualHourCreateWithoutProjectInput = {
   id?: string
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -832,14 +1014,21 @@ export type ActualHourUncheckedCreateWithoutProjectInput = {
   programId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -877,14 +1066,21 @@ export type ActualHourCreateManyProgramInput = {
   projectId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -895,14 +1091,21 @@ export type ActualHourUpdateWithoutProgramInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -915,14 +1118,21 @@ export type ActualHourUncheckedUpdateWithoutProgramInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -934,14 +1144,21 @@ export type ActualHourUncheckedUpdateManyWithoutProgramInput = {
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -953,14 +1170,21 @@ export type ActualHourCreateManyProjectInput = {
   programId?: string | null
   bookingDate: Date | string
   employeeName?: string | null
+  personnelNumber?: string | null
   pspElement?: string | null
   epicName?: string | null
   serviceType?: string | null
+  serviceTypeCode?: string | null
   roleName?: string | null
   fteType?: string | null
+  senderCostCenter?: string | null
+  accountingText?: string | null
+  shortText?: string | null
+  longText?: string | null
   hours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: boolean | null
+  status?: string | null
   importDate?: Date | string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -971,14 +1195,21 @@ export type ActualHourUpdateWithoutProjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -991,14 +1222,21 @@ export type ActualHourUncheckedUpdateWithoutProjectInput = {
   programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1010,14 +1248,21 @@ export type ActualHourUncheckedUpdateManyWithoutProjectInput = {
   programId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookingDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   employeeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  personnelNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   epicName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   serviceType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serviceTypeCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   roleName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fteType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderCostCenter?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  accountingText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shortText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  longText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   hours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   calculatedCosts?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   hasErrors?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  status?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1032,14 +1277,21 @@ export type ActualHourSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   projectId?: boolean
   bookingDate?: boolean
   employeeName?: boolean
+  personnelNumber?: boolean
   pspElement?: boolean
   epicName?: boolean
   serviceType?: boolean
+  serviceTypeCode?: boolean
   roleName?: boolean
   fteType?: boolean
+  senderCostCenter?: boolean
+  accountingText?: boolean
+  shortText?: boolean
+  longText?: boolean
   hours?: boolean
   calculatedCosts?: boolean
   hasErrors?: boolean
+  status?: boolean
   importDate?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1054,14 +1306,21 @@ export type ActualHourSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   projectId?: boolean
   bookingDate?: boolean
   employeeName?: boolean
+  personnelNumber?: boolean
   pspElement?: boolean
   epicName?: boolean
   serviceType?: boolean
+  serviceTypeCode?: boolean
   roleName?: boolean
   fteType?: boolean
+  senderCostCenter?: boolean
+  accountingText?: boolean
+  shortText?: boolean
+  longText?: boolean
   hours?: boolean
   calculatedCosts?: boolean
   hasErrors?: boolean
+  status?: boolean
   importDate?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1076,14 +1335,21 @@ export type ActualHourSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   projectId?: boolean
   bookingDate?: boolean
   employeeName?: boolean
+  personnelNumber?: boolean
   pspElement?: boolean
   epicName?: boolean
   serviceType?: boolean
+  serviceTypeCode?: boolean
   roleName?: boolean
   fteType?: boolean
+  senderCostCenter?: boolean
+  accountingText?: boolean
+  shortText?: boolean
+  longText?: boolean
   hours?: boolean
   calculatedCosts?: boolean
   hasErrors?: boolean
+  status?: boolean
   importDate?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1098,21 +1364,28 @@ export type ActualHourSelectScalar = {
   projectId?: boolean
   bookingDate?: boolean
   employeeName?: boolean
+  personnelNumber?: boolean
   pspElement?: boolean
   epicName?: boolean
   serviceType?: boolean
+  serviceTypeCode?: boolean
   roleName?: boolean
   fteType?: boolean
+  senderCostCenter?: boolean
+  accountingText?: boolean
+  shortText?: boolean
+  longText?: boolean
   hours?: boolean
   calculatedCosts?: boolean
   hasErrors?: boolean
+  status?: boolean
   importDate?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type ActualHourOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "bookingDate" | "employeeName" | "pspElement" | "epicName" | "serviceType" | "roleName" | "fteType" | "hours" | "calculatedCosts" | "hasErrors" | "importDate" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["actualHour"]>
+export type ActualHourOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "bookingDate" | "employeeName" | "personnelNumber" | "pspElement" | "epicName" | "serviceType" | "serviceTypeCode" | "roleName" | "fteType" | "senderCostCenter" | "accountingText" | "shortText" | "longText" | "hours" | "calculatedCosts" | "hasErrors" | "status" | "importDate" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["actualHour"]>
 export type ActualHourInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ActualHour$programArgs<ExtArgs>
   project?: boolean | Prisma.ActualHour$projectArgs<ExtArgs>
@@ -1138,14 +1411,21 @@ export type $ActualHourPayload<ExtArgs extends runtime.Types.Extensions.Internal
     projectId: string | null
     bookingDate: Date
     employeeName: string | null
+    personnelNumber: string | null
     pspElement: string | null
     epicName: string | null
     serviceType: string | null
+    serviceTypeCode: string | null
     roleName: string | null
     fteType: string | null
+    senderCostCenter: string | null
+    accountingText: string | null
+    shortText: string | null
+    longText: string | null
     hours: runtime.Decimal | null
     calculatedCosts: runtime.Decimal | null
     hasErrors: boolean | null
+    status: string | null
     importDate: Date | null
     isActive: boolean
     createdDate: Date
@@ -1580,14 +1860,21 @@ export interface ActualHourFieldRefs {
   readonly projectId: Prisma.FieldRef<"ActualHour", 'String'>
   readonly bookingDate: Prisma.FieldRef<"ActualHour", 'DateTime'>
   readonly employeeName: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly personnelNumber: Prisma.FieldRef<"ActualHour", 'String'>
   readonly pspElement: Prisma.FieldRef<"ActualHour", 'String'>
   readonly epicName: Prisma.FieldRef<"ActualHour", 'String'>
   readonly serviceType: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly serviceTypeCode: Prisma.FieldRef<"ActualHour", 'String'>
   readonly roleName: Prisma.FieldRef<"ActualHour", 'String'>
   readonly fteType: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly senderCostCenter: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly accountingText: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly shortText: Prisma.FieldRef<"ActualHour", 'String'>
+  readonly longText: Prisma.FieldRef<"ActualHour", 'String'>
   readonly hours: Prisma.FieldRef<"ActualHour", 'Decimal'>
   readonly calculatedCosts: Prisma.FieldRef<"ActualHour", 'Decimal'>
   readonly hasErrors: Prisma.FieldRef<"ActualHour", 'Boolean'>
+  readonly status: Prisma.FieldRef<"ActualHour", 'String'>
   readonly importDate: Prisma.FieldRef<"ActualHour", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"ActualHour", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"ActualHour", 'DateTime'>

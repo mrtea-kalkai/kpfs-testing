@@ -43,8 +43,8 @@ export type EpicMinAggregateOutputType = {
   programId: string | null
   projectId: string | null
   costCenterId: string | null
+  ownerId: string | null
   type: $Enums.EpicType | null
-  pspElement: string | null
   costAccountingCircle: string | null
   jiraId: string | null
   jiraLink: string | null
@@ -65,8 +65,8 @@ export type EpicMaxAggregateOutputType = {
   programId: string | null
   projectId: string | null
   costCenterId: string | null
+  ownerId: string | null
   type: $Enums.EpicType | null
-  pspElement: string | null
   costAccountingCircle: string | null
   jiraId: string | null
   jiraLink: string | null
@@ -87,8 +87,9 @@ export type EpicCountAggregateOutputType = {
   programId: number
   projectId: number
   costCenterId: number
+  ownerId: number
   type: number
-  pspElement: number
+  pspElements: number
   costAccountingCircle: number
   jiraId: number
   jiraLink: number
@@ -121,8 +122,8 @@ export type EpicMinAggregateInputType = {
   programId?: true
   projectId?: true
   costCenterId?: true
+  ownerId?: true
   type?: true
-  pspElement?: true
   costAccountingCircle?: true
   jiraId?: true
   jiraLink?: true
@@ -143,8 +144,8 @@ export type EpicMaxAggregateInputType = {
   programId?: true
   projectId?: true
   costCenterId?: true
+  ownerId?: true
   type?: true
-  pspElement?: true
   costAccountingCircle?: true
   jiraId?: true
   jiraLink?: true
@@ -165,8 +166,9 @@ export type EpicCountAggregateInputType = {
   programId?: true
   projectId?: true
   costCenterId?: true
+  ownerId?: true
   type?: true
-  pspElement?: true
+  pspElements?: true
   costAccountingCircle?: true
   jiraId?: true
   jiraLink?: true
@@ -274,8 +276,9 @@ export type EpicGroupByOutputType = {
   programId: string
   projectId: string | null
   costCenterId: string
+  ownerId: string | null
   type: $Enums.EpicType
-  pspElement: string | null
+  pspElements: string[]
   costAccountingCircle: string | null
   jiraId: string | null
   jiraLink: string | null
@@ -319,8 +322,9 @@ export type EpicWhereInput = {
   programId?: Prisma.UuidFilter<"Epic"> | string
   projectId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   costCenterId?: Prisma.UuidFilter<"Epic"> | string
+  ownerId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   type?: Prisma.EnumEpicTypeFilter<"Epic"> | $Enums.EpicType
-  pspElement?: Prisma.StringNullableFilter<"Epic"> | string | null
+  pspElements?: Prisma.StringNullableListFilter<"Epic">
   costAccountingCircle?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraId?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraLink?: Prisma.StringNullableFilter<"Epic"> | string | null
@@ -335,8 +339,9 @@ export type EpicWhereInput = {
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   costCenter?: Prisma.XOR<Prisma.CostCenterScalarRelationFilter, Prisma.CostCenterWhereInput>
+  owner?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
   costPlans?: Prisma.CostPlanListRelationFilter
-  resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotListRelationFilter
 }
 
 export type EpicOrderByWithRelationInput = {
@@ -346,8 +351,9 @@ export type EpicOrderByWithRelationInput = {
   programId?: Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenterId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
-  pspElement?: Prisma.SortOrderInput | Prisma.SortOrder
+  pspElements?: Prisma.SortOrder
   costAccountingCircle?: Prisma.SortOrderInput | Prisma.SortOrder
   jiraId?: Prisma.SortOrderInput | Prisma.SortOrder
   jiraLink?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -362,8 +368,9 @@ export type EpicOrderByWithRelationInput = {
   program?: Prisma.ProgramOrderByWithRelationInput
   project?: Prisma.ProjectOrderByWithRelationInput
   costCenter?: Prisma.CostCenterOrderByWithRelationInput
+  owner?: Prisma.MitarbeiterOrderByWithRelationInput
   costPlans?: Prisma.CostPlanOrderByRelationAggregateInput
-  resourcePlans?: Prisma.ResourcePlanOrderByRelationAggregateInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotOrderByRelationAggregateInput
 }
 
 export type EpicWhereUniqueInput = Prisma.AtLeast<{
@@ -376,8 +383,9 @@ export type EpicWhereUniqueInput = Prisma.AtLeast<{
   programId?: Prisma.UuidFilter<"Epic"> | string
   projectId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   costCenterId?: Prisma.UuidFilter<"Epic"> | string
+  ownerId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   type?: Prisma.EnumEpicTypeFilter<"Epic"> | $Enums.EpicType
-  pspElement?: Prisma.StringNullableFilter<"Epic"> | string | null
+  pspElements?: Prisma.StringNullableListFilter<"Epic">
   costAccountingCircle?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraId?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraLink?: Prisma.StringNullableFilter<"Epic"> | string | null
@@ -392,8 +400,9 @@ export type EpicWhereUniqueInput = Prisma.AtLeast<{
   program?: Prisma.XOR<Prisma.ProgramScalarRelationFilter, Prisma.ProgramWhereInput>
   project?: Prisma.XOR<Prisma.ProjectNullableScalarRelationFilter, Prisma.ProjectWhereInput> | null
   costCenter?: Prisma.XOR<Prisma.CostCenterScalarRelationFilter, Prisma.CostCenterWhereInput>
+  owner?: Prisma.XOR<Prisma.MitarbeiterNullableScalarRelationFilter, Prisma.MitarbeiterWhereInput> | null
   costPlans?: Prisma.CostPlanListRelationFilter
-  resourcePlans?: Prisma.ResourcePlanListRelationFilter
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotListRelationFilter
 }, "id">
 
 export type EpicOrderByWithAggregationInput = {
@@ -403,8 +412,9 @@ export type EpicOrderByWithAggregationInput = {
   programId?: Prisma.SortOrder
   projectId?: Prisma.SortOrderInput | Prisma.SortOrder
   costCenterId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
-  pspElement?: Prisma.SortOrderInput | Prisma.SortOrder
+  pspElements?: Prisma.SortOrder
   costAccountingCircle?: Prisma.SortOrderInput | Prisma.SortOrder
   jiraId?: Prisma.SortOrderInput | Prisma.SortOrder
   jiraLink?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -433,8 +443,9 @@ export type EpicScalarWhereWithAggregatesInput = {
   programId?: Prisma.UuidWithAggregatesFilter<"Epic"> | string
   projectId?: Prisma.UuidNullableWithAggregatesFilter<"Epic"> | string | null
   costCenterId?: Prisma.UuidWithAggregatesFilter<"Epic"> | string
+  ownerId?: Prisma.UuidNullableWithAggregatesFilter<"Epic"> | string | null
   type?: Prisma.EnumEpicTypeWithAggregatesFilter<"Epic"> | $Enums.EpicType
-  pspElement?: Prisma.StringNullableWithAggregatesFilter<"Epic"> | string | null
+  pspElements?: Prisma.StringNullableListFilter<"Epic">
   costAccountingCircle?: Prisma.StringNullableWithAggregatesFilter<"Epic"> | string | null
   jiraId?: Prisma.StringNullableWithAggregatesFilter<"Epic"> | string | null
   jiraLink?: Prisma.StringNullableWithAggregatesFilter<"Epic"> | string | null
@@ -453,7 +464,7 @@ export type EpicCreateInput = {
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -468,8 +479,9 @@ export type EpicCreateInput = {
   program: Prisma.ProgramCreateNestedOneWithoutEpicsInput
   project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
   costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
 }
 
 export type EpicUncheckedCreateInput = {
@@ -479,8 +491,9 @@ export type EpicUncheckedCreateInput = {
   programId: string
   projectId?: string | null
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -493,7 +506,7 @@ export type EpicUncheckedCreateInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
 export type EpicUpdateInput = {
@@ -501,7 +514,7 @@ export type EpicUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -516,8 +529,9 @@ export type EpicUpdateInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
   costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateInput = {
@@ -527,8 +541,9 @@ export type EpicUncheckedUpdateInput = {
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -541,7 +556,7 @@ export type EpicUncheckedUpdateInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicCreateManyInput = {
@@ -551,8 +566,9 @@ export type EpicCreateManyInput = {
   programId: string
   projectId?: string | null
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -571,7 +587,7 @@ export type EpicUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -592,8 +608,9 @@ export type EpicUncheckedUpdateManyInput = {
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -617,6 +634,19 @@ export type EpicOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type EpicScalarRelationFilter = {
+  is?: Prisma.EpicWhereInput
+  isNot?: Prisma.EpicWhereInput
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type EpicCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -624,8 +654,9 @@ export type EpicCountOrderByAggregateInput = {
   programId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   costCenterId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  pspElement?: Prisma.SortOrder
+  pspElements?: Prisma.SortOrder
   costAccountingCircle?: Prisma.SortOrder
   jiraId?: Prisma.SortOrder
   jiraLink?: Prisma.SortOrder
@@ -651,8 +682,8 @@ export type EpicMaxOrderByAggregateInput = {
   programId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   costCenterId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  pspElement?: Prisma.SortOrder
   costAccountingCircle?: Prisma.SortOrder
   jiraId?: Prisma.SortOrder
   jiraLink?: Prisma.SortOrder
@@ -673,8 +704,8 @@ export type EpicMinOrderByAggregateInput = {
   programId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   costCenterId?: Prisma.SortOrder
+  ownerId?: Prisma.SortOrder
   type?: Prisma.SortOrder
-  pspElement?: Prisma.SortOrder
   costAccountingCircle?: Prisma.SortOrder
   jiraId?: Prisma.SortOrder
   jiraLink?: Prisma.SortOrder
@@ -782,6 +813,20 @@ export type EpicUncheckedUpdateManyWithoutProjectNestedInput = {
   deleteMany?: Prisma.EpicScalarWhereInput | Prisma.EpicScalarWhereInput[]
 }
 
+export type EpicCreateNestedOneWithoutActualCostsSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutActualCostsSnapshotsInput
+  connect?: Prisma.EpicWhereUniqueInput
+}
+
+export type EpicUpdateOneRequiredWithoutActualCostsSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedCreateWithoutActualCostsSnapshotsInput>
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutActualCostsSnapshotsInput
+  upsert?: Prisma.EpicUpsertWithoutActualCostsSnapshotsInput
+  connect?: Prisma.EpicWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EpicUpdateToOneWithWhereWithoutActualCostsSnapshotsInput, Prisma.EpicUpdateWithoutActualCostsSnapshotsInput>, Prisma.EpicUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
 export type EpicCreateNestedManyWithoutCostCenterInput = {
   create?: Prisma.XOR<Prisma.EpicCreateWithoutCostCenterInput, Prisma.EpicUncheckedCreateWithoutCostCenterInput> | Prisma.EpicCreateWithoutCostCenterInput[] | Prisma.EpicUncheckedCreateWithoutCostCenterInput[]
   connectOrCreate?: Prisma.EpicCreateOrConnectWithoutCostCenterInput | Prisma.EpicCreateOrConnectWithoutCostCenterInput[]
@@ -824,28 +869,63 @@ export type EpicUncheckedUpdateManyWithoutCostCenterNestedInput = {
   deleteMany?: Prisma.EpicScalarWhereInput | Prisma.EpicScalarWhereInput[]
 }
 
+export type EpicCreatepspElementsInput = {
+  set: string[]
+}
+
 export type EnumEpicTypeFieldUpdateOperationsInput = {
   set?: $Enums.EpicType
+}
+
+export type EpicUpdatepspElementsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type EnumEpicReleaseStatusFieldUpdateOperationsInput = {
   set?: $Enums.EpicReleaseStatus
 }
 
-export type EpicCreateNestedOneWithoutResourcePlansInput = {
-  create?: Prisma.XOR<Prisma.EpicCreateWithoutResourcePlansInput, Prisma.EpicUncheckedCreateWithoutResourcePlansInput>
-  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutResourcePlansInput
-  connect?: Prisma.EpicWhereUniqueInput
+export type EpicCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput> | Prisma.EpicCreateWithoutOwnerInput[] | Prisma.EpicUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutOwnerInput | Prisma.EpicCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.EpicCreateManyOwnerInputEnvelope
+  connect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
 }
 
-export type EpicUpdateOneWithoutResourcePlansNestedInput = {
-  create?: Prisma.XOR<Prisma.EpicCreateWithoutResourcePlansInput, Prisma.EpicUncheckedCreateWithoutResourcePlansInput>
-  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutResourcePlansInput
-  upsert?: Prisma.EpicUpsertWithoutResourcePlansInput
-  disconnect?: Prisma.EpicWhereInput | boolean
-  delete?: Prisma.EpicWhereInput | boolean
-  connect?: Prisma.EpicWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.EpicUpdateToOneWithWhereWithoutResourcePlansInput, Prisma.EpicUpdateWithoutResourcePlansInput>, Prisma.EpicUncheckedUpdateWithoutResourcePlansInput>
+export type EpicUncheckedCreateNestedManyWithoutOwnerInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput> | Prisma.EpicCreateWithoutOwnerInput[] | Prisma.EpicUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutOwnerInput | Prisma.EpicCreateOrConnectWithoutOwnerInput[]
+  createMany?: Prisma.EpicCreateManyOwnerInputEnvelope
+  connect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+}
+
+export type EpicUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput> | Prisma.EpicCreateWithoutOwnerInput[] | Prisma.EpicUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutOwnerInput | Prisma.EpicCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.EpicUpsertWithWhereUniqueWithoutOwnerInput | Prisma.EpicUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.EpicCreateManyOwnerInputEnvelope
+  set?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  disconnect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  delete?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  connect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  update?: Prisma.EpicUpdateWithWhereUniqueWithoutOwnerInput | Prisma.EpicUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.EpicUpdateManyWithWhereWithoutOwnerInput | Prisma.EpicUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.EpicScalarWhereInput | Prisma.EpicScalarWhereInput[]
+}
+
+export type EpicUncheckedUpdateManyWithoutOwnerNestedInput = {
+  create?: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput> | Prisma.EpicCreateWithoutOwnerInput[] | Prisma.EpicUncheckedCreateWithoutOwnerInput[]
+  connectOrCreate?: Prisma.EpicCreateOrConnectWithoutOwnerInput | Prisma.EpicCreateOrConnectWithoutOwnerInput[]
+  upsert?: Prisma.EpicUpsertWithWhereUniqueWithoutOwnerInput | Prisma.EpicUpsertWithWhereUniqueWithoutOwnerInput[]
+  createMany?: Prisma.EpicCreateManyOwnerInputEnvelope
+  set?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  disconnect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  delete?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  connect?: Prisma.EpicWhereUniqueInput | Prisma.EpicWhereUniqueInput[]
+  update?: Prisma.EpicUpdateWithWhereUniqueWithoutOwnerInput | Prisma.EpicUpdateWithWhereUniqueWithoutOwnerInput[]
+  updateMany?: Prisma.EpicUpdateManyWithWhereWithoutOwnerInput | Prisma.EpicUpdateManyWithWhereWithoutOwnerInput[]
+  deleteMany?: Prisma.EpicScalarWhereInput | Prisma.EpicScalarWhereInput[]
 }
 
 export type EpicCreateNestedOneWithoutCostPlansInput = {
@@ -869,7 +949,7 @@ export type EpicCreateWithoutProgramInput = {
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -883,8 +963,9 @@ export type EpicCreateWithoutProgramInput = {
   updatedDate?: Date | string
   project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
   costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
 }
 
 export type EpicUncheckedCreateWithoutProgramInput = {
@@ -893,8 +974,9 @@ export type EpicUncheckedCreateWithoutProgramInput = {
   description?: string | null
   projectId?: string | null
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -907,7 +989,7 @@ export type EpicUncheckedCreateWithoutProgramInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
 export type EpicCreateOrConnectWithoutProgramInput = {
@@ -946,8 +1028,9 @@ export type EpicScalarWhereInput = {
   programId?: Prisma.UuidFilter<"Epic"> | string
   projectId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   costCenterId?: Prisma.UuidFilter<"Epic"> | string
+  ownerId?: Prisma.UuidNullableFilter<"Epic"> | string | null
   type?: Prisma.EnumEpicTypeFilter<"Epic"> | $Enums.EpicType
-  pspElement?: Prisma.StringNullableFilter<"Epic"> | string | null
+  pspElements?: Prisma.StringNullableListFilter<"Epic">
   costAccountingCircle?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraId?: Prisma.StringNullableFilter<"Epic"> | string | null
   jiraLink?: Prisma.StringNullableFilter<"Epic"> | string | null
@@ -966,7 +1049,7 @@ export type EpicCreateWithoutProjectInput = {
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -980,8 +1063,9 @@ export type EpicCreateWithoutProjectInput = {
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutEpicsInput
   costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
 }
 
 export type EpicUncheckedCreateWithoutProjectInput = {
@@ -990,8 +1074,9 @@ export type EpicUncheckedCreateWithoutProjectInput = {
   description?: string | null
   programId: string
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1004,7 +1089,7 @@ export type EpicUncheckedCreateWithoutProjectInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
 export type EpicCreateOrConnectWithoutProjectInput = {
@@ -1033,12 +1118,12 @@ export type EpicUpdateManyWithWhereWithoutProjectInput = {
   data: Prisma.XOR<Prisma.EpicUpdateManyMutationInput, Prisma.EpicUncheckedUpdateManyWithoutProjectInput>
 }
 
-export type EpicCreateWithoutCostCenterInput = {
+export type EpicCreateWithoutActualCostsSnapshotsInput = {
   id?: string
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1052,18 +1137,21 @@ export type EpicCreateWithoutCostCenterInput = {
   updatedDate?: Date | string
   program: Prisma.ProgramCreateNestedOneWithoutEpicsInput
   project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
+  costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutEpicInput
 }
 
-export type EpicUncheckedCreateWithoutCostCenterInput = {
+export type EpicUncheckedCreateWithoutActualCostsSnapshotsInput = {
   id?: string
   name: string
   description?: string | null
   programId: string
   projectId?: string | null
+  costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1076,7 +1164,118 @@ export type EpicUncheckedCreateWithoutCostCenterInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutEpicInput
+}
+
+export type EpicCreateOrConnectWithoutActualCostsSnapshotsInput = {
+  where: Prisma.EpicWhereUniqueInput
+  create: Prisma.XOR<Prisma.EpicCreateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedCreateWithoutActualCostsSnapshotsInput>
+}
+
+export type EpicUpsertWithoutActualCostsSnapshotsInput = {
+  update: Prisma.XOR<Prisma.EpicUpdateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedUpdateWithoutActualCostsSnapshotsInput>
+  create: Prisma.XOR<Prisma.EpicCreateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedCreateWithoutActualCostsSnapshotsInput>
+  where?: Prisma.EpicWhereInput
+}
+
+export type EpicUpdateToOneWithWhereWithoutActualCostsSnapshotsInput = {
+  where?: Prisma.EpicWhereInput
+  data: Prisma.XOR<Prisma.EpicUpdateWithoutActualCostsSnapshotsInput, Prisma.EpicUncheckedUpdateWithoutActualCostsSnapshotsInput>
+}
+
+export type EpicUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
+  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
+  costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
+}
+
+export type EpicUncheckedUpdateWithoutActualCostsSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
+  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
+}
+
+export type EpicCreateWithoutCostCenterInput = {
+  id?: string
+  name: string
+  description?: string | null
+  type?: $Enums.EpicType
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
+  costAccountingCircle?: string | null
+  jiraId?: string | null
+  jiraLink?: string | null
+  releaseStatus?: $Enums.EpicReleaseStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  program: Prisma.ProgramCreateNestedOneWithoutEpicsInput
+  project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
+}
+
+export type EpicUncheckedCreateWithoutCostCenterInput = {
+  id?: string
+  name: string
+  description?: string | null
+  programId: string
+  projectId?: string | null
+  ownerId?: string | null
+  type?: $Enums.EpicType
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
+  costAccountingCircle?: string | null
+  jiraId?: string | null
+  jiraLink?: string | null
+  releaseStatus?: $Enums.EpicReleaseStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
 export type EpicCreateOrConnectWithoutCostCenterInput = {
@@ -1105,12 +1304,12 @@ export type EpicUpdateManyWithWhereWithoutCostCenterInput = {
   data: Prisma.XOR<Prisma.EpicUpdateManyMutationInput, Prisma.EpicUncheckedUpdateManyWithoutCostCenterInput>
 }
 
-export type EpicCreateWithoutResourcePlansInput = {
+export type EpicCreateWithoutOwnerInput = {
   id?: string
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1126,9 +1325,10 @@ export type EpicCreateWithoutResourcePlansInput = {
   project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
   costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
 }
 
-export type EpicUncheckedCreateWithoutResourcePlansInput = {
+export type EpicUncheckedCreateWithoutOwnerInput = {
   id?: string
   name: string
   description?: string | null
@@ -1136,7 +1336,7 @@ export type EpicUncheckedCreateWithoutResourcePlansInput = {
   projectId?: string | null
   costCenterId: string
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1149,68 +1349,33 @@ export type EpicUncheckedCreateWithoutResourcePlansInput = {
   createdDate?: Date | string
   updatedDate?: Date | string
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
-export type EpicCreateOrConnectWithoutResourcePlansInput = {
+export type EpicCreateOrConnectWithoutOwnerInput = {
   where: Prisma.EpicWhereUniqueInput
-  create: Prisma.XOR<Prisma.EpicCreateWithoutResourcePlansInput, Prisma.EpicUncheckedCreateWithoutResourcePlansInput>
+  create: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput>
 }
 
-export type EpicUpsertWithoutResourcePlansInput = {
-  update: Prisma.XOR<Prisma.EpicUpdateWithoutResourcePlansInput, Prisma.EpicUncheckedUpdateWithoutResourcePlansInput>
-  create: Prisma.XOR<Prisma.EpicCreateWithoutResourcePlansInput, Prisma.EpicUncheckedCreateWithoutResourcePlansInput>
-  where?: Prisma.EpicWhereInput
+export type EpicCreateManyOwnerInputEnvelope = {
+  data: Prisma.EpicCreateManyOwnerInput | Prisma.EpicCreateManyOwnerInput[]
+  skipDuplicates?: boolean
 }
 
-export type EpicUpdateToOneWithWhereWithoutResourcePlansInput = {
-  where?: Prisma.EpicWhereInput
-  data: Prisma.XOR<Prisma.EpicUpdateWithoutResourcePlansInput, Prisma.EpicUncheckedUpdateWithoutResourcePlansInput>
+export type EpicUpsertWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.EpicWhereUniqueInput
+  update: Prisma.XOR<Prisma.EpicUpdateWithoutOwnerInput, Prisma.EpicUncheckedUpdateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.EpicCreateWithoutOwnerInput, Prisma.EpicUncheckedCreateWithoutOwnerInput>
 }
 
-export type EpicUpdateWithoutResourcePlansInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
-  project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
-  costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
-  costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
+export type EpicUpdateWithWhereUniqueWithoutOwnerInput = {
+  where: Prisma.EpicWhereUniqueInput
+  data: Prisma.XOR<Prisma.EpicUpdateWithoutOwnerInput, Prisma.EpicUncheckedUpdateWithoutOwnerInput>
 }
 
-export type EpicUncheckedUpdateWithoutResourcePlansInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  programId?: Prisma.StringFieldUpdateOperationsInput | string
-  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
-  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
+export type EpicUpdateManyWithWhereWithoutOwnerInput = {
+  where: Prisma.EpicScalarWhereInput
+  data: Prisma.XOR<Prisma.EpicUpdateManyMutationInput, Prisma.EpicUncheckedUpdateManyWithoutOwnerInput>
 }
 
 export type EpicCreateWithoutCostPlansInput = {
@@ -1218,7 +1383,7 @@ export type EpicCreateWithoutCostPlansInput = {
   name: string
   description?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1233,7 +1398,8 @@ export type EpicCreateWithoutCostPlansInput = {
   program: Prisma.ProgramCreateNestedOneWithoutEpicsInput
   project?: Prisma.ProjectCreateNestedOneWithoutEpicsInput
   costCenter: Prisma.CostCenterCreateNestedOneWithoutEpicsInput
-  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutEpicInput
+  owner?: Prisma.MitarbeiterCreateNestedOneWithoutOwnedEpicsInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotCreateNestedManyWithoutEpicInput
 }
 
 export type EpicUncheckedCreateWithoutCostPlansInput = {
@@ -1243,8 +1409,9 @@ export type EpicUncheckedCreateWithoutCostPlansInput = {
   programId: string
   projectId?: string | null
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1256,7 +1423,7 @@ export type EpicUncheckedCreateWithoutCostPlansInput = {
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
-  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutEpicInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedCreateNestedManyWithoutEpicInput
 }
 
 export type EpicCreateOrConnectWithoutCostPlansInput = {
@@ -1280,7 +1447,7 @@ export type EpicUpdateWithoutCostPlansInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1295,7 +1462,8 @@ export type EpicUpdateWithoutCostPlansInput = {
   program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
   costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
-  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutEpicNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateWithoutCostPlansInput = {
@@ -1305,8 +1473,9 @@ export type EpicUncheckedUpdateWithoutCostPlansInput = {
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1318,7 +1487,7 @@ export type EpicUncheckedUpdateWithoutCostPlansInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicCreateManyProgramInput = {
@@ -1327,8 +1496,9 @@ export type EpicCreateManyProgramInput = {
   description?: string | null
   projectId?: string | null
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1347,7 +1517,7 @@ export type EpicUpdateWithoutProgramInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1361,8 +1531,9 @@ export type EpicUpdateWithoutProgramInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
   costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateWithoutProgramInput = {
@@ -1371,8 +1542,9 @@ export type EpicUncheckedUpdateWithoutProgramInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1385,7 +1557,7 @@ export type EpicUncheckedUpdateWithoutProgramInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateManyWithoutProgramInput = {
@@ -1394,8 +1566,9 @@ export type EpicUncheckedUpdateManyWithoutProgramInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1415,8 +1588,9 @@ export type EpicCreateManyProjectInput = {
   description?: string | null
   programId: string
   costCenterId: string
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1435,7 +1609,7 @@ export type EpicUpdateWithoutProjectInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1449,8 +1623,9 @@ export type EpicUpdateWithoutProjectInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
   costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateWithoutProjectInput = {
@@ -1459,8 +1634,9 @@ export type EpicUncheckedUpdateWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1473,7 +1649,7 @@ export type EpicUncheckedUpdateWithoutProjectInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateManyWithoutProjectInput = {
@@ -1482,8 +1658,9 @@ export type EpicUncheckedUpdateManyWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1503,8 +1680,9 @@ export type EpicCreateManyCostCenterInput = {
   description?: string | null
   programId: string
   projectId?: string | null
+  ownerId?: string | null
   type?: $Enums.EpicType
-  pspElement?: string | null
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
   costAccountingCircle?: string | null
   jiraId?: string | null
   jiraLink?: string | null
@@ -1523,7 +1701,7 @@ export type EpicUpdateWithoutCostCenterInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1537,8 +1715,9 @@ export type EpicUpdateWithoutCostCenterInput = {
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
   project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
+  owner?: Prisma.MitarbeiterUpdateOneWithoutOwnedEpicsNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateWithoutCostCenterInput = {
@@ -1547,8 +1726,9 @@ export type EpicUncheckedUpdateWithoutCostCenterInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1561,7 +1741,7 @@ export type EpicUncheckedUpdateWithoutCostCenterInput = {
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
-  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
 }
 
 export type EpicUncheckedUpdateManyWithoutCostCenterInput = {
@@ -1570,8 +1750,101 @@ export type EpicUncheckedUpdateManyWithoutCostCenterInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   programId?: Prisma.StringFieldUpdateOperationsInput | string
   projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ownerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
-  pspElement?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
+  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EpicCreateManyOwnerInput = {
+  id?: string
+  name: string
+  description?: string | null
+  programId: string
+  projectId?: string | null
+  costCenterId: string
+  type?: $Enums.EpicType
+  pspElements?: Prisma.EpicCreatepspElementsInput | string[]
+  costAccountingCircle?: string | null
+  jiraId?: string | null
+  jiraLink?: string | null
+  releaseStatus?: $Enums.EpicReleaseStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: number | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+}
+
+export type EpicUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
+  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  program?: Prisma.ProgramUpdateOneRequiredWithoutEpicsNestedInput
+  project?: Prisma.ProjectUpdateOneWithoutEpicsNestedInput
+  costCenter?: Prisma.CostCenterUpdateOneRequiredWithoutEpicsNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUpdateManyWithoutEpicNestedInput
+}
+
+export type EpicUncheckedUpdateWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
+  costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  releaseStatus?: Prisma.EnumEpicReleaseStatusFieldUpdateOperationsInput | $Enums.EpicReleaseStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  storyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutEpicNestedInput
+  actualCostsSnapshots?: Prisma.EpicActualCostsSnapshotUncheckedUpdateManyWithoutEpicNestedInput
+}
+
+export type EpicUncheckedUpdateManyWithoutOwnerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  programId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  costCenterId?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumEpicTypeFieldUpdateOperationsInput | $Enums.EpicType
+  pspElements?: Prisma.EpicUpdatepspElementsInput | string[]
   costAccountingCircle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jiraLink?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1592,12 +1865,12 @@ export type EpicUncheckedUpdateManyWithoutCostCenterInput = {
 
 export type EpicCountOutputType = {
   costPlans: number
-  resourcePlans: number
+  actualCostsSnapshots: number
 }
 
 export type EpicCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   costPlans?: boolean | EpicCountOutputTypeCountCostPlansArgs
-  resourcePlans?: boolean | EpicCountOutputTypeCountResourcePlansArgs
+  actualCostsSnapshots?: boolean | EpicCountOutputTypeCountActualCostsSnapshotsArgs
 }
 
 /**
@@ -1620,8 +1893,8 @@ export type EpicCountOutputTypeCountCostPlansArgs<ExtArgs extends runtime.Types.
 /**
  * EpicCountOutputType without action
  */
-export type EpicCountOutputTypeCountResourcePlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ResourcePlanWhereInput
+export type EpicCountOutputTypeCountActualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EpicActualCostsSnapshotWhereInput
 }
 
 
@@ -1632,8 +1905,9 @@ export type EpicSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   programId?: boolean
   projectId?: boolean
   costCenterId?: boolean
+  ownerId?: boolean
   type?: boolean
-  pspElement?: boolean
+  pspElements?: boolean
   costAccountingCircle?: boolean
   jiraId?: boolean
   jiraLink?: boolean
@@ -1648,8 +1922,9 @@ export type EpicSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
   costPlans?: boolean | Prisma.Epic$costPlansArgs<ExtArgs>
-  resourcePlans?: boolean | Prisma.Epic$resourcePlansArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.Epic$actualCostsSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.EpicCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["epic"]>
 
@@ -1660,8 +1935,9 @@ export type EpicSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   programId?: boolean
   projectId?: boolean
   costCenterId?: boolean
+  ownerId?: boolean
   type?: boolean
-  pspElement?: boolean
+  pspElements?: boolean
   costAccountingCircle?: boolean
   jiraId?: boolean
   jiraLink?: boolean
@@ -1676,6 +1952,7 @@ export type EpicSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["epic"]>
 
 export type EpicSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1685,8 +1962,9 @@ export type EpicSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   programId?: boolean
   projectId?: boolean
   costCenterId?: boolean
+  ownerId?: boolean
   type?: boolean
-  pspElement?: boolean
+  pspElements?: boolean
   costAccountingCircle?: boolean
   jiraId?: boolean
   jiraLink?: boolean
@@ -1701,6 +1979,7 @@ export type EpicSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
 }, ExtArgs["result"]["epic"]>
 
 export type EpicSelectScalar = {
@@ -1710,8 +1989,9 @@ export type EpicSelectScalar = {
   programId?: boolean
   projectId?: boolean
   costCenterId?: boolean
+  ownerId?: boolean
   type?: boolean
-  pspElement?: boolean
+  pspElements?: boolean
   costAccountingCircle?: boolean
   jiraId?: boolean
   jiraLink?: boolean
@@ -1725,24 +2005,27 @@ export type EpicSelectScalar = {
   updatedDate?: boolean
 }
 
-export type EpicOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "programId" | "projectId" | "costCenterId" | "type" | "pspElement" | "costAccountingCircle" | "jiraId" | "jiraLink" | "releaseStatus" | "startDate" | "endDate" | "budget" | "storyPoints" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["epic"]>
+export type EpicOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "programId" | "projectId" | "costCenterId" | "ownerId" | "type" | "pspElements" | "costAccountingCircle" | "jiraId" | "jiraLink" | "releaseStatus" | "startDate" | "endDate" | "budget" | "storyPoints" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["epic"]>
 export type EpicInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
   costPlans?: boolean | Prisma.Epic$costPlansArgs<ExtArgs>
-  resourcePlans?: boolean | Prisma.Epic$resourcePlansArgs<ExtArgs>
+  actualCostsSnapshots?: boolean | Prisma.Epic$actualCostsSnapshotsArgs<ExtArgs>
   _count?: boolean | Prisma.EpicCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type EpicIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
 }
 export type EpicIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.ProgramDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Epic$projectArgs<ExtArgs>
   costCenter?: boolean | Prisma.CostCenterDefaultArgs<ExtArgs>
+  owner?: boolean | Prisma.Epic$ownerArgs<ExtArgs>
 }
 
 export type $EpicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1751,8 +2034,9 @@ export type $EpicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     program: Prisma.$ProgramPayload<ExtArgs>
     project: Prisma.$ProjectPayload<ExtArgs> | null
     costCenter: Prisma.$CostCenterPayload<ExtArgs>
+    owner: Prisma.$MitarbeiterPayload<ExtArgs> | null
     costPlans: Prisma.$CostPlanPayload<ExtArgs>[]
-    resourcePlans: Prisma.$ResourcePlanPayload<ExtArgs>[]
+    actualCostsSnapshots: Prisma.$EpicActualCostsSnapshotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1761,8 +2045,9 @@ export type $EpicPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     programId: string
     projectId: string | null
     costCenterId: string
+    ownerId: string | null
     type: $Enums.EpicType
-    pspElement: string | null
+    pspElements: string[]
     costAccountingCircle: string | null
     jiraId: string | null
     jiraLink: string | null
@@ -2171,8 +2456,9 @@ export interface Prisma__EpicClient<T, Null = never, ExtArgs extends runtime.Typ
   program<T extends Prisma.ProgramDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProgramDefaultArgs<ExtArgs>>): Prisma.Prisma__ProgramClient<runtime.Types.Result.GetResult<Prisma.$ProgramPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.Epic$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Epic$projectArgs<ExtArgs>>): Prisma.Prisma__ProjectClient<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   costCenter<T extends Prisma.CostCenterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostCenterDefaultArgs<ExtArgs>>): Prisma.Prisma__CostCenterClient<runtime.Types.Result.GetResult<Prisma.$CostCenterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  owner<T extends Prisma.Epic$ownerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Epic$ownerArgs<ExtArgs>>): Prisma.Prisma__MitarbeiterClient<runtime.Types.Result.GetResult<Prisma.$MitarbeiterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   costPlans<T extends Prisma.Epic$costPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Epic$costPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  resourcePlans<T extends Prisma.Epic$resourcePlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Epic$resourcePlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  actualCostsSnapshots<T extends Prisma.Epic$actualCostsSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Epic$actualCostsSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EpicActualCostsSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2208,8 +2494,9 @@ export interface EpicFieldRefs {
   readonly programId: Prisma.FieldRef<"Epic", 'String'>
   readonly projectId: Prisma.FieldRef<"Epic", 'String'>
   readonly costCenterId: Prisma.FieldRef<"Epic", 'String'>
+  readonly ownerId: Prisma.FieldRef<"Epic", 'String'>
   readonly type: Prisma.FieldRef<"Epic", 'EpicType'>
-  readonly pspElement: Prisma.FieldRef<"Epic", 'String'>
+  readonly pspElements: Prisma.FieldRef<"Epic", 'String[]'>
   readonly costAccountingCircle: Prisma.FieldRef<"Epic", 'String'>
   readonly jiraId: Prisma.FieldRef<"Epic", 'String'>
   readonly jiraLink: Prisma.FieldRef<"Epic", 'String'>
@@ -2636,6 +2923,25 @@ export type Epic$projectArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 }
 
 /**
+ * Epic.owner
+ */
+export type Epic$ownerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Mitarbeiter
+   */
+  select?: Prisma.MitarbeiterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Mitarbeiter
+   */
+  omit?: Prisma.MitarbeiterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MitarbeiterInclude<ExtArgs> | null
+  where?: Prisma.MitarbeiterWhereInput
+}
+
+/**
  * Epic.costPlans
  */
 export type Epic$costPlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2660,27 +2966,27 @@ export type Epic$costPlansArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Epic.resourcePlans
+ * Epic.actualCostsSnapshots
  */
-export type Epic$resourcePlansArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Epic$actualCostsSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ResourcePlan
+   * Select specific fields to fetch from the EpicActualCostsSnapshot
    */
-  select?: Prisma.ResourcePlanSelect<ExtArgs> | null
+  select?: Prisma.EpicActualCostsSnapshotSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ResourcePlan
+   * Omit specific fields from the EpicActualCostsSnapshot
    */
-  omit?: Prisma.ResourcePlanOmit<ExtArgs> | null
+  omit?: Prisma.EpicActualCostsSnapshotOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ResourcePlanInclude<ExtArgs> | null
-  where?: Prisma.ResourcePlanWhereInput
-  orderBy?: Prisma.ResourcePlanOrderByWithRelationInput | Prisma.ResourcePlanOrderByWithRelationInput[]
-  cursor?: Prisma.ResourcePlanWhereUniqueInput
+  include?: Prisma.EpicActualCostsSnapshotInclude<ExtArgs> | null
+  where?: Prisma.EpicActualCostsSnapshotWhereInput
+  orderBy?: Prisma.EpicActualCostsSnapshotOrderByWithRelationInput | Prisma.EpicActualCostsSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.EpicActualCostsSnapshotWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ResourcePlanScalarFieldEnum | Prisma.ResourcePlanScalarFieldEnum[]
+  distinct?: Prisma.EpicActualCostsSnapshotScalarFieldEnum | Prisma.EpicActualCostsSnapshotScalarFieldEnum[]
 }
 
 /**

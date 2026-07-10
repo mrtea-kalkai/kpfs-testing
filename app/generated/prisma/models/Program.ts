@@ -60,7 +60,8 @@ export type ProgramMinAggregateOutputType = {
   attendanceFactor: runtime.Decimal | null
   dailyHours: runtime.Decimal | null
   piCadence: number | null
-  pmoContactEmail: string | null
+  deadline: Date | null
+  pmo: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -86,7 +87,8 @@ export type ProgramMaxAggregateOutputType = {
   attendanceFactor: runtime.Decimal | null
   dailyHours: runtime.Decimal | null
   piCadence: number | null
-  pmoContactEmail: string | null
+  deadline: Date | null
+  pmo: string | null
   isActive: boolean | null
   createdDate: Date | null
   updatedDate: Date | null
@@ -112,7 +114,8 @@ export type ProgramCountAggregateOutputType = {
   attendanceFactor: number
   dailyHours: number
   piCadence: number
-  pmoContactEmail: number
+  deadline: number
+  pmo: number
   isActive: number
   createdDate: number
   updatedDate: number
@@ -154,7 +157,8 @@ export type ProgramMinAggregateInputType = {
   attendanceFactor?: true
   dailyHours?: true
   piCadence?: true
-  pmoContactEmail?: true
+  deadline?: true
+  pmo?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -180,7 +184,8 @@ export type ProgramMaxAggregateInputType = {
   attendanceFactor?: true
   dailyHours?: true
   piCadence?: true
-  pmoContactEmail?: true
+  deadline?: true
+  pmo?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -206,7 +211,8 @@ export type ProgramCountAggregateInputType = {
   attendanceFactor?: true
   dailyHours?: true
   piCadence?: true
-  pmoContactEmail?: true
+  deadline?: true
+  pmo?: true
   isActive?: true
   createdDate?: true
   updatedDate?: true
@@ -319,7 +325,8 @@ export type ProgramGroupByOutputType = {
   attendanceFactor: runtime.Decimal | null
   dailyHours: runtime.Decimal | null
   piCadence: number | null
-  pmoContactEmail: string | null
+  deadline: Date | null
+  pmo: string | null
   isActive: boolean
   createdDate: Date
   updatedDate: Date
@@ -368,7 +375,8 @@ export type ProgramWhereInput = {
   attendanceFactor?: Prisma.DecimalNullableFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.DecimalNullableFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.IntNullableFilter<"Program"> | number | null
-  pmoContactEmail?: Prisma.StringNullableFilter<"Program"> | string | null
+  deadline?: Prisma.DateTimeNullableFilter<"Program"> | Date | string | null
+  pmo?: Prisma.StringNullableFilter<"Program"> | string | null
   isActive?: Prisma.BoolFilter<"Program"> | boolean
   createdDate?: Prisma.DateTimeFilter<"Program"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"Program"> | Date | string
@@ -381,6 +389,7 @@ export type ProgramWhereInput = {
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
   actualHours?: Prisma.ActualHourListRelationFilter
   baselines?: Prisma.BaselineListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   costPlans?: Prisma.CostPlanListRelationFilter
   creditPlans?: Prisma.CreditPlanListRelationFilter
@@ -411,7 +420,8 @@ export type ProgramOrderByWithRelationInput = {
   attendanceFactor?: Prisma.SortOrderInput | Prisma.SortOrder
   dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   piCadence?: Prisma.SortOrderInput | Prisma.SortOrder
-  pmoContactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  pmo?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -424,6 +434,7 @@ export type ProgramOrderByWithRelationInput = {
   resourcePlans?: Prisma.ResourcePlanOrderByRelationAggregateInput
   actualHours?: Prisma.ActualHourOrderByRelationAggregateInput
   baselines?: Prisma.BaselineOrderByRelationAggregateInput
+  basisplanungen?: Prisma.BasisplanungOrderByRelationAggregateInput
   budgets?: Prisma.BudgetOrderByRelationAggregateInput
   costPlans?: Prisma.CostPlanOrderByRelationAggregateInput
   creditPlans?: Prisma.CreditPlanOrderByRelationAggregateInput
@@ -457,7 +468,8 @@ export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   attendanceFactor?: Prisma.DecimalNullableFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.DecimalNullableFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.IntNullableFilter<"Program"> | number | null
-  pmoContactEmail?: Prisma.StringNullableFilter<"Program"> | string | null
+  deadline?: Prisma.DateTimeNullableFilter<"Program"> | Date | string | null
+  pmo?: Prisma.StringNullableFilter<"Program"> | string | null
   isActive?: Prisma.BoolFilter<"Program"> | boolean
   createdDate?: Prisma.DateTimeFilter<"Program"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"Program"> | Date | string
@@ -470,6 +482,7 @@ export type ProgramWhereUniqueInput = Prisma.AtLeast<{
   resourcePlans?: Prisma.ResourcePlanListRelationFilter
   actualHours?: Prisma.ActualHourListRelationFilter
   baselines?: Prisma.BaselineListRelationFilter
+  basisplanungen?: Prisma.BasisplanungListRelationFilter
   budgets?: Prisma.BudgetListRelationFilter
   costPlans?: Prisma.CostPlanListRelationFilter
   creditPlans?: Prisma.CreditPlanListRelationFilter
@@ -500,7 +513,8 @@ export type ProgramOrderByWithAggregationInput = {
   attendanceFactor?: Prisma.SortOrderInput | Prisma.SortOrder
   dailyHours?: Prisma.SortOrderInput | Prisma.SortOrder
   piCadence?: Prisma.SortOrderInput | Prisma.SortOrder
-  pmoContactEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  pmo?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -534,7 +548,8 @@ export type ProgramScalarWhereWithAggregatesInput = {
   attendanceFactor?: Prisma.DecimalNullableWithAggregatesFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.DecimalNullableWithAggregatesFilter<"Program"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.IntNullableWithAggregatesFilter<"Program"> | number | null
-  pmoContactEmail?: Prisma.StringNullableWithAggregatesFilter<"Program"> | string | null
+  deadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Program"> | Date | string | null
+  pmo?: Prisma.StringNullableWithAggregatesFilter<"Program"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Program"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"Program"> | Date | string
   updatedDate?: Prisma.DateTimeWithAggregatesFilter<"Program"> | Date | string
@@ -560,7 +575,8 @@ export type ProgramCreateInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -573,6 +589,7 @@ export type ProgramCreateInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -603,7 +620,8 @@ export type ProgramUncheckedCreateInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -616,6 +634,7 @@ export type ProgramUncheckedCreateInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -646,7 +665,8 @@ export type ProgramUpdateInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -659,6 +679,7 @@ export type ProgramUpdateInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -689,7 +710,8 @@ export type ProgramUncheckedUpdateInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -702,6 +724,7 @@ export type ProgramUncheckedUpdateInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -732,7 +755,8 @@ export type ProgramCreateManyInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -758,7 +782,8 @@ export type ProgramUpdateManyMutationInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -784,7 +809,8 @@ export type ProgramUncheckedUpdateManyInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -810,7 +836,8 @@ export type ProgramCountOrderByAggregateInput = {
   attendanceFactor?: Prisma.SortOrder
   dailyHours?: Prisma.SortOrder
   piCadence?: Prisma.SortOrder
-  pmoContactEmail?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  pmo?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -843,7 +870,8 @@ export type ProgramMaxOrderByAggregateInput = {
   attendanceFactor?: Prisma.SortOrder
   dailyHours?: Prisma.SortOrder
   piCadence?: Prisma.SortOrder
-  pmoContactEmail?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  pmo?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -869,7 +897,8 @@ export type ProgramMinOrderByAggregateInput = {
   attendanceFactor?: Prisma.SortOrder
   dailyHours?: Prisma.SortOrder
   piCadence?: Prisma.SortOrder
-  pmoContactEmail?: Prisma.SortOrder
+  deadline?: Prisma.SortOrder
+  pmo?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
   updatedDate?: Prisma.SortOrder
@@ -1066,6 +1095,20 @@ export type ProgramUpdateOneWithoutBaselinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutBaselinesInput, Prisma.ProgramUpdateWithoutBaselinesInput>, Prisma.ProgramUncheckedUpdateWithoutBaselinesInput>
 }
 
+export type ProgramCreateNestedOneWithoutBasisplanungenInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutBasisplanungenInput, Prisma.ProgramUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutBasisplanungenInput
+  connect?: Prisma.ProgramWhereUniqueInput
+}
+
+export type ProgramUpdateOneRequiredWithoutBasisplanungenNestedInput = {
+  create?: Prisma.XOR<Prisma.ProgramCreateWithoutBasisplanungenInput, Prisma.ProgramUncheckedCreateWithoutBasisplanungenInput>
+  connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutBasisplanungenInput
+  upsert?: Prisma.ProgramUpsertWithoutBasisplanungenInput
+  connect?: Prisma.ProgramWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProgramUpdateToOneWithWhereWithoutBasisplanungenInput, Prisma.ProgramUpdateWithoutBasisplanungenInput>, Prisma.ProgramUncheckedUpdateWithoutBasisplanungenInput>
+}
+
 export type ProgramCreateNestedOneWithoutBudgetsInput = {
   create?: Prisma.XOR<Prisma.ProgramCreateWithoutBudgetsInput, Prisma.ProgramUncheckedCreateWithoutBudgetsInput>
   connectOrCreate?: Prisma.ProgramCreateOrConnectWithoutBudgetsInput
@@ -1212,7 +1255,8 @@ export type ProgramCreateWithoutProjectsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1224,6 +1268,7 @@ export type ProgramCreateWithoutProjectsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -1254,7 +1299,8 @@ export type ProgramUncheckedCreateWithoutProjectsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1266,6 +1312,7 @@ export type ProgramUncheckedCreateWithoutProjectsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -1312,7 +1359,8 @@ export type ProgramUpdateWithoutProjectsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1324,6 +1372,7 @@ export type ProgramUpdateWithoutProjectsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -1354,7 +1403,8 @@ export type ProgramUncheckedUpdateWithoutProjectsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1366,6 +1416,7 @@ export type ProgramUncheckedUpdateWithoutProjectsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -1396,7 +1447,8 @@ export type ProgramCreateWithoutTeamsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1408,6 +1460,7 @@ export type ProgramCreateWithoutTeamsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -1438,7 +1491,8 @@ export type ProgramUncheckedCreateWithoutTeamsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1450,6 +1504,7 @@ export type ProgramUncheckedCreateWithoutTeamsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -1496,7 +1551,8 @@ export type ProgramUpdateWithoutTeamsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1508,6 +1564,7 @@ export type ProgramUpdateWithoutTeamsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -1538,7 +1595,8 @@ export type ProgramUncheckedUpdateWithoutTeamsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1550,6 +1608,7 @@ export type ProgramUncheckedUpdateWithoutTeamsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -1580,7 +1639,8 @@ export type ProgramCreateWithoutCostRatesInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1592,6 +1652,7 @@ export type ProgramCreateWithoutCostRatesInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -1622,7 +1683,8 @@ export type ProgramUncheckedCreateWithoutCostRatesInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1634,6 +1696,7 @@ export type ProgramUncheckedCreateWithoutCostRatesInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -1680,7 +1743,8 @@ export type ProgramUpdateWithoutCostRatesInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1692,6 +1756,7 @@ export type ProgramUpdateWithoutCostRatesInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -1722,7 +1787,8 @@ export type ProgramUncheckedUpdateWithoutCostRatesInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1734,6 +1800,7 @@ export type ProgramUncheckedUpdateWithoutCostRatesInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -1764,7 +1831,8 @@ export type ProgramCreateWithoutCostCentersInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1776,6 +1844,7 @@ export type ProgramCreateWithoutCostCentersInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -1806,7 +1875,8 @@ export type ProgramUncheckedCreateWithoutCostCentersInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1818,6 +1888,7 @@ export type ProgramUncheckedCreateWithoutCostCentersInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -1864,7 +1935,8 @@ export type ProgramUpdateWithoutCostCentersInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1876,6 +1948,7 @@ export type ProgramUpdateWithoutCostCentersInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -1906,7 +1979,8 @@ export type ProgramUncheckedUpdateWithoutCostCentersInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1918,6 +1992,7 @@ export type ProgramUncheckedUpdateWithoutCostCentersInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -1948,7 +2023,8 @@ export type ProgramCreateWithoutEpicsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1960,6 +2036,7 @@ export type ProgramCreateWithoutEpicsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -1990,7 +2067,8 @@ export type ProgramUncheckedCreateWithoutEpicsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2002,6 +2080,7 @@ export type ProgramUncheckedCreateWithoutEpicsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -2048,7 +2127,8 @@ export type ProgramUpdateWithoutEpicsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2060,6 +2140,7 @@ export type ProgramUpdateWithoutEpicsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -2090,7 +2171,8 @@ export type ProgramUncheckedUpdateWithoutEpicsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2102,6 +2184,7 @@ export type ProgramUncheckedUpdateWithoutEpicsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -2132,7 +2215,8 @@ export type ProgramCreateWithoutProgramIncrementsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2144,6 +2228,7 @@ export type ProgramCreateWithoutProgramIncrementsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -2174,7 +2259,8 @@ export type ProgramUncheckedCreateWithoutProgramIncrementsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2186,6 +2272,7 @@ export type ProgramUncheckedCreateWithoutProgramIncrementsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -2232,7 +2319,8 @@ export type ProgramUpdateWithoutProgramIncrementsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2244,6 +2332,7 @@ export type ProgramUpdateWithoutProgramIncrementsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -2274,7 +2363,8 @@ export type ProgramUncheckedUpdateWithoutProgramIncrementsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2286,6 +2376,7 @@ export type ProgramUncheckedUpdateWithoutProgramIncrementsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -2316,7 +2407,8 @@ export type ProgramCreateWithoutResourcePlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2328,6 +2420,7 @@ export type ProgramCreateWithoutResourcePlansInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -2358,7 +2451,8 @@ export type ProgramUncheckedCreateWithoutResourcePlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2370,6 +2464,7 @@ export type ProgramUncheckedCreateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -2416,7 +2511,8 @@ export type ProgramUpdateWithoutResourcePlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2428,6 +2524,7 @@ export type ProgramUpdateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -2458,7 +2555,8 @@ export type ProgramUncheckedUpdateWithoutResourcePlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2470,6 +2568,7 @@ export type ProgramUncheckedUpdateWithoutResourcePlansInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -2500,7 +2599,8 @@ export type ProgramCreateWithoutActualHoursInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2512,6 +2612,7 @@ export type ProgramCreateWithoutActualHoursInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProgramInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -2542,7 +2643,8 @@ export type ProgramUncheckedCreateWithoutActualHoursInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2554,6 +2656,7 @@ export type ProgramUncheckedCreateWithoutActualHoursInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProgramInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -2600,7 +2703,8 @@ export type ProgramUpdateWithoutActualHoursInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2612,6 +2716,7 @@ export type ProgramUpdateWithoutActualHoursInput = {
   epics?: Prisma.EpicUpdateManyWithoutProgramNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -2642,7 +2747,8 @@ export type ProgramUncheckedUpdateWithoutActualHoursInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2654,6 +2760,7 @@ export type ProgramUncheckedUpdateWithoutActualHoursInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProgramNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -2684,7 +2791,8 @@ export type ProgramCreateWithoutBaselinesInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2696,6 +2804,7 @@ export type ProgramCreateWithoutBaselinesInput = {
   epics?: Prisma.EpicCreateNestedManyWithoutProgramInput
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -2726,7 +2835,8 @@ export type ProgramUncheckedCreateWithoutBaselinesInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2738,6 +2848,7 @@ export type ProgramUncheckedCreateWithoutBaselinesInput = {
   epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProgramInput
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -2784,7 +2895,8 @@ export type ProgramUpdateWithoutBaselinesInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2796,6 +2908,7 @@ export type ProgramUpdateWithoutBaselinesInput = {
   epics?: Prisma.EpicUpdateManyWithoutProgramNestedInput
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -2826,7 +2939,8 @@ export type ProgramUncheckedUpdateWithoutBaselinesInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2838,6 +2952,199 @@ export type ProgramUncheckedUpdateWithoutBaselinesInput = {
   epics?: Prisma.EpicUncheckedUpdateManyWithoutProgramNestedInput
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
+  costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
+  creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
+  importErrors?: Prisma.ImportErrorUncheckedUpdateManyWithoutProgramNestedInput
+  serviceTypeMappings?: Prisma.ServiceTypeMappingUncheckedUpdateManyWithoutProgramNestedInput
+  teamRoleAssignments?: Prisma.TeamRoleAssignmentUncheckedUpdateManyWithoutProgramNestedInput
+  teamCostRateAssignments?: Prisma.TeamCostRateAssignmentUncheckedUpdateManyWithoutProgramNestedInput
+  userPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  programShortcut: string
+  description?: string | null
+  status?: $Enums.ProgramStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  totalBudget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  programManager?: string | null
+  priority?: $Enums.Priority
+  attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  piCadence?: number | null
+  deadline?: Date | string | null
+  pmo?: string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  projects?: Prisma.ProjectCreateNestedManyWithoutProgramInput
+  teams?: Prisma.TeamCreateNestedManyWithoutProgramInput
+  programIncrements?: Prisma.ProgramIncrementCreateNestedManyWithoutProgramInput
+  costCenters?: Prisma.CostCenterCreateNestedManyWithoutProgramInput
+  costRates?: Prisma.CostRateCreateNestedManyWithoutProgramInput
+  epics?: Prisma.EpicCreateNestedManyWithoutProgramInput
+  resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
+  actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
+  baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
+  costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
+  creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
+  importErrors?: Prisma.ImportErrorCreateNestedManyWithoutProgramInput
+  serviceTypeMappings?: Prisma.ServiceTypeMappingCreateNestedManyWithoutProgramInput
+  teamRoleAssignments?: Prisma.TeamRoleAssignmentCreateNestedManyWithoutProgramInput
+  teamCostRateAssignments?: Prisma.TeamCostRateAssignmentCreateNestedManyWithoutProgramInput
+  userPermissions?: Prisma.UserPermissionCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramUncheckedCreateWithoutBasisplanungenInput = {
+  id?: string
+  name: string
+  programShortcut: string
+  description?: string | null
+  status?: $Enums.ProgramStatus
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  initializationStartDate?: Date | string | null
+  initializationEndDate?: Date | string | null
+  executionStartDate?: Date | string | null
+  executionEndDate?: Date | string | null
+  closureStartDate?: Date | string | null
+  closureEndDate?: Date | string | null
+  totalBudget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  programManager?: string | null
+  priority?: $Enums.Priority
+  attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  piCadence?: number | null
+  deadline?: Date | string | null
+  pmo?: string | null
+  isActive?: boolean
+  createdDate?: Date | string
+  updatedDate?: Date | string
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutProgramInput
+  teams?: Prisma.TeamUncheckedCreateNestedManyWithoutProgramInput
+  programIncrements?: Prisma.ProgramIncrementUncheckedCreateNestedManyWithoutProgramInput
+  costCenters?: Prisma.CostCenterUncheckedCreateNestedManyWithoutProgramInput
+  costRates?: Prisma.CostRateUncheckedCreateNestedManyWithoutProgramInput
+  epics?: Prisma.EpicUncheckedCreateNestedManyWithoutProgramInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
+  actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
+  baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
+  costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
+  creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
+  importErrors?: Prisma.ImportErrorUncheckedCreateNestedManyWithoutProgramInput
+  serviceTypeMappings?: Prisma.ServiceTypeMappingUncheckedCreateNestedManyWithoutProgramInput
+  teamRoleAssignments?: Prisma.TeamRoleAssignmentUncheckedCreateNestedManyWithoutProgramInput
+  teamCostRateAssignments?: Prisma.TeamCostRateAssignmentUncheckedCreateNestedManyWithoutProgramInput
+  userPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutProgramInput
+}
+
+export type ProgramCreateOrConnectWithoutBasisplanungenInput = {
+  where: Prisma.ProgramWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutBasisplanungenInput, Prisma.ProgramUncheckedCreateWithoutBasisplanungenInput>
+}
+
+export type ProgramUpsertWithoutBasisplanungenInput = {
+  update: Prisma.XOR<Prisma.ProgramUpdateWithoutBasisplanungenInput, Prisma.ProgramUncheckedUpdateWithoutBasisplanungenInput>
+  create: Prisma.XOR<Prisma.ProgramCreateWithoutBasisplanungenInput, Prisma.ProgramUncheckedCreateWithoutBasisplanungenInput>
+  where?: Prisma.ProgramWhereInput
+}
+
+export type ProgramUpdateToOneWithWhereWithoutBasisplanungenInput = {
+  where?: Prisma.ProgramWhereInput
+  data: Prisma.XOR<Prisma.ProgramUpdateWithoutBasisplanungenInput, Prisma.ProgramUncheckedUpdateWithoutBasisplanungenInput>
+}
+
+export type ProgramUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  programShortcut?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProgramStatusFieldUpdateOperationsInput | $Enums.ProgramStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBudget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  programManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUpdateManyWithoutProgramNestedInput
+  teams?: Prisma.TeamUpdateManyWithoutProgramNestedInput
+  programIncrements?: Prisma.ProgramIncrementUpdateManyWithoutProgramNestedInput
+  costCenters?: Prisma.CostCenterUpdateManyWithoutProgramNestedInput
+  costRates?: Prisma.CostRateUpdateManyWithoutProgramNestedInput
+  epics?: Prisma.EpicUpdateManyWithoutProgramNestedInput
+  resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
+  actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
+  baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
+  costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
+  creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
+  importErrors?: Prisma.ImportErrorUpdateManyWithoutProgramNestedInput
+  serviceTypeMappings?: Prisma.ServiceTypeMappingUpdateManyWithoutProgramNestedInput
+  teamRoleAssignments?: Prisma.TeamRoleAssignmentUpdateManyWithoutProgramNestedInput
+  teamCostRateAssignments?: Prisma.TeamCostRateAssignmentUpdateManyWithoutProgramNestedInput
+  userPermissions?: Prisma.UserPermissionUpdateManyWithoutProgramNestedInput
+}
+
+export type ProgramUncheckedUpdateWithoutBasisplanungenInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  programShortcut?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProgramStatusFieldUpdateOperationsInput | $Enums.ProgramStatus
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  initializationEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  executionEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureStartDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closureEndDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  totalBudget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  programManager?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priority?: Prisma.EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+  attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutProgramNestedInput
+  teams?: Prisma.TeamUncheckedUpdateManyWithoutProgramNestedInput
+  programIncrements?: Prisma.ProgramIncrementUncheckedUpdateManyWithoutProgramNestedInput
+  costCenters?: Prisma.CostCenterUncheckedUpdateManyWithoutProgramNestedInput
+  costRates?: Prisma.CostRateUncheckedUpdateManyWithoutProgramNestedInput
+  epics?: Prisma.EpicUncheckedUpdateManyWithoutProgramNestedInput
+  resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
+  actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
+  baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -2868,7 +3175,8 @@ export type ProgramCreateWithoutBudgetsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2881,6 +3189,7 @@ export type ProgramCreateWithoutBudgetsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorCreateNestedManyWithoutProgramInput
@@ -2910,7 +3219,8 @@ export type ProgramUncheckedCreateWithoutBudgetsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -2923,6 +3233,7 @@ export type ProgramUncheckedCreateWithoutBudgetsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorUncheckedCreateNestedManyWithoutProgramInput
@@ -2968,7 +3279,8 @@ export type ProgramUpdateWithoutBudgetsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2981,6 +3293,7 @@ export type ProgramUpdateWithoutBudgetsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUpdateManyWithoutProgramNestedInput
@@ -3010,7 +3323,8 @@ export type ProgramUncheckedUpdateWithoutBudgetsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3023,6 +3337,7 @@ export type ProgramUncheckedUpdateWithoutBudgetsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUncheckedUpdateManyWithoutProgramNestedInput
@@ -3052,7 +3367,8 @@ export type ProgramCreateWithoutCostPlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3065,6 +3381,7 @@ export type ProgramCreateWithoutCostPlansInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorCreateNestedManyWithoutProgramInput
@@ -3094,7 +3411,8 @@ export type ProgramUncheckedCreateWithoutCostPlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3107,6 +3425,7 @@ export type ProgramUncheckedCreateWithoutCostPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorUncheckedCreateNestedManyWithoutProgramInput
@@ -3152,7 +3471,8 @@ export type ProgramUpdateWithoutCostPlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3165,6 +3485,7 @@ export type ProgramUpdateWithoutCostPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUpdateManyWithoutProgramNestedInput
@@ -3194,7 +3515,8 @@ export type ProgramUncheckedUpdateWithoutCostPlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3207,6 +3529,7 @@ export type ProgramUncheckedUpdateWithoutCostPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUncheckedUpdateManyWithoutProgramNestedInput
@@ -3236,7 +3559,8 @@ export type ProgramCreateWithoutCreditPlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3249,6 +3573,7 @@ export type ProgramCreateWithoutCreditPlansInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorCreateNestedManyWithoutProgramInput
@@ -3278,7 +3603,8 @@ export type ProgramUncheckedCreateWithoutCreditPlansInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3291,6 +3617,7 @@ export type ProgramUncheckedCreateWithoutCreditPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   importErrors?: Prisma.ImportErrorUncheckedCreateNestedManyWithoutProgramInput
@@ -3336,7 +3663,8 @@ export type ProgramUpdateWithoutCreditPlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3349,6 +3677,7 @@ export type ProgramUpdateWithoutCreditPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUpdateManyWithoutProgramNestedInput
@@ -3378,7 +3707,8 @@ export type ProgramUncheckedUpdateWithoutCreditPlansInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3391,6 +3721,7 @@ export type ProgramUncheckedUpdateWithoutCreditPlansInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   importErrors?: Prisma.ImportErrorUncheckedUpdateManyWithoutProgramNestedInput
@@ -3420,7 +3751,8 @@ export type ProgramCreateWithoutServiceTypeMappingsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3433,6 +3765,7 @@ export type ProgramCreateWithoutServiceTypeMappingsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -3462,7 +3795,8 @@ export type ProgramUncheckedCreateWithoutServiceTypeMappingsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3475,6 +3809,7 @@ export type ProgramUncheckedCreateWithoutServiceTypeMappingsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -3520,7 +3855,8 @@ export type ProgramUpdateWithoutServiceTypeMappingsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3533,6 +3869,7 @@ export type ProgramUpdateWithoutServiceTypeMappingsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -3562,7 +3899,8 @@ export type ProgramUncheckedUpdateWithoutServiceTypeMappingsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3575,6 +3913,7 @@ export type ProgramUncheckedUpdateWithoutServiceTypeMappingsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -3604,7 +3943,8 @@ export type ProgramCreateWithoutImportErrorsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3617,6 +3957,7 @@ export type ProgramCreateWithoutImportErrorsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -3646,7 +3987,8 @@ export type ProgramUncheckedCreateWithoutImportErrorsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3659,6 +4001,7 @@ export type ProgramUncheckedCreateWithoutImportErrorsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -3704,7 +4047,8 @@ export type ProgramUpdateWithoutImportErrorsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3717,6 +4061,7 @@ export type ProgramUpdateWithoutImportErrorsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -3746,7 +4091,8 @@ export type ProgramUncheckedUpdateWithoutImportErrorsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3759,6 +4105,7 @@ export type ProgramUncheckedUpdateWithoutImportErrorsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -3788,7 +4135,8 @@ export type ProgramCreateWithoutTeamRoleAssignmentsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3801,6 +4149,7 @@ export type ProgramCreateWithoutTeamRoleAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -3830,7 +4179,8 @@ export type ProgramUncheckedCreateWithoutTeamRoleAssignmentsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3843,6 +4193,7 @@ export type ProgramUncheckedCreateWithoutTeamRoleAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -3888,7 +4239,8 @@ export type ProgramUpdateWithoutTeamRoleAssignmentsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3901,6 +4253,7 @@ export type ProgramUpdateWithoutTeamRoleAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -3930,7 +4283,8 @@ export type ProgramUncheckedUpdateWithoutTeamRoleAssignmentsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3943,6 +4297,7 @@ export type ProgramUncheckedUpdateWithoutTeamRoleAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -3972,7 +4327,8 @@ export type ProgramCreateWithoutTeamCostRateAssignmentsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -3985,6 +4341,7 @@ export type ProgramCreateWithoutTeamCostRateAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -4014,7 +4371,8 @@ export type ProgramUncheckedCreateWithoutTeamCostRateAssignmentsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -4027,6 +4385,7 @@ export type ProgramUncheckedCreateWithoutTeamCostRateAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -4072,7 +4431,8 @@ export type ProgramUpdateWithoutTeamCostRateAssignmentsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4085,6 +4445,7 @@ export type ProgramUpdateWithoutTeamCostRateAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -4114,7 +4475,8 @@ export type ProgramUncheckedUpdateWithoutTeamCostRateAssignmentsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4127,6 +4489,7 @@ export type ProgramUncheckedUpdateWithoutTeamCostRateAssignmentsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -4156,7 +4519,8 @@ export type ProgramCreateWithoutUserPermissionsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -4169,6 +4533,7 @@ export type ProgramCreateWithoutUserPermissionsInput = {
   resourcePlans?: Prisma.ResourcePlanCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanCreateNestedManyWithoutProgramInput
@@ -4198,7 +4563,8 @@ export type ProgramUncheckedCreateWithoutUserPermissionsInput = {
   attendanceFactor?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: number | null
-  pmoContactEmail?: string | null
+  deadline?: Date | string | null
+  pmo?: string | null
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -4211,6 +4577,7 @@ export type ProgramUncheckedCreateWithoutUserPermissionsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedCreateNestedManyWithoutProgramInput
   actualHours?: Prisma.ActualHourUncheckedCreateNestedManyWithoutProgramInput
   baselines?: Prisma.BaselineUncheckedCreateNestedManyWithoutProgramInput
+  basisplanungen?: Prisma.BasisplanungUncheckedCreateNestedManyWithoutProgramInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutProgramInput
   costPlans?: Prisma.CostPlanUncheckedCreateNestedManyWithoutProgramInput
   creditPlans?: Prisma.CreditPlanUncheckedCreateNestedManyWithoutProgramInput
@@ -4256,7 +4623,8 @@ export type ProgramUpdateWithoutUserPermissionsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4269,6 +4637,7 @@ export type ProgramUpdateWithoutUserPermissionsInput = {
   resourcePlans?: Prisma.ResourcePlanUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUpdateManyWithoutProgramNestedInput
@@ -4298,7 +4667,8 @@ export type ProgramUncheckedUpdateWithoutUserPermissionsInput = {
   attendanceFactor?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   dailyHours?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   piCadence?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  pmoContactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pmo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4311,6 +4681,7 @@ export type ProgramUncheckedUpdateWithoutUserPermissionsInput = {
   resourcePlans?: Prisma.ResourcePlanUncheckedUpdateManyWithoutProgramNestedInput
   actualHours?: Prisma.ActualHourUncheckedUpdateManyWithoutProgramNestedInput
   baselines?: Prisma.BaselineUncheckedUpdateManyWithoutProgramNestedInput
+  basisplanungen?: Prisma.BasisplanungUncheckedUpdateManyWithoutProgramNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutProgramNestedInput
   costPlans?: Prisma.CostPlanUncheckedUpdateManyWithoutProgramNestedInput
   creditPlans?: Prisma.CreditPlanUncheckedUpdateManyWithoutProgramNestedInput
@@ -4335,6 +4706,7 @@ export type ProgramCountOutputType = {
   resourcePlans: number
   actualHours: number
   baselines: number
+  basisplanungen: number
   budgets: number
   costPlans: number
   creditPlans: number
@@ -4355,6 +4727,7 @@ export type ProgramCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   resourcePlans?: boolean | ProgramCountOutputTypeCountResourcePlansArgs
   actualHours?: boolean | ProgramCountOutputTypeCountActualHoursArgs
   baselines?: boolean | ProgramCountOutputTypeCountBaselinesArgs
+  basisplanungen?: boolean | ProgramCountOutputTypeCountBasisplanungenArgs
   budgets?: boolean | ProgramCountOutputTypeCountBudgetsArgs
   costPlans?: boolean | ProgramCountOutputTypeCountCostPlansArgs
   creditPlans?: boolean | ProgramCountOutputTypeCountCreditPlansArgs
@@ -4441,6 +4814,13 @@ export type ProgramCountOutputTypeCountBaselinesArgs<ExtArgs extends runtime.Typ
 /**
  * ProgramCountOutputType without action
  */
+export type ProgramCountOutputTypeCountBasisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BasisplanungWhereInput
+}
+
+/**
+ * ProgramCountOutputType without action
+ */
 export type ProgramCountOutputTypeCountBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BudgetWhereInput
 }
@@ -4515,7 +4895,8 @@ export type ProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   attendanceFactor?: boolean
   dailyHours?: boolean
   piCadence?: boolean
-  pmoContactEmail?: boolean
+  deadline?: boolean
+  pmo?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
@@ -4528,6 +4909,7 @@ export type ProgramSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   resourcePlans?: boolean | Prisma.Program$resourcePlansArgs<ExtArgs>
   actualHours?: boolean | Prisma.Program$actualHoursArgs<ExtArgs>
   baselines?: boolean | Prisma.Program$baselinesArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.Program$basisplanungenArgs<ExtArgs>
   budgets?: boolean | Prisma.Program$budgetsArgs<ExtArgs>
   costPlans?: boolean | Prisma.Program$costPlansArgs<ExtArgs>
   creditPlans?: boolean | Prisma.Program$creditPlansArgs<ExtArgs>
@@ -4559,7 +4941,8 @@ export type ProgramSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   attendanceFactor?: boolean
   dailyHours?: boolean
   piCadence?: boolean
-  pmoContactEmail?: boolean
+  deadline?: boolean
+  pmo?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
@@ -4585,7 +4968,8 @@ export type ProgramSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   attendanceFactor?: boolean
   dailyHours?: boolean
   piCadence?: boolean
-  pmoContactEmail?: boolean
+  deadline?: boolean
+  pmo?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
@@ -4611,13 +4995,14 @@ export type ProgramSelectScalar = {
   attendanceFactor?: boolean
   dailyHours?: boolean
   piCadence?: boolean
-  pmoContactEmail?: boolean
+  deadline?: boolean
+  pmo?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type ProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "programShortcut" | "description" | "status" | "startDate" | "endDate" | "initializationStartDate" | "initializationEndDate" | "executionStartDate" | "executionEndDate" | "closureStartDate" | "closureEndDate" | "totalBudget" | "programManager" | "priority" | "attendanceFactor" | "dailyHours" | "piCadence" | "pmoContactEmail" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["program"]>
+export type ProgramOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "programShortcut" | "description" | "status" | "startDate" | "endDate" | "initializationStartDate" | "initializationEndDate" | "executionStartDate" | "executionEndDate" | "closureStartDate" | "closureEndDate" | "totalBudget" | "programManager" | "priority" | "attendanceFactor" | "dailyHours" | "piCadence" | "deadline" | "pmo" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["program"]>
 export type ProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.Program$projectsArgs<ExtArgs>
   teams?: boolean | Prisma.Program$teamsArgs<ExtArgs>
@@ -4628,6 +5013,7 @@ export type ProgramInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   resourcePlans?: boolean | Prisma.Program$resourcePlansArgs<ExtArgs>
   actualHours?: boolean | Prisma.Program$actualHoursArgs<ExtArgs>
   baselines?: boolean | Prisma.Program$baselinesArgs<ExtArgs>
+  basisplanungen?: boolean | Prisma.Program$basisplanungenArgs<ExtArgs>
   budgets?: boolean | Prisma.Program$budgetsArgs<ExtArgs>
   costPlans?: boolean | Prisma.Program$costPlansArgs<ExtArgs>
   creditPlans?: boolean | Prisma.Program$creditPlansArgs<ExtArgs>
@@ -4653,6 +5039,7 @@ export type $ProgramPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     resourcePlans: Prisma.$ResourcePlanPayload<ExtArgs>[]
     actualHours: Prisma.$ActualHourPayload<ExtArgs>[]
     baselines: Prisma.$BaselinePayload<ExtArgs>[]
+    basisplanungen: Prisma.$BasisplanungPayload<ExtArgs>[]
     budgets: Prisma.$BudgetPayload<ExtArgs>[]
     costPlans: Prisma.$CostPlanPayload<ExtArgs>[]
     creditPlans: Prisma.$CreditPlanPayload<ExtArgs>[]
@@ -4682,7 +5069,8 @@ export type $ProgramPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     attendanceFactor: runtime.Decimal | null
     dailyHours: runtime.Decimal | null
     piCadence: number | null
-    pmoContactEmail: string | null
+    deadline: Date | null
+    pmo: string | null
     isActive: boolean
     createdDate: Date
     updatedDate: Date
@@ -5089,6 +5477,7 @@ export interface Prisma__ProgramClient<T, Null = never, ExtArgs extends runtime.
   resourcePlans<T extends Prisma.Program$resourcePlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$resourcePlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   actualHours<T extends Prisma.Program$actualHoursArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$actualHoursArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ActualHourPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   baselines<T extends Prisma.Program$baselinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$baselinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BaselinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  basisplanungen<T extends Prisma.Program$basisplanungenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$basisplanungenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BasisplanungPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   budgets<T extends Prisma.Program$budgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$budgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   costPlans<T extends Prisma.Program$costPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$costPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   creditPlans<T extends Prisma.Program$creditPlansArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Program$creditPlansArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPlanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5145,7 +5534,8 @@ export interface ProgramFieldRefs {
   readonly attendanceFactor: Prisma.FieldRef<"Program", 'Decimal'>
   readonly dailyHours: Prisma.FieldRef<"Program", 'Decimal'>
   readonly piCadence: Prisma.FieldRef<"Program", 'Int'>
-  readonly pmoContactEmail: Prisma.FieldRef<"Program", 'String'>
+  readonly deadline: Prisma.FieldRef<"Program", 'DateTime'>
+  readonly pmo: Prisma.FieldRef<"Program", 'String'>
   readonly isActive: Prisma.FieldRef<"Program", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"Program", 'DateTime'>
   readonly updatedDate: Prisma.FieldRef<"Program", 'DateTime'>
@@ -5750,6 +6140,30 @@ export type Program$baselinesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.BaselineScalarFieldEnum | Prisma.BaselineScalarFieldEnum[]
+}
+
+/**
+ * Program.basisplanungen
+ */
+export type Program$basisplanungenArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Basisplanung
+   */
+  select?: Prisma.BasisplanungSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Basisplanung
+   */
+  omit?: Prisma.BasisplanungOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BasisplanungInclude<ExtArgs> | null
+  where?: Prisma.BasisplanungWhereInput
+  orderBy?: Prisma.BasisplanungOrderByWithRelationInput | Prisma.BasisplanungOrderByWithRelationInput[]
+  cursor?: Prisma.BasisplanungWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BasisplanungScalarFieldEnum | Prisma.BasisplanungScalarFieldEnum[]
 }
 
 /**

@@ -57,6 +57,7 @@ export type CostPlanMinAggregateOutputType = {
   month: number | null
   year: number | null
   status: $Enums.CostPlanStatus | null
+  isInvestmentCost: boolean | null
   baselineId: string | null
   isActive: boolean | null
   createdDate: Date | null
@@ -80,6 +81,7 @@ export type CostPlanMaxAggregateOutputType = {
   month: number | null
   year: number | null
   status: $Enums.CostPlanStatus | null
+  isInvestmentCost: boolean | null
   baselineId: string | null
   isActive: boolean | null
   createdDate: Date | null
@@ -103,6 +105,7 @@ export type CostPlanCountAggregateOutputType = {
   month: number
   year: number
   status: number
+  isInvestmentCost: number
   baselineId: number
   isActive: number
   createdDate: number
@@ -142,6 +145,7 @@ export type CostPlanMinAggregateInputType = {
   month?: true
   year?: true
   status?: true
+  isInvestmentCost?: true
   baselineId?: true
   isActive?: true
   createdDate?: true
@@ -165,6 +169,7 @@ export type CostPlanMaxAggregateInputType = {
   month?: true
   year?: true
   status?: true
+  isInvestmentCost?: true
   baselineId?: true
   isActive?: true
   createdDate?: true
@@ -188,6 +193,7 @@ export type CostPlanCountAggregateInputType = {
   month?: true
   year?: true
   status?: true
+  isInvestmentCost?: true
   baselineId?: true
   isActive?: true
   createdDate?: true
@@ -298,6 +304,7 @@ export type CostPlanGroupByOutputType = {
   month: number | null
   year: number | null
   status: $Enums.CostPlanStatus | null
+  isInvestmentCost: boolean
   baselineId: string | null
   isActive: boolean
   createdDate: Date
@@ -344,6 +351,7 @@ export type CostPlanWhereInput = {
   month?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   year?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   status?: Prisma.EnumCostPlanStatusNullableFilter<"CostPlan"> | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFilter<"CostPlan"> | boolean
   baselineId?: Prisma.UuidNullableFilter<"CostPlan"> | string | null
   isActive?: Prisma.BoolFilter<"CostPlan"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostPlan"> | Date | string
@@ -371,6 +379,7 @@ export type CostPlanOrderByWithRelationInput = {
   month?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
+  isInvestmentCost?: Prisma.SortOrder
   baselineId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -401,6 +410,7 @@ export type CostPlanWhereUniqueInput = Prisma.AtLeast<{
   month?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   year?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   status?: Prisma.EnumCostPlanStatusNullableFilter<"CostPlan"> | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFilter<"CostPlan"> | boolean
   baselineId?: Prisma.UuidNullableFilter<"CostPlan"> | string | null
   isActive?: Prisma.BoolFilter<"CostPlan"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostPlan"> | Date | string
@@ -428,6 +438,7 @@ export type CostPlanOrderByWithAggregationInput = {
   month?: Prisma.SortOrderInput | Prisma.SortOrder
   year?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrderInput | Prisma.SortOrder
+  isInvestmentCost?: Prisma.SortOrder
   baselineId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -459,6 +470,7 @@ export type CostPlanScalarWhereWithAggregatesInput = {
   month?: Prisma.IntNullableWithAggregatesFilter<"CostPlan"> | number | null
   year?: Prisma.IntNullableWithAggregatesFilter<"CostPlan"> | number | null
   status?: Prisma.EnumCostPlanStatusNullableWithAggregatesFilter<"CostPlan"> | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolWithAggregatesFilter<"CostPlan"> | boolean
   baselineId?: Prisma.UuidNullableWithAggregatesFilter<"CostPlan"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"CostPlan"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"CostPlan"> | Date | string
@@ -479,6 +491,7 @@ export type CostPlanCreateInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -505,6 +518,7 @@ export type CostPlanUncheckedCreateInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -525,6 +539,7 @@ export type CostPlanUpdateInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -551,6 +566,7 @@ export type CostPlanUncheckedUpdateInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -574,6 +590,7 @@ export type CostPlanCreateManyInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -594,6 +611,7 @@ export type CostPlanUpdateManyMutationInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -616,6 +634,7 @@ export type CostPlanUncheckedUpdateManyInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -649,6 +668,7 @@ export type CostPlanCountOrderByAggregateInput = {
   month?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isInvestmentCost?: Prisma.SortOrder
   baselineId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -679,6 +699,7 @@ export type CostPlanMaxOrderByAggregateInput = {
   month?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isInvestmentCost?: Prisma.SortOrder
   baselineId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -702,6 +723,7 @@ export type CostPlanMinOrderByAggregateInput = {
   month?: Prisma.SortOrder
   year?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  isInvestmentCost?: Prisma.SortOrder
   baselineId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -905,6 +927,7 @@ export type CostPlanCreateWithoutProgramInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -929,6 +952,7 @@ export type CostPlanUncheckedCreateWithoutProgramInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -981,6 +1005,7 @@ export type CostPlanScalarWhereInput = {
   month?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   year?: Prisma.IntNullableFilter<"CostPlan"> | number | null
   status?: Prisma.EnumCostPlanStatusNullableFilter<"CostPlan"> | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFilter<"CostPlan"> | boolean
   baselineId?: Prisma.UuidNullableFilter<"CostPlan"> | string | null
   isActive?: Prisma.BoolFilter<"CostPlan"> | boolean
   createdDate?: Prisma.DateTimeFilter<"CostPlan"> | Date | string
@@ -1001,6 +1026,7 @@ export type CostPlanCreateWithoutProjectInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1025,6 +1051,7 @@ export type CostPlanUncheckedCreateWithoutProjectInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -1071,6 +1098,7 @@ export type CostPlanCreateWithoutEpicInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1095,6 +1123,7 @@ export type CostPlanUncheckedCreateWithoutEpicInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -1141,6 +1170,7 @@ export type CostPlanCreateWithoutBaselineInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1166,6 +1196,7 @@ export type CostPlanUncheckedCreateWithoutBaselineInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1213,6 +1244,7 @@ export type CostPlanCreateManyProgramInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -1233,6 +1265,7 @@ export type CostPlanUpdateWithoutProgramInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1257,6 +1290,7 @@ export type CostPlanUncheckedUpdateWithoutProgramInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1279,6 +1313,7 @@ export type CostPlanUncheckedUpdateManyWithoutProgramInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1301,6 +1336,7 @@ export type CostPlanCreateManyProjectInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -1321,6 +1357,7 @@ export type CostPlanUpdateWithoutProjectInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1345,6 +1382,7 @@ export type CostPlanUncheckedUpdateWithoutProjectInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1367,6 +1405,7 @@ export type CostPlanUncheckedUpdateManyWithoutProjectInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1389,6 +1428,7 @@ export type CostPlanCreateManyEpicInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   baselineId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -1409,6 +1449,7 @@ export type CostPlanUpdateWithoutEpicInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1433,6 +1474,7 @@ export type CostPlanUncheckedUpdateWithoutEpicInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1455,6 +1497,7 @@ export type CostPlanUncheckedUpdateManyWithoutEpicInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   baselineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1478,6 +1521,7 @@ export type CostPlanCreateManyBaselineInput = {
   month?: number | null
   year?: number | null
   status?: $Enums.CostPlanStatus | null
+  isInvestmentCost?: boolean
   isActive?: boolean
   createdDate?: Date | string
   updatedDate?: Date | string
@@ -1497,6 +1541,7 @@ export type CostPlanUpdateWithoutBaselineInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1522,6 +1567,7 @@ export type CostPlanUncheckedUpdateWithoutBaselineInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1544,6 +1590,7 @@ export type CostPlanUncheckedUpdateManyWithoutBaselineInput = {
   month?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   year?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.NullableEnumCostPlanStatusFieldUpdateOperationsInput | $Enums.CostPlanStatus | null
+  isInvestmentCost?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1568,6 +1615,7 @@ export type CostPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   month?: boolean
   year?: boolean
   status?: boolean
+  isInvestmentCost?: boolean
   baselineId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1595,6 +1643,7 @@ export type CostPlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   month?: boolean
   year?: boolean
   status?: boolean
+  isInvestmentCost?: boolean
   baselineId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1622,6 +1671,7 @@ export type CostPlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   month?: boolean
   year?: boolean
   status?: boolean
+  isInvestmentCost?: boolean
   baselineId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -1649,13 +1699,14 @@ export type CostPlanSelectScalar = {
   month?: boolean
   year?: boolean
   status?: boolean
+  isInvestmentCost?: boolean
   baselineId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type CostPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "epicId" | "name" | "description" | "costCategory" | "supplier" | "subject" | "comment" | "contractValue" | "amount" | "periodType" | "month" | "year" | "status" | "baselineId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["costPlan"]>
+export type CostPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "programId" | "projectId" | "epicId" | "name" | "description" | "costCategory" | "supplier" | "subject" | "comment" | "contractValue" | "amount" | "periodType" | "month" | "year" | "status" | "isInvestmentCost" | "baselineId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["costPlan"]>
 export type CostPlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   program?: boolean | Prisma.CostPlan$programArgs<ExtArgs>
   project?: boolean | Prisma.CostPlan$projectArgs<ExtArgs>
@@ -1700,6 +1751,7 @@ export type $CostPlanPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     month: number | null
     year: number | null
     status: $Enums.CostPlanStatus | null
+    isInvestmentCost: boolean
     baselineId: string | null
     isActive: boolean
     createdDate: Date
@@ -2147,6 +2199,7 @@ export interface CostPlanFieldRefs {
   readonly month: Prisma.FieldRef<"CostPlan", 'Int'>
   readonly year: Prisma.FieldRef<"CostPlan", 'Int'>
   readonly status: Prisma.FieldRef<"CostPlan", 'CostPlanStatus'>
+  readonly isInvestmentCost: Prisma.FieldRef<"CostPlan", 'Boolean'>
   readonly baselineId: Prisma.FieldRef<"CostPlan", 'String'>
   readonly isActive: Prisma.FieldRef<"CostPlan", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"CostPlan", 'DateTime'>

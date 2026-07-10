@@ -27,15 +27,8 @@ declare module "next-auth/jwt" {
 // by the TypeScript compiler before module resolution completes.
 type _JWTRef = JWT;
 
-// IMPORTANT: build the issuer from the platform-injected realm URL.
-// The previous hardcoded fallback pointed at a DIFFERENT realm
-// (app-e18f599f-…), which made the OIDC discovery endpoint and the
-// `iss` claim disagree — Keycloak then rejected the token exchange
-// with a callback route error.
-const KEYCLOAK_ISSUER =
-  process.env.KEYCLOAK_REALM_URL ||
-  process.env.KEYCLOAK_ISSUER ||
-  "https://keycloak.ch.kalk.ai/realms/app-274e1c7c-7e3b-4994-8174-62b654596bcf";
+// The realm's OIDC issuer, injected by the platform for this project.
+const KEYCLOAK_ISSUER = process.env.KEYCLOAK_ISSUER_URL!;
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
@@ -76,13 +69,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Keycloak({
       clientId: process.env.KEYCLOAK_CLIENT_ID!,
-      // `.env.local` cannot override env vars that the platform injects
-      // directly into process.env (it loses to the OS env). So we read an
-      // override variable first, and fall back to the platform-injected
-      // KEYCLOAK_CLIENT_SECRET when no override is set.
-      clientSecret:
-        process.env.KEYCLOAK_CLIENT_SECRET_OVERRIDE ||
-        process.env.KEYCLOAK_CLIENT_SECRET!,
+      clientSecret: process.env.KEYCLOAK_CLIENT_SECRET!,
       issuer: KEYCLOAK_ISSUER,
     }),
   ],

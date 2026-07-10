@@ -27,8 +27,11 @@ export type AggregateUser = {
 export type UserMinAggregateOutputType = {
   id: string | null
   email: string | null
+  keycloakSub: string | null
   fullName: string | null
   role: string | null
+  appRole: string | null
+  assignedProgramId: string | null
   defaultProgramId: string | null
   isActive: boolean | null
   createdDate: Date | null
@@ -38,8 +41,11 @@ export type UserMinAggregateOutputType = {
 export type UserMaxAggregateOutputType = {
   id: string | null
   email: string | null
+  keycloakSub: string | null
   fullName: string | null
   role: string | null
+  appRole: string | null
+  assignedProgramId: string | null
   defaultProgramId: string | null
   isActive: boolean | null
   createdDate: Date | null
@@ -49,8 +55,11 @@ export type UserMaxAggregateOutputType = {
 export type UserCountAggregateOutputType = {
   id: number
   email: number
+  keycloakSub: number
   fullName: number
   role: number
+  appRole: number
+  assignedProgramId: number
   defaultProgramId: number
   isActive: number
   createdDate: number
@@ -62,8 +71,11 @@ export type UserCountAggregateOutputType = {
 export type UserMinAggregateInputType = {
   id?: true
   email?: true
+  keycloakSub?: true
   fullName?: true
   role?: true
+  appRole?: true
+  assignedProgramId?: true
   defaultProgramId?: true
   isActive?: true
   createdDate?: true
@@ -73,8 +85,11 @@ export type UserMinAggregateInputType = {
 export type UserMaxAggregateInputType = {
   id?: true
   email?: true
+  keycloakSub?: true
   fullName?: true
   role?: true
+  appRole?: true
+  assignedProgramId?: true
   defaultProgramId?: true
   isActive?: true
   createdDate?: true
@@ -84,8 +99,11 @@ export type UserMaxAggregateInputType = {
 export type UserCountAggregateInputType = {
   id?: true
   email?: true
+  keycloakSub?: true
   fullName?: true
   role?: true
+  appRole?: true
+  assignedProgramId?: true
   defaultProgramId?: true
   isActive?: true
   createdDate?: true
@@ -168,8 +186,11 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type UserGroupByOutputType = {
   id: string
   email: string | null
+  keycloakSub: string | null
   fullName: string | null
   role: string | null
+  appRole: string | null
+  assignedProgramId: string | null
   defaultProgramId: string | null
   isActive: boolean
   createdDate: Date
@@ -200,8 +221,11 @@ export type UserWhereInput = {
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.UuidFilter<"User"> | string
   email?: Prisma.StringNullableFilter<"User"> | string | null
+  keycloakSub?: Prisma.StringNullableFilter<"User"> | string | null
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.StringNullableFilter<"User"> | string | null
+  appRole?: Prisma.StringNullableFilter<"User"> | string | null
+  assignedProgramId?: Prisma.UuidNullableFilter<"User"> | string | null
   defaultProgramId?: Prisma.UuidNullableFilter<"User"> | string | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdDate?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -213,8 +237,11 @@ export type UserWhereInput = {
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  keycloakSub?: Prisma.SortOrderInput | Prisma.SortOrder
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  appRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -226,24 +253,30 @@ export type UserOrderByWithRelationInput = {
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   email?: string
+  keycloakSub?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   fullName?: Prisma.StringNullableFilter<"User"> | string | null
   role?: Prisma.StringNullableFilter<"User"> | string | null
+  appRole?: Prisma.StringNullableFilter<"User"> | string | null
+  assignedProgramId?: Prisma.UuidNullableFilter<"User"> | string | null
   defaultProgramId?: Prisma.UuidNullableFilter<"User"> | string | null
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdDate?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedDate?: Prisma.DateTimeFilter<"User"> | Date | string
   userPermissions?: Prisma.UserPermissionListRelationFilter
   grantedPermissions?: Prisma.UserPermissionListRelationFilter
-}, "id" | "email">
+}, "id" | "email" | "keycloakSub">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
+  keycloakSub?: Prisma.SortOrderInput | Prisma.SortOrder
   fullName?: Prisma.SortOrderInput | Prisma.SortOrder
   role?: Prisma.SortOrderInput | Prisma.SortOrder
+  appRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultProgramId?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -259,8 +292,11 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"User"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  keycloakSub?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   fullName?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   role?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  appRole?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  assignedProgramId?: Prisma.UuidNullableWithAggregatesFilter<"User"> | string | null
   defaultProgramId?: Prisma.UuidNullableWithAggregatesFilter<"User"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdDate?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -270,8 +306,11 @@ export type UserScalarWhereWithAggregatesInput = {
 export type UserCreateInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -283,8 +322,11 @@ export type UserCreateInput = {
 export type UserUncheckedCreateInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -296,8 +338,11 @@ export type UserUncheckedCreateInput = {
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -309,8 +354,11 @@ export type UserUpdateInput = {
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -322,8 +370,11 @@ export type UserUncheckedUpdateInput = {
 export type UserCreateManyInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -333,8 +384,11 @@ export type UserCreateManyInput = {
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -344,8 +398,11 @@ export type UserUpdateManyMutationInput = {
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -355,8 +412,11 @@ export type UserUncheckedUpdateManyInput = {
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  keycloakSub?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  appRole?: Prisma.SortOrder
+  assignedProgramId?: Prisma.SortOrder
   defaultProgramId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -366,8 +426,11 @@ export type UserCountOrderByAggregateInput = {
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  keycloakSub?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  appRole?: Prisma.SortOrder
+  assignedProgramId?: Prisma.SortOrder
   defaultProgramId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -377,8 +440,11 @@ export type UserMaxOrderByAggregateInput = {
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  keycloakSub?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  appRole?: Prisma.SortOrder
+  assignedProgramId?: Prisma.SortOrder
   defaultProgramId?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdDate?: Prisma.SortOrder
@@ -428,8 +494,11 @@ export type UserUpdateOneWithoutGrantedPermissionsNestedInput = {
 export type UserCreateWithoutUserPermissionsInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -440,8 +509,11 @@ export type UserCreateWithoutUserPermissionsInput = {
 export type UserUncheckedCreateWithoutUserPermissionsInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -457,8 +529,11 @@ export type UserCreateOrConnectWithoutUserPermissionsInput = {
 export type UserCreateWithoutGrantedPermissionsInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -469,8 +544,11 @@ export type UserCreateWithoutGrantedPermissionsInput = {
 export type UserUncheckedCreateWithoutGrantedPermissionsInput = {
   id?: string
   email?: string | null
+  keycloakSub?: string | null
   fullName?: string | null
   role?: string | null
+  appRole?: string | null
+  assignedProgramId?: string | null
   defaultProgramId?: string | null
   isActive?: boolean
   createdDate?: Date | string
@@ -497,8 +575,11 @@ export type UserUpdateToOneWithWhereWithoutUserPermissionsInput = {
 export type UserUpdateWithoutUserPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -509,8 +590,11 @@ export type UserUpdateWithoutUserPermissionsInput = {
 export type UserUncheckedUpdateWithoutUserPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -532,8 +616,11 @@ export type UserUpdateToOneWithWhereWithoutGrantedPermissionsInput = {
 export type UserUpdateWithoutGrantedPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -544,8 +631,11 @@ export type UserUpdateWithoutGrantedPermissionsInput = {
 export type UserUncheckedUpdateWithoutGrantedPermissionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keycloakSub?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   role?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  appRole?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultProgramId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -596,8 +686,11 @@ export type UserCountOutputTypeCountGrantedPermissionsArgs<ExtArgs extends runti
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  keycloakSub?: boolean
   fullName?: boolean
   role?: boolean
+  appRole?: boolean
+  assignedProgramId?: boolean
   defaultProgramId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -610,8 +703,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  keycloakSub?: boolean
   fullName?: boolean
   role?: boolean
+  appRole?: boolean
+  assignedProgramId?: boolean
   defaultProgramId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -621,8 +717,11 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   email?: boolean
+  keycloakSub?: boolean
   fullName?: boolean
   role?: boolean
+  appRole?: boolean
+  assignedProgramId?: boolean
   defaultProgramId?: boolean
   isActive?: boolean
   createdDate?: boolean
@@ -632,15 +731,18 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type UserSelectScalar = {
   id?: boolean
   email?: boolean
+  keycloakSub?: boolean
   fullName?: boolean
   role?: boolean
+  appRole?: boolean
+  assignedProgramId?: boolean
   defaultProgramId?: boolean
   isActive?: boolean
   createdDate?: boolean
   updatedDate?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "fullName" | "role" | "defaultProgramId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "keycloakSub" | "fullName" | "role" | "appRole" | "assignedProgramId" | "defaultProgramId" | "isActive" | "createdDate" | "updatedDate", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   userPermissions?: boolean | Prisma.User$userPermissionsArgs<ExtArgs>
   grantedPermissions?: boolean | Prisma.User$grantedPermissionsArgs<ExtArgs>
@@ -658,8 +760,11 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     email: string | null
+    keycloakSub: string | null
     fullName: string | null
     role: string | null
+    appRole: string | null
+    assignedProgramId: string | null
     defaultProgramId: string | null
     isActive: boolean
     createdDate: Date
@@ -1091,8 +1196,11 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
+  readonly keycloakSub: Prisma.FieldRef<"User", 'String'>
   readonly fullName: Prisma.FieldRef<"User", 'String'>
   readonly role: Prisma.FieldRef<"User", 'String'>
+  readonly appRole: Prisma.FieldRef<"User", 'String'>
+  readonly assignedProgramId: Prisma.FieldRef<"User", 'String'>
   readonly defaultProgramId: Prisma.FieldRef<"User", 'String'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdDate: Prisma.FieldRef<"User", 'DateTime'>

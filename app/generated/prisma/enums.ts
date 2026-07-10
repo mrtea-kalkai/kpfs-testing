@@ -121,7 +121,8 @@ export type CostCenterType = (typeof CostCenterType)[keyof typeof CostCenterType
 
 export const ApprovalStatus = {
   offen: 'offen',
-  freigegeben: 'freigegeben'
+  freigegeben: 'freigegeben',
+  abgeschlossen: 'abgeschlossen'
 } as const
 
 export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
@@ -141,3 +142,28 @@ export const FteType = {
 } as const
 
 export type FteType = (typeof FteType)[keyof typeof FteType]
+
+
+export const BaselineType = {
+  projekt: 'projekt',
+  pi: 'pi'
+} as const
+
+export type BaselineType = (typeof BaselineType)[keyof typeof BaselineType]
+
+
+export const CronRunStatus = {
+  success: 'success',
+  error: 'error',
+  running: 'running'
+} as const
+
+export type CronRunStatus = (typeof CronRunStatus)[keyof typeof CronRunStatus]
+
+
+export const CronMode = {
+  combined: 'combined',
+  individual: 'individual'
+} as const
+
+export type CronMode = (typeof CronMode)[keyof typeof CronMode]

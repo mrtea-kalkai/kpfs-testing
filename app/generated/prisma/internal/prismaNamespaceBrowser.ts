@@ -51,6 +51,11 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 export const ModelName = {
   Program: 'Program',
   Project: 'Project',
+  ProjectActualCostsSnapshot: 'ProjectActualCostsSnapshot',
+  ProjectPlanCostsBreakdown: 'ProjectPlanCostsBreakdown',
+  ProjectIstCostsBreakdown: 'ProjectIstCostsBreakdown',
+  CostCenterActualCostsSnapshot: 'CostCenterActualCostsSnapshot',
+  EpicActualCostsSnapshot: 'EpicActualCostsSnapshot',
   Team: 'Team',
   Role: 'Role',
   CostRate: 'CostRate',
@@ -63,18 +68,27 @@ export const ModelName = {
   Sprint: 'Sprint',
   ResourcePlan: 'ResourcePlan',
   Absence: 'Absence',
+  StandardCalendarEntry: 'StandardCalendarEntry',
   Mitarbeiter: 'Mitarbeiter',
   ActualHour: 'ActualHour',
   Baseline: 'Baseline',
+  Basisplanung: 'Basisplanung',
+  BasisplanungDataDumpRow: 'BasisplanungDataDumpRow',
   Budget: 'Budget',
   CostPlan: 'CostPlan',
+  Supplier: 'Supplier',
   CreditPlan: 'CreditPlan',
   ServiceTypeMapping: 'ServiceTypeMapping',
   ImportError: 'ImportError',
   TeamRoleAssignment: 'TeamRoleAssignment',
   TeamCostRateAssignment: 'TeamCostRateAssignment',
+  BudgetChangeHistory: 'BudgetChangeHistory',
   User: 'User',
-  UserPermission: 'UserPermission'
+  UserPermission: 'UserPermission',
+  CronSettings: 'CronSettings',
+  CronJob: 'CronJob',
+  AbsenceSettings: 'AbsenceSettings',
+  SachmittelPspAssignment: 'SachmittelPspAssignment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -113,7 +127,8 @@ export const ProgramScalarFieldEnum = {
   attendanceFactor: 'attendanceFactor',
   dailyHours: 'dailyHours',
   piCadence: 'piCadence',
-  pmoContactEmail: 'pmoContactEmail',
+  deadline: 'deadline',
+  pmo: 'pmo',
   isActive: 'isActive',
   createdDate: 'createdDate',
   updatedDate: 'updatedDate'
@@ -139,6 +154,8 @@ export const ProjectScalarFieldEnum = {
   closureStartDate: 'closureStartDate',
   closureEndDate: 'closureEndDate',
   budget: 'budget',
+  cachedPlanCosts: 'cachedPlanCosts',
+  planCostsUpdatedAt: 'planCostsUpdatedAt',
   projectManager: 'projectManager',
   priority: 'priority',
   progress: 'progress',
@@ -149,6 +166,69 @@ export const ProjectScalarFieldEnum = {
 } as const
 
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+export const ProjectActualCostsSnapshotScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  programDeadline: 'programDeadline',
+  actualCostsToDeadline: 'actualCostsToDeadline',
+  budgetReference: 'budgetReference',
+  budgetUsage: 'budgetUsage',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type ProjectActualCostsSnapshotScalarFieldEnum = (typeof ProjectActualCostsSnapshotScalarFieldEnum)[keyof typeof ProjectActualCostsSnapshotScalarFieldEnum]
+
+
+export const ProjectPlanCostsBreakdownScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  programDeadline: 'programDeadline',
+  planCostsPersonal: 'planCostsPersonal',
+  planCostsSachmittel: 'planCostsSachmittel',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type ProjectPlanCostsBreakdownScalarFieldEnum = (typeof ProjectPlanCostsBreakdownScalarFieldEnum)[keyof typeof ProjectPlanCostsBreakdownScalarFieldEnum]
+
+
+export const ProjectIstCostsBreakdownScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  programDeadline: 'programDeadline',
+  istCostsPersonal: 'istCostsPersonal',
+  istCostsSachmittel: 'istCostsSachmittel',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type ProjectIstCostsBreakdownScalarFieldEnum = (typeof ProjectIstCostsBreakdownScalarFieldEnum)[keyof typeof ProjectIstCostsBreakdownScalarFieldEnum]
+
+
+export const CostCenterActualCostsSnapshotScalarFieldEnum = {
+  id: 'id',
+  costCenterId: 'costCenterId',
+  programDeadline: 'programDeadline',
+  actualCostsToDeadline: 'actualCostsToDeadline',
+  budgetReference: 'budgetReference',
+  budgetUsage: 'budgetUsage',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type CostCenterActualCostsSnapshotScalarFieldEnum = (typeof CostCenterActualCostsSnapshotScalarFieldEnum)[keyof typeof CostCenterActualCostsSnapshotScalarFieldEnum]
+
+
+export const EpicActualCostsSnapshotScalarFieldEnum = {
+  id: 'id',
+  epicId: 'epicId',
+  programDeadline: 'programDeadline',
+  actualCostsToDeadline: 'actualCostsToDeadline',
+  budgetReference: 'budgetReference',
+  budgetUsage: 'budgetUsage',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type EpicActualCostsSnapshotScalarFieldEnum = (typeof EpicActualCostsSnapshotScalarFieldEnum)[keyof typeof EpicActualCostsSnapshotScalarFieldEnum]
 
 
 export const TeamScalarFieldEnum = {
@@ -209,7 +289,11 @@ export const CostCenterScalarFieldEnum = {
   currency: 'currency',
   approvalStatus: 'approvalStatus',
   urlLink: 'urlLink',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  ownerId: 'ownerId',
   programId: 'programId',
+  projectId: 'projectId',
   isActive: 'isActive',
   createdDate: 'createdDate',
   updatedDate: 'updatedDate'
@@ -269,8 +353,9 @@ export const EpicScalarFieldEnum = {
   programId: 'programId',
   projectId: 'projectId',
   costCenterId: 'costCenterId',
+  ownerId: 'ownerId',
   type: 'type',
-  pspElement: 'pspElement',
+  pspElements: 'pspElements',
   costAccountingCircle: 'costAccountingCircle',
   jiraId: 'jiraId',
   jiraLink: 'jiraLink',
@@ -328,7 +413,6 @@ export const ResourcePlanScalarFieldEnum = {
   mitarbeiterId: 'mitarbeiterId',
   costCenter: 'costCenter',
   planningDate: 'planningDate',
-  epicId: 'epicId',
   sprintId: 'sprintId',
   piId: 'piId',
   calculatedCosts: 'calculatedCosts',
@@ -360,6 +444,19 @@ export const AbsenceScalarFieldEnum = {
 export type AbsenceScalarFieldEnum = (typeof AbsenceScalarFieldEnum)[keyof typeof AbsenceScalarFieldEnum]
 
 
+export const StandardCalendarEntryScalarFieldEnum = {
+  id: 'id',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  entryType: 'entryType',
+  description: 'description',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type StandardCalendarEntryScalarFieldEnum = (typeof StandardCalendarEntryScalarFieldEnum)[keyof typeof StandardCalendarEntryScalarFieldEnum]
+
+
 export const MitarbeiterScalarFieldEnum = {
   id: 'id',
   personalNumber: 'personalNumber',
@@ -368,6 +465,8 @@ export const MitarbeiterScalarFieldEnum = {
   email: 'email',
   anstellung: 'anstellung',
   supplier: 'supplier',
+  departement: 'departement',
+  verwaltungseinheit: 'verwaltungseinheit',
   costCenters: 'costCenters',
   isActive: 'isActive',
   createdDate: 'createdDate',
@@ -383,14 +482,21 @@ export const ActualHourScalarFieldEnum = {
   projectId: 'projectId',
   bookingDate: 'bookingDate',
   employeeName: 'employeeName',
+  personnelNumber: 'personnelNumber',
   pspElement: 'pspElement',
   epicName: 'epicName',
   serviceType: 'serviceType',
+  serviceTypeCode: 'serviceTypeCode',
   roleName: 'roleName',
   fteType: 'fteType',
+  senderCostCenter: 'senderCostCenter',
+  accountingText: 'accountingText',
+  shortText: 'shortText',
+  longText: 'longText',
   hours: 'hours',
   calculatedCosts: 'calculatedCosts',
   hasErrors: 'hasErrors',
+  status: 'status',
   importDate: 'importDate',
   isActive: 'isActive',
   createdDate: 'createdDate',
@@ -414,6 +520,74 @@ export const BaselineScalarFieldEnum = {
 } as const
 
 export type BaselineScalarFieldEnum = (typeof BaselineScalarFieldEnum)[keyof typeof BaselineScalarFieldEnum]
+
+
+export const BasisplanungScalarFieldEnum = {
+  id: 'id',
+  programId: 'programId',
+  projectId: 'projectId',
+  name: 'name',
+  description: 'description',
+  baselineType: 'baselineType',
+  number: 'number',
+  piId: 'piId',
+  baselineDate: 'baselineDate',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  stichtag: 'stichtag',
+  personalCosts: 'personalCosts',
+  sachmittelCosts: 'sachmittelCosts',
+  totalCosts: 'totalCosts',
+  savedBy: 'savedBy',
+  isActive: 'isActive',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type BasisplanungScalarFieldEnum = (typeof BasisplanungScalarFieldEnum)[keyof typeof BasisplanungScalarFieldEnum]
+
+
+export const BasisplanungDataDumpRowScalarFieldEnum = {
+  id: 'id',
+  basisplanungId: 'basisplanungId',
+  name: 'name',
+  personalnummer: 'personalnummer',
+  anstellung: 'anstellung',
+  personaltyp: 'personaltyp',
+  kostentyp: 'kostentyp',
+  kostenart: 'kostenart',
+  lieferant: 'lieferant',
+  kostentraeger: 'kostentraeger',
+  epic: 'epic',
+  psp: 'psp',
+  jahr: 'jahr',
+  monat: 'monat',
+  tag: 'tag',
+  planungsversion: 'planungsversion',
+  programm: 'programm',
+  pi: 'pi',
+  sprint: 'sprint',
+  el_fl: 'el_fl',
+  projekt: 'projekt',
+  projekttyp: 'projekttyp',
+  team: 'team',
+  rolle: 'rolle',
+  einsatzprofil: 'einsatzprofil',
+  kostenstelle: 'kostenstelle',
+  kostenstellenName: 'kostenstellenName',
+  sachmittelstatus: 'sachmittelstatus',
+  investitionskosten: 'investitionskosten',
+  kostensatz: 'kostensatz',
+  stundenIst: 'stundenIst',
+  stundenPlan: 'stundenPlan',
+  stundenTotal: 'stundenTotal',
+  kostenIst: 'kostenIst',
+  kostenPlan: 'kostenPlan',
+  kostenTotal: 'kostenTotal',
+  createdDate: 'createdDate'
+} as const
+
+export type BasisplanungDataDumpRowScalarFieldEnum = (typeof BasisplanungDataDumpRowScalarFieldEnum)[keyof typeof BasisplanungDataDumpRowScalarFieldEnum]
 
 
 export const BudgetScalarFieldEnum = {
@@ -455,6 +629,7 @@ export const CostPlanScalarFieldEnum = {
   month: 'month',
   year: 'year',
   status: 'status',
+  isInvestmentCost: 'isInvestmentCost',
   baselineId: 'baselineId',
   isActive: 'isActive',
   createdDate: 'createdDate',
@@ -462,6 +637,18 @@ export const CostPlanScalarFieldEnum = {
 } as const
 
 export type CostPlanScalarFieldEnum = (typeof CostPlanScalarFieldEnum)[keyof typeof CostPlanScalarFieldEnum]
+
+
+export const SupplierScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
 
 
 export const CreditPlanScalarFieldEnum = {
@@ -539,11 +726,30 @@ export const TeamCostRateAssignmentScalarFieldEnum = {
 export type TeamCostRateAssignmentScalarFieldEnum = (typeof TeamCostRateAssignmentScalarFieldEnum)[keyof typeof TeamCostRateAssignmentScalarFieldEnum]
 
 
+export const BudgetChangeHistoryScalarFieldEnum = {
+  id: 'id',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  entityName: 'entityName',
+  budget: 'budget',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  remark: 'remark',
+  changedBy: 'changedBy',
+  changedDate: 'changedDate'
+} as const
+
+export type BudgetChangeHistoryScalarFieldEnum = (typeof BudgetChangeHistoryScalarFieldEnum)[keyof typeof BudgetChangeHistoryScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
+  keycloakSub: 'keycloakSub',
   fullName: 'fullName',
   role: 'role',
+  appRole: 'appRole',
+  assignedProgramId: 'assignedProgramId',
   defaultProgramId: 'defaultProgramId',
   isActive: 'isActive',
   createdDate: 'createdDate',
@@ -567,6 +773,64 @@ export const UserPermissionScalarFieldEnum = {
 } as const
 
 export type UserPermissionScalarFieldEnum = (typeof UserPermissionScalarFieldEnum)[keyof typeof UserPermissionScalarFieldEnum]
+
+
+export const CronSettingsScalarFieldEnum = {
+  id: 'id',
+  singleton: 'singleton',
+  mode: 'mode',
+  combinedSchedule: 'combinedSchedule',
+  combinedEnabled: 'combinedEnabled',
+  combinedLastRunAt: 'combinedLastRunAt',
+  combinedLastRunStatus: 'combinedLastRunStatus',
+  combinedLastRunMessage: 'combinedLastRunMessage',
+  combinedLastRunDurationMs: 'combinedLastRunDurationMs',
+  combinedNextRunAt: 'combinedNextRunAt',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type CronSettingsScalarFieldEnum = (typeof CronSettingsScalarFieldEnum)[keyof typeof CronSettingsScalarFieldEnum]
+
+
+export const CronJobScalarFieldEnum = {
+  id: 'id',
+  jobType: 'jobType',
+  enabled: 'enabled',
+  schedule: 'schedule',
+  lastRunAt: 'lastRunAt',
+  lastRunStatus: 'lastRunStatus',
+  lastRunMessage: 'lastRunMessage',
+  lastRunDurationMs: 'lastRunDurationMs',
+  nextRunAt: 'nextRunAt',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type CronJobScalarFieldEnum = (typeof CronJobScalarFieldEnum)[keyof typeof CronJobScalarFieldEnum]
+
+
+export const AbsenceSettingsScalarFieldEnum = {
+  id: 'id',
+  singleton: 'singleton',
+  cutoffDate: 'cutoffDate',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type AbsenceSettingsScalarFieldEnum = (typeof AbsenceSettingsScalarFieldEnum)[keyof typeof AbsenceSettingsScalarFieldEnum]
+
+
+export const SachmittelPspAssignmentScalarFieldEnum = {
+  id: 'id',
+  programId: 'programId',
+  rowKey: 'rowKey',
+  pspElement: 'pspElement',
+  createdDate: 'createdDate',
+  updatedDate: 'updatedDate'
+} as const
+
+export type SachmittelPspAssignmentScalarFieldEnum = (typeof SachmittelPspAssignmentScalarFieldEnum)[keyof typeof SachmittelPspAssignmentScalarFieldEnum]
 
 
 export const SortOrder = {

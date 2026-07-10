@@ -41,8 +41,8 @@ export { Prisma }
 
 
 // file annotations for bundling tools to include these files
-path.join(__dirname, "libquery_engine-debian-openssl-3.0.x.so.node")
-path.join(process.cwd(), "app/generated/prisma/libquery_engine-debian-openssl-3.0.x.so.node")
+path.join(__dirname, "libquery_engine-linux-musl-openssl-3.0.x.so.node")
+path.join(process.cwd(), "app/generated/prisma/libquery_engine-linux-musl-openssl-3.0.x.so.node")
 
 /**
  * Model Program
@@ -54,6 +54,31 @@ export type Program = Prisma.ProgramModel
  * 
  */
 export type Project = Prisma.ProjectModel
+/**
+ * Model ProjectActualCostsSnapshot
+ * 
+ */
+export type ProjectActualCostsSnapshot = Prisma.ProjectActualCostsSnapshotModel
+/**
+ * Model ProjectPlanCostsBreakdown
+ * 
+ */
+export type ProjectPlanCostsBreakdown = Prisma.ProjectPlanCostsBreakdownModel
+/**
+ * Model ProjectIstCostsBreakdown
+ * 
+ */
+export type ProjectIstCostsBreakdown = Prisma.ProjectIstCostsBreakdownModel
+/**
+ * Model CostCenterActualCostsSnapshot
+ * 
+ */
+export type CostCenterActualCostsSnapshot = Prisma.CostCenterActualCostsSnapshotModel
+/**
+ * Model EpicActualCostsSnapshot
+ * 
+ */
+export type EpicActualCostsSnapshot = Prisma.EpicActualCostsSnapshotModel
 /**
  * Model Team
  * 
@@ -115,6 +140,11 @@ export type ResourcePlan = Prisma.ResourcePlanModel
  */
 export type Absence = Prisma.AbsenceModel
 /**
+ * Model StandardCalendarEntry
+ * 
+ */
+export type StandardCalendarEntry = Prisma.StandardCalendarEntryModel
+/**
  * Model Mitarbeiter
  * 
  */
@@ -130,6 +160,16 @@ export type ActualHour = Prisma.ActualHourModel
  */
 export type Baseline = Prisma.BaselineModel
 /**
+ * Model Basisplanung
+ * 
+ */
+export type Basisplanung = Prisma.BasisplanungModel
+/**
+ * Model BasisplanungDataDumpRow
+ * 
+ */
+export type BasisplanungDataDumpRow = Prisma.BasisplanungDataDumpRowModel
+/**
  * Model Budget
  * 
  */
@@ -139,6 +179,11 @@ export type Budget = Prisma.BudgetModel
  * 
  */
 export type CostPlan = Prisma.CostPlanModel
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = Prisma.SupplierModel
 /**
  * Model CreditPlan
  * 
@@ -165,6 +210,11 @@ export type TeamRoleAssignment = Prisma.TeamRoleAssignmentModel
  */
 export type TeamCostRateAssignment = Prisma.TeamCostRateAssignmentModel
 /**
+ * Model BudgetChangeHistory
+ * 
+ */
+export type BudgetChangeHistory = Prisma.BudgetChangeHistoryModel
+/**
  * Model User
  * 
  */
@@ -174,3 +224,23 @@ export type User = Prisma.UserModel
  * 
  */
 export type UserPermission = Prisma.UserPermissionModel
+/**
+ * Model CronSettings
+ * 
+ */
+export type CronSettings = Prisma.CronSettingsModel
+/**
+ * Model CronJob
+ * 
+ */
+export type CronJob = Prisma.CronJobModel
+/**
+ * Model AbsenceSettings
+ * 
+ */
+export type AbsenceSettings = Prisma.AbsenceSettingsModel
+/**
+ * Model SachmittelPspAssignment
+ * 
+ */
+export type SachmittelPspAssignment = Prisma.SachmittelPspAssignmentModel
