@@ -1,0 +1,413 @@
+# KPFS Budget-Planung: Erweiterung um LBC & Epic Tabs
+## Analyse & Umsetzungsplan
+
+---
+
+## 📋 AKTUELLE SITUATION
+
+### Budget-Seite (app/budgets/page.tsx)
+**Status:** Single-Page mit 3 Hauptbereichen
+1. **Programmbudget-Planung** (Zeile 710-776)
+   - Jahresbudgets für Eigenleistung/Fremdleistung
+   - Freigabestatus pro Jahr
+
+2. **Projektbudget-Planung** (Zeile 781-981)
+   - Liste aller Projekte
+   - Budgets pro Projekt, Jahr und Leistungstyp
+
+3. **Budget Summen Controlling** (Zeile 984-1147)
+   - Differenz zwischen Programmbudget und Summe Projektbudgets
+   - Zeigt Δ pro Jahr und Leistungstyp
+
+### Programm-Konfiguration (app/programme/[id]/page.tsx)
+**Status:** Tab-basierte Navigation mit 7 Tabs
+- **Tab: Kostenträger (LBC)** → `components/programs/tabs/cost-centers-tab.tsx` (611 Zeilen)
+- **Tab: Epics** → `components/programs/tabs/epics-tab.tsx` (888 Zeilen)
+
+### Datenbank
+- **CostCenter**: name, type, budget, approval_status, programId
+- **Epic**: name, programId, projectId, costCenterId, budget, releaseStatus
+
+---
+
+## 🎯 GEWÜNSCHTE NEUE STRUKTUR
+
+### Budget-Seite soll 4 Tabs (Reiter) bekommen:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│ Budget-Planung: [Programm-Auswahl]                              │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│  ┌──────────────┬──────────────┬──────────────┬──────────────┐  │
+│  │  Projekte    │ Summen       │ Kostenträger │   Epics      │  │
+│  │  (Budget)    │ Controlling  │   (LBC)      │              │  │
+│  └──────────────┴──────────────┴──────────────┴──────────────┘  │
+│                                                                   │
+│  [Tab-Inhalt hier]                                               │
+│                                                                   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Tab 1: "Projekte" (Budget)
+- **Inhalt:** Bisheriges "Programmbudget-Planung" + "Projektbudget-Planung"
+- **Umfang:** Zeilen 710-981 (aktueller Code)
+
+### Tab 2: "Summen Controlling"
+- **Inhalt:** Bisheriges "Budget Summen Controlling"
+- **Umfang:** Zeilen 984-1147 (aktueller Code)
+
+### Tab 3: "Kostenträger (LBC)"
+- **Inhalt:** Komponente aus Programm-Konfiguration
+- **Quelle:** `components/programs/tabs/cost-centers-tab.tsx`
+- **Anpassungen:** Budget-fokussierte Ansicht, kein Epic-Management
+
+### Tab 4: "Epics"
+- **Inhalt:** Komponente aus Programm-Konfiguration
+- **Quelle:** `components/programs/tabs/epics-tab.tsx`
+- **Anpassungen:** Budget-fokussierte Ansicht
+
+---
+
+## 🔍 ABHÄNGIGKEITEN-ANALYSE
+
+### 1. Komponenten-Abhängigkeiten
+
+#### CostCentersTab (cost-centers-tab.tsx)
+**Aktuelle Props:**
+```typescript
+interface CostCentersTabProps {
+  programId: string;
+}
+```
+
+**Dependencies:**
+- ✅ Shadcn/ui Komponenten (Card, Table, Input, etc.)
+- ✅ API: `/api/cost-centers` (GET, POST, PUT, DELETE)
+- ✅ API: `/api/epics` (nur für Epic-Zählung)
+- ⚠️ Epic-Verwaltung (sollte für Budget-Tab entfernt werden)
+
+**Interne Features:**
+- Kostenträger erstellen/bearbeiten/deaktivieren
+- Budget, DLV, Freigabestatus setzen
+- URL-Links zu externen Systemen
+- Filter: Aktiv/Inaktiv anzeigen
+- **Epic-Anzahl pro Kostenträger** (kann bleiben, nur Info)
+
+#### EpicsTab (epics-tab.tsx)
+**Aktuelle Props:**
+```typescript
+interface EpicsTabProps {
+  programId: string;
+}
+```
+
+**Dependencies:**
+- ✅ Shadcn/ui Komponenten
+- ✅ API: `/api/epics` (GET, POST, PUT, DELETE)
+- ✅ API: `/api/cost-centers` (für Dropdown)
+- ✅ API: `/api/projects` (für Dropdown)
+
+**Interne Features:**
+- Epic erstellen/bearbeiten/deaktivieren
+- Budget, Story Points, PSP-Element
+- Zuordnung zu CostCenter + Project
+- Release Status, Jira-Links
+- Zeitraum (Start-/End-Datum)
+- Filter: Aktiv/Inaktiv, nach Project, nach CostCenter
+
+### 2. API-Abhängigkeiten
+
+**Keine Änderungen nötig!** Alle APIs sind bereits vorhanden:
+- ✅ `/api/cost-centers` - vollständig implementiert
+- ✅ `/api/epics` - vollständig implementiert
+- ✅ `/api/budgets` - bereits in Budget-Seite verwendet
+- ✅ `/api/projects` - bereits in Budget-Seite verwendet
+
+### 3. Datenbank-Abhängigkeiten
+
+**Keine Schema-Änderungen nötig!**
+- ✅ CostCenter.budget (bereits vorhanden)
+- ✅ CostCenter.approval_status (bereits vorhanden)
+- ✅ Epic.budget (bereits vorhanden)
+- ✅ Epic.projectId (bereits vorhanden, optional)
+
+### 4. Styling-Abhängigkeiten
+
+**Kompatibilität:**
+- ✅ Beide Tabs verwenden Shadcn/ui
+- ✅ Budget-Seite verwendet Shadcn/ui
+- ✅ Konsistente Farben und Badges
+- ⚠️ Budget-Seite hat "glass-effect" CSS-Klasse (kann übernommen werden)
+
+---
+
+## ⚠️ POTENZIELLE KONFLIKTE & RISIKEN
+
+### 1. Doppelte Budget-Erfassung
+**Problem:** Budget kann an 3 Stellen erfasst werden:
+- Programmbudget (Tab 1)
+- CostCenter Budget (Tab 3)
+- Epic Budget (Tab 4)
+
+**Risiko:** Inkonsistenz, doppelte Buchungen
+
+**Empfehlung:**
+- **Option A:** Programmbudget = Summe(CostCenter.budget)
+- **Option B:** Programmbudget = Summe(Project.budget) (wie jetzt)
+- **Option C:** Drei unabhängige Budget-Ebenen mit Controlling
+
+**Vorschlag:** Option C mit zusätzlichem Tab "Budget-Übersicht" der alle 3 Ebenen vergleicht
+
+### 2. Projekt-Zuordnung bei Epics
+**Problem:** Epic kann einem Projekt zugeordnet werden
+- In Budget-Tab Projekte haben ihre eigenen Budgets
+- Epic-Budget könnte Projekt-Budget überschreiben/verwässern
+
+**Risiko:** Verwirrung über Budget-Hierarchie
+
+**Empfehlung:** Klare Dokumentation, dass Epic-Budget zusätzlich zum Projekt-Budget ist
+
+### 3. Performance
+**Problem:** 4 Tabs mit großen Datenmengen
+- CostCentersTab lädt: CostCenters + Epics (für Zählung)
+- EpicsTab lädt: Epics + CostCenters + Projects
+
+**Risiko:** Langsame Ladezeiten
+
+**Lösung:** Lazy Loading (nur laden wenn Tab aktiv)
+
+### 4. State-Management
+**Problem:** Budget-Seite hat komplexes State für Budgets
+- Neue Tabs haben eigenes State für CostCenters/Epics
+- Keine gemeinsame State-Verwaltung
+
+**Risiko:** Änderungen in einem Tab werden in anderen nicht reflektiert
+
+**Lösung:** Tab-isoliertes State ist OK (jeder Tab ist unabhängig)
+
+---
+
+## 📋 UMSETZUNGSPLAN
+
+### Phase 1: Vorbereitung (1-2h)
+**Ziel:** Komponenten analysieren und für Budget-Kontext vorbereiten
+
+#### 1.1 Komponenten duplizieren
+```bash
+# Neue Budget-spezifische Versionen erstellen
+components/budgets/
+  ├── budget-cost-centers-tab.tsx  (von cost-centers-tab.tsx)
+  └── budget-epics-tab.tsx          (von epics-tab.tsx)
+```
+
+**Änderungen:**
+- Props erweitern: `programId` + optional `contextMode: "budget"`
+- Epic-Management in CostCentersTab optional machen
+- Budget-fokussierte Labels und Beschreibungen
+
+#### 1.2 Bestehende Budget-Seite refactoren
+```bash
+# Aktuelle Inhalte in Sub-Komponenten auslagern
+components/budgets/
+  ├── budget-projects-tab.tsx      (Zeilen 710-981)
+  └── budget-controlling-tab.tsx   (Zeilen 984-1147)
+```
+
+**Vorteil:** Bessere Wartbarkeit, isoliertes State
+
+### Phase 2: Tab-Struktur implementieren (2-3h)
+**Ziel:** Budget-Seite in Tab-Layout umwandeln
+
+#### 2.1 Haupt-Layout umbauen
+```tsx
+// app/budgets/page.tsx (vereinfacht)
+<Tabs defaultValue="projects">
+  <TabsList>
+    <TabsTrigger value="projects">Projekte</TabsTrigger>
+    <TabsTrigger value="controlling">Summen Controlling</TabsTrigger>
+    <TabsTrigger value="cost-centers">Kostenträger (LBC)</TabsTrigger>
+    <TabsTrigger value="epics">Epics</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="projects">
+    <BudgetProjectsTab />
+  </TabsContent>
+
+  <TabsContent value="controlling">
+    <BudgetControllingTab />
+  </TabsContent>
+
+  <TabsContent value="cost-centers">
+    <BudgetCostCentersTab programId={selectedProgram} />
+  </TabsContent>
+
+  <TabsContent value="epics">
+    <BudgetEpicsTab programId={selectedProgram} />
+  </TabsContent>
+</Tabs>
+```
+
+#### 2.2 Shared State Management
+```tsx
+// Programm-Auswahl bleibt oben (vor Tabs)
+const [selectedProgram, setSelectedProgram] = useState<string>("");
+
+// Jeder Tab hat eigenes State
+```
+
+### Phase 3: Komponenten anpassen (3-4h)
+**Ziel:** Budget-spezifische Anpassungen in neuen Tabs
+
+#### 3.1 BudgetCostCentersTab
+**Änderungen:**
+- ✅ Tabelle: Name, Typ, DLV, Budget, Freigabestatus
+- ✅ Bearbeitung: Inline oder Dialog
+- ✅ Budget-Summe anzeigen (Summe aller LBCs)
+- ❌ Epic-Verwaltung entfernen (nur Anzahl anzeigen)
+- ➕ Zusätzlich: Vergleich mit Programmbudget
+
+#### 3.2 BudgetEpicsTab
+**Änderungen:**
+- ✅ Tabelle: Name, Project, CostCenter, Budget, Status
+- ✅ Bearbeitung: Inline oder Dialog
+- ✅ Budget-Summe anzeigen (Summe aller Epics)
+- ✅ Filter: Nach Project, nach CostCenter
+- ➕ Zusätzlich: Budget-Verteilung Visualisierung
+
+#### 3.3 BudgetProjectsTab
+**Änderungen:**
+- ✅ Bestehende Funktionalität beibehalten
+- ➕ Optional: Link zu Epics (zeige Epics des Projects)
+
+#### 3.4 BudgetControllingTab
+**Änderungen:**
+- ✅ Bestehende Funktionalität beibehalten
+- ➕ Erweitern: Zeige auch CostCenter-Budget vs. Epic-Budget
+
+### Phase 4: Integration & Testing (2h)
+**Ziel:** Alles zusammenfügen und testen
+
+#### 4.1 Navigation & UX
+- Tab-Reihenfolge logisch
+- Lazy Loading implementieren
+- Loading States pro Tab
+
+#### 4.2 Daten-Konsistenz
+- Änderungen in einem Tab sollten andere Tabs nicht brechen
+- Budget-Summen korrekt berechnen
+- Freigabe-Stati konsistent
+
+#### 4.3 Edge Cases
+- Kein Programm ausgewählt
+- Leere Daten
+- Fehlerbehandlung
+
+### Phase 5: Zusatz-Features (Optional, 2-3h)
+**Ziel:** Budget-Übersicht über alle Ebenen
+
+#### 5.1 Neuer Tab "Budget-Übersicht"
+```
+┌─────────────────────────────────────────────┐
+│ Budget-Ebenen-Vergleich                      │
+├─────────────────────────────────────────────┤
+│                                              │
+│ Programmbudget:     CHF 5.000.000            │
+│ ├─ Projektbudgets:  CHF 3.240.000 (65%)     │
+│ ├─ LBC-Budgets:     CHF 4.800.000 (96%)     │
+│ └─ Epic-Budgets:    CHF 2.100.000 (42%)     │
+│                                              │
+│ [Visualisierung: Sankey-Diagramm]           │
+│                                              │
+└─────────────────────────────────────────────┘
+```
+
+**Features:**
+- Gesamt-Übersicht aller Budget-Ebenen
+- Visualisierung der Budget-Verteilung
+- Warnung bei Über-/Unterschreitung
+
+---
+
+## 📊 ZEITAUFWAND-SCHÄTZUNG
+
+| Phase | Aufgabe | Zeit | Priorität |
+|-------|---------|------|-----------|
+| 1 | Vorbereitung & Komponenten-Duplikation | 1-2h | Hoch |
+| 2 | Tab-Struktur implementieren | 2-3h | Hoch |
+| 3 | Komponenten anpassen | 3-4h | Hoch |
+| 4 | Integration & Testing | 2h | Hoch |
+| 5 | Budget-Übersicht (Optional) | 2-3h | Mittel |
+| **Total** | **Kern-Implementation** | **8-11h** | - |
+| **Total** | **Mit Optional** | **10-14h** | - |
+
+---
+
+## ✅ EMPFOHLENE UMSETZUNGS-REIHENFOLGE
+
+### Variante A: Schnell & Minimalistisch (8-10h)
+1. ✅ Budget-Seite in Tabs umwandeln
+2. ✅ CostCentersTab direkt integrieren (keine Änderungen)
+3. ✅ EpicsTab direkt integrieren (keine Änderungen)
+4. ✅ Testing & Bugfixes
+
+**Vorteil:** Schnell fertig, wenig Risiko
+**Nachteil:** Keine Budget-spezifischen Anpassungen
+
+### Variante B: Optimiert & Budget-fokussiert (10-14h) ⭐ EMPFOHLEN
+1. ✅ Budget-Seite refactoren (Sub-Komponenten)
+2. ✅ Tab-Struktur implementieren
+3. ✅ Budget-CostCentersTab (vereinfacht, ohne Epic-Management)
+4. ✅ Budget-EpicsTab (mit Budget-Fokus)
+5. ✅ Budget-Controlling erweitern (mit LBC/Epic-Vergleich)
+6. ✅ Testing & Bugfixes
+
+**Vorteil:** Budget-optimiert, bessere UX
+**Nachteil:** Mehr Aufwand
+
+### Variante C: Vollständig mit Übersicht (12-16h)
+- Wie Variante B, plus:
+- ✅ Zusätzlicher "Budget-Übersicht" Tab
+- ✅ Visualisierung (Sankey oder TreeMap)
+- ✅ Drill-Down Funktionen
+
+**Vorteil:** Komplette Budget-Transparenz
+**Nachteil:** Mehr Zeit, komplexere Wartung
+
+---
+
+## 🚀 MEINE EMPFEHLUNG: Variante B (Optimiert)
+
+**Warum:**
+1. **Budget-fokussiert:** Tabs sind auf Budget-Planung optimiert
+2. **Übersichtlich:** Klare Trennung zwischen Programm-Config und Budget-Planung
+3. **Wartbar:** Komponenten bleiben unabhängig
+4. **Erweiterbar:** Basis für spätere Erweiterungen (z.B. Budget-Übersicht)
+
+**Nächster Schritt:**
+- Soll ich mit der Umsetzung beginnen?
+- Welche Variante bevorzugen Sie?
+- Gibt es spezielle Anforderungen, die ich übersehen habe?
+
+---
+
+## 📝 OFFENE FRAGEN
+
+1. **Budget-Hierarchie:**
+   - Soll Programmbudget = Summe(Projektbudgets) bleiben?
+   - Oder soll es Programmbudget = Summe(LBC-Budgets) sein?
+   - Oder sind alle 3 Ebenen unabhängig?
+
+2. **Epic-Projekt-Zuordnung:**
+   - Soll Epic-Budget zum Projekt-Budget zählen?
+   - Oder ist Epic-Budget unabhängig?
+
+3. **Freigabe-Status:**
+   - Soll es einen Freigabe-Workflow für LBCs geben?
+   - Soll es einen Freigabe-Workflow für Epics geben?
+
+4. **Berechtigungen:**
+   - Dürfen alle Benutzer LBCs/Epics bearbeiten?
+   - Oder nur bestimmte Rollen?
+
+Bitte lassen Sie mich wissen, wie ich fortfahren soll!

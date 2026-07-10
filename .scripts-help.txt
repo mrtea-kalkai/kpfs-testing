@@ -1,0 +1,18 @@
+╔═══════════════════════════════════════════════════════════════╗
+║          DATABASE MANAGEMENT SCRIPTS - QUICK REFERENCE        ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📊 View Database Statistics (Safe - Read Only)
+   npm run db:stats
+
+🗑️  Reset Resource Plans for E2E Testing
+   npm run db:reset-plans-interactive  ← Recommended (asks confirmation)
+   npm run db:reset-plans              ← Direct (no confirmation)
+
+📸 Create Database Snapshot (Backup)
+   npm run db:snapshot
+
+📚 Full Documentation
+   See: scripts/README.md
+
+═══════════════════════════════════════════════════════════════

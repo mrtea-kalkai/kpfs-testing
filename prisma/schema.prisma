@@ -1,0 +1,1223 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
+}
+
+// ============================================================================
+// Enums
+// ============================================================================
+
+enum ProgramStatus {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum ProjectStatus {
+  planning
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum Priority {
+  low
+  medium
+  high
+  critical
+}
+
+enum ProjectType {
+  internal
+  customer
+}
+
+enum EpicReleaseStatus {
+  backlog
+  implementing
+  done
+}
+
+enum EpicType {
+  personal_team
+  personal_management
+  material
+}
+
+enum CostPlanPeriodType {
+  month
+  year
+  total
+}
+
+enum CostPlanStatus {
+  planned
+  accrued
+  invoiced
+}
+
+enum BudgetStatus {
+  planned
+  approved
+  rejected
+}
+
+enum ServiceType {
+  eigenleistung
+  fremdleistung
+}
+
+enum PeriodType {
+  total
+  year
+}
+
+enum CostCenterType {
+  LBC
+  SLA
+  Sonstiges
+}
+
+enum ApprovalStatus {
+  offen
+  freigegeben
+  abgeschlossen
+}
+
+enum RateType {
+  standard
+  epmz
+}
+
+enum FteType {
+  intern
+  extern
+}
+
+// ============================================================================
+// Core Program Management Tables
+// ============================================================================
+
+model Program {
+  id                       String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                     String
+  programShortcut          String         @map("program_shortcut")
+  description              String?
+  status                   ProgramStatus  @default(planning)
+  startDate                DateTime?      @map("start_date") @db.Date
+  endDate                  DateTime?      @map("end_date") @db.Date
+  initializationStartDate  DateTime?      @map("initialization_start_date") @db.Date
+  initializationEndDate    DateTime?      @map("initialization_end_date") @db.Date
+  executionStartDate       DateTime?      @map("execution_start_date") @db.Date
+  executionEndDate         DateTime?      @map("execution_end_date") @db.Date
+  closureStartDate         DateTime?      @map("closure_start_date") @db.Date
+  closureEndDate           DateTime?      @map("closure_end_date") @db.Date
+  totalBudget              Decimal?       @map("total_budget") @db.Decimal
+  programManager           String?        @map("program_manager")
+  priority                 Priority       @default(medium)
+  attendanceFactor         Decimal?  @map("attendance_factor") @db.Decimal
+  dailyHours               Decimal?  @default(8.4) @map("daily_hours") @db.Decimal
+  piCadence                Int?      @default(10) @map("pi_cadence")
+  deadline                 DateTime? @map("deadline") @db.Date
+  pmo                      String?   @map("pmo")
+  isActive                 Boolean   @default(true) @map("is_active")
+  createdDate              DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate              DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  projects                 Project[]
+  teams                    Team[]
+  programIncrements        ProgramIncrement[]
+  costCenters              CostCenter[]
+  costRates                CostRate[]
+  epics                    Epic[]
+  resourcePlans            ResourcePlan[]
+  actualHours              ActualHour[]
+  baselines                Baseline[]
+  basisplanungen           Basisplanung[]
+  budgets                  Budget[]
+  costPlans                CostPlan[]
+  creditPlans              CreditPlan[]
+  importErrors             ImportError[]
+  serviceTypeMappings      ServiceTypeMapping[]
+  teamRoleAssignments      TeamRoleAssignment[]
+  teamCostRateAssignments  TeamCostRateAssignment[]
+  userPermissions          UserPermission[]
+
+  @@index([isActive], name: "idx_programs_is_active")
+  @@index([status], name: "idx_programs_status")
+  @@index([createdDate], name: "idx_programs_created_at")
+  @@map("programs")
+}
+
+model Project {
+  id                      String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  internalId              String         @map("internal_id")
+  description             String?
+  programId               String         @map("program_id") @db.Uuid
+  projectType             ProjectType    @default(internal) @map("project_type")
+  status                  ProjectStatus  @default(planning)
+  startDate               DateTime?      @map("start_date") @db.Date
+  endDate                 DateTime?      @map("end_date") @db.Date
+  initializationStartDate DateTime?      @map("initialization_start_date") @db.Date
+  initializationEndDate   DateTime?      @map("initialization_end_date") @db.Date
+  executionStartDate      DateTime?      @map("execution_start_date") @db.Date
+  executionEndDate        DateTime?      @map("execution_end_date") @db.Date
+  closureStartDate        DateTime?      @map("closure_start_date") @db.Date
+  closureEndDate          DateTime?      @map("closure_end_date") @db.Date
+  budget                  Decimal?       @db.Decimal
+  cachedPlanCosts         Decimal?       @map("cached_plan_costs") @db.Decimal
+  planCostsUpdatedAt      DateTime?      @map("plan_costs_updated_at") @db.Timestamptz(6)
+  projectManager          String?        @map("project_manager")
+  priority                Priority       @default(medium)
+  progress                Int?      @default(0)
+  isActive                Boolean   @default(true) @map("is_active")
+  activeBaselineId        String?   @map("active_baseline_id") @db.Uuid
+  createdDate             DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate             DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program                 Program   @relation(fields: [programId], references: [id], onDelete: Cascade)
+  activeBaseline          Baseline? @relation("ProjectActiveBaseline", fields: [activeBaselineId], references: [id], onDelete: SetNull)
+  teams                   Team[]
+  epics                   Epic[]
+  actualHours             ActualHour[]
+  baselines               Baseline[]
+  basisplanungen          Basisplanung[]
+  budgets                 Budget[]
+  costPlans               CostPlan[]
+  creditPlans             CreditPlan[]
+  resourcePlans           ResourcePlan[]
+  costCenters             CostCenter[]
+  userPermissions         UserPermission[]
+  actualCostsSnapshots    ProjectActualCostsSnapshot[]
+  planCostsBreakdowns     ProjectPlanCostsBreakdown[]
+  istCostsBreakdowns      ProjectIstCostsBreakdown[]
+
+  @@index([programId], name: "idx_projects_program_id")
+  @@index([isActive], name: "idx_projects_is_active")
+  @@index([status], name: "idx_projects_status")
+  @@map("projects")
+}
+
+// Stores the aggregated Ist-Kosten (actual costs) per project up to the
+// program's "Stichtag" (deadline) at the moment a forecast recalculation
+// is triggered. Used by the dashboard's "Budgetverbrauch" column.
+model ProjectActualCostsSnapshot {
+  id                    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId             String   @map("project_id") @db.Uuid
+  programDeadline       DateTime? @map("program_deadline") @db.Date
+  actualCostsToDeadline Decimal  @map("actual_costs_to_deadline") @db.Decimal
+  // Snapshot of the project budget that was used as the denominator for
+  // the budget usage percentage at the time of calculation. Nullable so
+  // existing rows from the previous migration remain valid.
+  budgetReference       Decimal? @map("budget_reference") @db.Decimal
+  // Cached Budgetverbrauch percentage = actualCostsToDeadline / budgetReference * 100.
+  // Persisted so the dashboard can always read the most recently computed
+  // value without having to recompute it on the client.
+  budgetUsage           Decimal? @map("budget_usage") @db.Decimal
+  calculatedAt          DateTime @default(now()) @map("calculated_at") @db.Timestamptz(6)
+
+  project               Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId], name: "uniq_actual_costs_snapshot_project")
+  @@index([projectId], name: "idx_actual_costs_snapshot_project_id")
+  @@map("project_actual_costs_snapshots")
+}
+
+// Stores the "Plan nach Stichtag" portion of a project's forecast split
+// into its two cost types: Personalplanung (personnel) and Sachmittel
+// (material). This is computed during the dashboard "Daten aktualisieren"
+// workflow on the Projekte tab and persisted here WITHOUT touching the
+// existing project / snapshot tables. Purely a DB-side breakdown — not
+// consumed by the frontend yet.
+//
+// Relationship to cachedPlanCosts on the project:
+//   cachedPlanCosts = Ist (<= Stichtag) + planCostsPersonal + planCostsSachmittel
+model ProjectPlanCostsBreakdown {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId            String    @map("project_id") @db.Uuid
+  // Snapshot of the program's Stichtag (deadline) used to split Ist vs Plan
+  // at the moment the breakdown was computed.
+  programDeadline      DateTime? @map("program_deadline") @db.Date
+  // Plan-Kosten (> Stichtag) der Personalplanung (kostentyp = "Personal").
+  planCostsPersonal    Decimal   @map("plan_costs_personal") @db.Decimal
+  // Plan-Kosten (> Stichtag) der Sachmittel (kostentyp = "Sachmittel").
+  planCostsSachmittel  Decimal   @map("plan_costs_sachmittel") @db.Decimal
+  calculatedAt         DateTime  @default(now()) @map("calculated_at") @db.Timestamptz(6)
+
+  project              Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId], name: "uniq_plan_costs_breakdown_project")
+  @@index([projectId], name: "idx_plan_costs_breakdown_project_id")
+  @@map("project_plan_costs_breakdowns")
+}
+
+// Stores the "Ist nach Stichtag" (actual costs up to and including the
+// program's "Stichtag"/deadline) breakdown per project, split into its two
+// cost types (Personalplanung and Sachmittel). The counterpart of
+// ProjectPlanCostsBreakdown for Ist values. Filled by the dashboard
+// "Daten aktualisieren" workflow on the Projekte tab and summed by the
+// dashboard so the Personal- vs. Sachkosten chart includes Ist + Plan.
+model ProjectIstCostsBreakdown {
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId            String    @map("project_id") @db.Uuid
+  // Snapshot of the program's Stichtag (deadline) used to split Ist vs Plan
+  // at the moment the breakdown was computed.
+  programDeadline      DateTime? @map("program_deadline") @db.Date
+  // Ist-Kosten (<= Stichtag) der Personalplanung (kostentyp = "Personal").
+  istCostsPersonal     Decimal   @map("ist_costs_personal") @db.Decimal
+  // Ist-Kosten (<= Stichtag) der Sachmittel (kostentyp = "Sachmittel").
+  istCostsSachmittel   Decimal   @map("ist_costs_sachmittel") @db.Decimal
+  calculatedAt         DateTime  @default(now()) @map("calculated_at") @db.Timestamptz(6)
+
+  project              Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId], name: "uniq_ist_costs_breakdown_project")
+  @@index([projectId], name: "idx_ist_costs_breakdown_project_id")
+  @@map("project_ist_costs_breakdowns")
+}
+
+// Stores the aggregated Ist-Kosten (actual costs) per cost center up to
+// the program's "Stichtag" (deadline). Filtering happens via the
+// PSP-Element -> Epic -> CostCenter chain. Used by the dashboard's
+// "Budgetverbrauch" column on the Kostenträger tab.
+model CostCenterActualCostsSnapshot {
+  id                    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  costCenterId          String   @map("cost_center_id") @db.Uuid
+  programDeadline       DateTime? @map("program_deadline") @db.Date
+  actualCostsToDeadline Decimal  @map("actual_costs_to_deadline") @db.Decimal
+  budgetReference       Decimal? @map("budget_reference") @db.Decimal
+  budgetUsage           Decimal? @map("budget_usage") @db.Decimal
+  calculatedAt          DateTime @default(now()) @map("calculated_at") @db.Timestamptz(6)
+
+  costCenter            CostCenter @relation(fields: [costCenterId], references: [id], onDelete: Cascade)
+
+  @@unique([costCenterId], name: "uniq_actual_costs_snapshot_cost_center")
+  @@index([costCenterId], name: "idx_actual_costs_snapshot_cost_center_id")
+  @@map("cost_center_actual_costs_snapshots")
+}
+
+// Stores the aggregated Ist-Kosten (actual costs) per epic up to the
+// program's "Stichtag" (deadline). Filtering happens via the
+// PSP-Element -> Epic chain (epic.pspElements). Used by the dashboard's
+// "Budgetverbrauch" column on the Epics tab.
+model EpicActualCostsSnapshot {
+  id                    String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  epicId                String   @map("epic_id") @db.Uuid
+  programDeadline       DateTime? @map("program_deadline") @db.Date
+  actualCostsToDeadline Decimal  @map("actual_costs_to_deadline") @db.Decimal
+  budgetReference       Decimal? @map("budget_reference") @db.Decimal
+  budgetUsage           Decimal? @map("budget_usage") @db.Decimal
+  calculatedAt          DateTime @default(now()) @map("calculated_at") @db.Timestamptz(6)
+
+  epic                  Epic     @relation(fields: [epicId], references: [id], onDelete: Cascade)
+
+  @@unique([epicId], name: "uniq_actual_costs_snapshot_epic")
+  @@index([epicId], name: "idx_actual_costs_snapshot_epic_id")
+  @@map("epic_actual_costs_snapshots")
+}
+
+model Team {
+  id                      String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  description             String?
+  programId               String                   @map("program_id") @db.Uuid
+  projectId               String                   @map("project_id") @db.Uuid
+  startDate               DateTime                 @map("start_date") @db.Date
+  endDate                 DateTime?                @map("end_date") @db.Date
+  isActive                Boolean                  @default(true) @map("is_active")
+  createdDate             DateTime                 @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate             DateTime                 @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program                 Program                  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project                 Project                  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  resourcePlans           ResourcePlan[]
+  teamRoleAssignments     TeamRoleAssignment[]
+  teamCostRateAssignments TeamCostRateAssignment[]
+
+  @@index([programId], name: "idx_teams_program_id")
+  @@index([projectId], name: "idx_teams_project_id")
+  @@index([isActive], name: "idx_teams_is_active")
+  @@map("teams")
+}
+
+model Role {
+  id                      String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  description             String?
+  type                    String                 @default("intern") // 'intern', 'extern'
+  isActive                Boolean                @default(true) @map("is_active")
+  createdDate             DateTime               @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate             DateTime               @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  resourcePlans           ResourcePlan[]
+  teamRoleAssignments     TeamRoleAssignment[]
+  serviceTypeMappings     ServiceTypeMapping[]
+
+  @@map("roles")
+}
+
+// ============================================================================
+// Cost & Financial Tables
+// ============================================================================
+
+model CostRate {
+  id                      String                   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                    String
+  programId               String                   @map("program_id") @db.Uuid
+  standardCostProfileId   String                   @map("standard_cost_profile_id") @db.Uuid
+  userId                  String?                  @map("user_id")
+  rateType                RateType                 @default(standard) @map("rate_type")
+  billingRate             Decimal                  @map("billing_rate") @db.Decimal
+  validFrom               DateTime                 @map("valid_from") @db.Date
+  validTo                 DateTime?                @map("valid_to") @db.Date
+  isEpmz                  Boolean                  @default(false) @map("is_epmz")
+  isActive                Boolean                  @default(true) @map("is_active")
+  createdDate             DateTime                 @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate             DateTime                 @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program                 Program                  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  standardCostProfile     StandardCostProfile      @relation(fields: [standardCostProfileId], references: [id], onDelete: Cascade)
+  resourcePlans           ResourcePlan[]
+  teamCostRateAssignments TeamCostRateAssignment[]
+
+  @@index([programId], name: "idx_cost_rates_program_id")
+  @@index([standardCostProfileId], name: "idx_cost_rates_standard_cost_profile_id")
+  @@index([validFrom], name: "idx_cost_rates_valid_from")
+  @@index([isActive], name: "idx_cost_rates_is_active")
+  @@map("cost_rates")
+}
+
+model CostCenter {
+  id             String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name           String
+  description    String?
+  type           CostCenterType   @default(LBC)
+  dlv            String?
+  budget         Decimal?         @default(0) @db.Decimal
+  currency       String?          @default("CHF")
+  approvalStatus ApprovalStatus   @default(offen) @map("approval_status")
+  urlLink        String?   @map("url_link")
+  startDate      DateTime? @map("start_date") @db.Date
+  endDate        DateTime? @map("end_date") @db.Date
+  ownerId        String?   @map("owner_id") @db.Uuid
+  programId      String    @map("program_id") @db.Uuid
+  projectId      String?   @map("project_id") @db.Uuid
+  isActive       Boolean   @default(true) @map("is_active")
+  createdDate    DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate    DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program        Program   @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project        Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  owner          Mitarbeiter? @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  epics          Epic[]
+  actualCostsSnapshots CostCenterActualCostsSnapshot[]
+
+  @@map("cost_centers")
+}
+
+model StandardCostProfile {
+  id             String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  internalId     String?               @map("internal_id")
+  externalId     String?               @map("external_id")
+  name           String
+  category       String?
+  defaultFteType String                @default("extern") @map("default_fte_type") // 'intern', 'extern'
+  yearlyRates    Json?                 @map("yearly_rates") // JSONB: {"2024": 150.00, "2025": 155.00}
+  isActive       Boolean               @default(true) @map("is_active")
+  createdDate    DateTime              @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate    DateTime              @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  costRates           CostRate[]
+  serviceTypeMappings ServiceTypeMapping[]
+
+  @@map("standard_cost_profiles")
+}
+
+model StandardCostProfileCategory {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String   @unique
+  description String?
+  orderIndex  Int      @map("order_index")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@map("standard_cost_profile_categories")
+}
+
+model KostenstellenTarif {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  costCenterId   String   @unique @map("cost_center_id")
+  name           String
+  mainDepartment String   @map("main_department")
+  yearlyRates    Json     @map("yearly_rates") // JSONB: {"2024": 150.50, "2025": 155.00}
+  fteType        String?  @map("fte_type") // 'intern', 'extern'
+  isActive       Boolean  @default(true) @map("is_active")
+  createdDate    DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate    DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@index([costCenterId], name: "idx_kostenstellen_tarif_cost_center_id")
+  @@index([isActive], name: "idx_kostenstellen_tarif_is_active")
+  @@map("kostenstellen_tarif")
+}
+
+// ============================================================================
+// Epic & Sprint Tables
+// ============================================================================
+
+model Epic {
+  id                   String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                 String
+  description          String?
+  programId            String     @map("program_id") @db.Uuid
+  projectId            String?    @map("project_id") @db.Uuid
+  costCenterId         String     @map("cost_center_id") @db.Uuid
+  ownerId              String?    @map("owner_id") @db.Uuid
+  type                 EpicType           @default(personal_team)
+  pspElements          String[]           @default([]) @map("psp_elements")
+  costAccountingCircle String?            @map("cost_accounting_circle")
+  jiraId               String?            @map("jira_id")
+  jiraLink             String?            @map("jira_link")
+  releaseStatus        EpicReleaseStatus  @default(backlog) @map("release_status")
+  startDate            DateTime?  @map("start_date") @db.Date
+  endDate              DateTime?  @map("end_date") @db.Date
+  budget               Decimal?   @db.Decimal
+  storyPoints          Int?       @map("story_points")
+  isActive             Boolean    @default(true) @map("is_active")
+  createdDate          DateTime   @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate          DateTime   @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program              Program        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project              Project?       @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  costCenter           CostCenter     @relation(fields: [costCenterId], references: [id], onDelete: Cascade)
+  owner                Mitarbeiter?   @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+  costPlans            CostPlan[]
+  actualCostsSnapshots EpicActualCostsSnapshot[]
+
+  @@index([programId], name: "idx_epics_program_id")
+  @@index([projectId], name: "idx_epics_project_id")
+  @@index([costCenterId], name: "idx_epics_cost_center_id")
+  @@index([ownerId], name: "idx_epics_owner_id")
+  @@index([isActive], name: "idx_epics_is_active")
+  @@map("epics")
+}
+
+model ProgramIncrement {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String
+  programId   String   @map("program_id") @db.Uuid
+  startDate   DateTime @map("start_date") @db.Date
+  endDate     DateTime @map("end_date") @db.Date
+  isActive    Boolean  @default(true) @map("is_active")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program       Program        @relation(fields: [programId], references: [id], onDelete: Cascade)
+  sprints       Sprint[]
+  resourcePlans ResourcePlan[]
+  basisplanungen Basisplanung[]
+
+  @@index([programId], name: "idx_program_increments_program_id")
+  @@index([startDate], name: "idx_program_increments_start_date")
+  @@map("program_increments")
+}
+
+model Sprint {
+  id                 String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  programIncrementId String           @map("program_increment_id") @db.Uuid
+  startDate          DateTime         @map("start_date") @db.Date
+  endDate            DateTime         @map("end_date") @db.Date
+  isActive           Boolean          @default(true) @map("is_active")
+  createdDate        DateTime         @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate        DateTime         @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  programIncrement ProgramIncrement @relation(fields: [programIncrementId], references: [id], onDelete: Cascade)
+  resourcePlans    ResourcePlan[]
+
+  @@index([programIncrementId], name: "idx_sprints_program_increment_id")
+  @@index([startDate], name: "idx_sprints_start_date")
+  @@map("sprints")
+}
+
+// ============================================================================
+// Resource Planning Tables
+// ============================================================================
+
+model ResourcePlan {
+  id                    String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId             String            @map("program_id") @db.Uuid
+  projectId             String?           @map("project_id") @db.Uuid
+  teamId                String            @map("team_id") @db.Uuid
+  roleId                String?           @map("role_id") @db.Uuid
+  costRateId            String            @map("cost_rate_id") @db.Uuid
+  utilizationPercentage Float?            @default(100) @map("utilization_percentage")
+  planningLevel         String            @default("rough") @map("planning_level") // 'rough', 'detailed'
+  fteType               String?           @map("fte_type") // 'intern', 'extern'
+  mitarbeiterId         String?           @map("mitarbeiter_id") @db.Uuid
+  costCenter            String?           @map("cost_center")
+  planningDate          DateTime?         @map("planning_date") @db.Date
+  sprintId              String?           @map("sprint_id") @db.Uuid
+  piId                  String?           @map("pi_id") @db.Uuid
+  calculatedCosts       Decimal?          @map("calculated_costs") @db.Decimal
+  baselineId            String?           @map("baseline_id") @db.Uuid
+  isActive              Boolean           @default(true) @map("is_active")
+  createdDate           DateTime          @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate           DateTime          @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program               Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project               Project?          @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  team                  Team              @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  role                  Role?             @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  costRate              CostRate          @relation(fields: [costRateId], references: [id], onDelete: Cascade)
+  mitarbeiter           Mitarbeiter?      @relation(fields: [mitarbeiterId], references: [id], onDelete: SetNull)
+  sprint                Sprint?           @relation(fields: [sprintId], references: [id], onDelete: SetNull)
+  programIncrement      ProgramIncrement? @relation(fields: [piId], references: [id], onDelete: SetNull)
+  baseline              Baseline?         @relation(fields: [baselineId], references: [id], onDelete: SetNull)
+
+  @@index([programId], name: "idx_resource_plans_program_id")
+  @@index([projectId], name: "idx_resource_plans_project_id")
+  @@index([teamId], name: "idx_resource_plans_team_id")
+  @@index([fteType], name: "idx_resource_plans_fte_type")
+  @@index([mitarbeiterId], name: "idx_resource_plans_mitarbeiter_id")
+  @@index([costCenter], name: "idx_resource_plans_cost_center")
+  @@index([planningDate], name: "idx_resource_plans_planning_date")
+  @@index([sprintId], name: "idx_resource_plans_sprint_id")
+  @@index([piId], name: "idx_resource_plans_pi_id")
+  @@index([baselineId], name: "idx_resource_plans_baseline_id")
+  @@index([isActive], name: "idx_resource_plans_is_active")
+  @@map("resource_plans")
+}
+
+model Absence {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  userName           String    @map("user_name")
+  startDate          DateTime  @map("start_date") @db.Date
+  endDate            DateTime  @map("end_date") @db.Date
+  absencePercentage  Int?      @default(100) @map("absence_percentage")
+  absenceType        String    @default("Urlaub") @map("absence_type") // 'Urlaub', 'Krankheit', 'Fortbildung', 'Sonstiges'
+  description        String?
+  status             String    @default("Eingereicht") // 'Eingereicht', 'Genehmigt', 'Abgelehnt'
+  approvedBy         String?   @map("approved_by")
+  approvedDate       DateTime? @map("approved_date") @db.Timestamptz(6)
+  createdDate        DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate        DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@index([userId], name: "idx_absences_user_id")
+  @@index([startDate], name: "idx_absences_start_date")
+  @@index([status], name: "idx_absences_status")
+  @@map("absences")
+}
+
+model StandardCalendarEntry {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  startDate   DateTime @map("start_date") @db.Date
+  endDate     DateTime @map("end_date") @db.Date
+  // 'Feiertag' or 'Abwesenheit'
+  entryType   String   @map("entry_type")
+  description String?
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@index([startDate], name: "idx_standard_calendar_start_date")
+  @@index([entryType], name: "idx_standard_calendar_entry_type")
+  @@map("standard_calendar_entries")
+}
+
+model Mitarbeiter {
+  id                    String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  personalNumber        String         @unique @map("personal_number")
+  lastName              String         @map("last_name")
+  firstName             String         @map("first_name")
+  email                 String?
+  anstellung            FteType?
+  supplier              String?
+  departement           String?        @default("EFD")
+  verwaltungseinheit    String?        @default("BIT") @map("verwaltungseinheit")
+  costCenters           Json?          @map("cost_centers") // JSONB: {"2024": "cost_center_id", "2025": "cost_center_id"}
+  isActive              Boolean        @default(true) @map("is_active")
+  createdDate           DateTime       @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate           DateTime       @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  resourcePlans  ResourcePlan[]
+  ownedCostCenters CostCenter[]
+  ownedEpics     Epic[]
+
+  @@index([personalNumber], name: "idx_mitarbeiter_personal_number")
+  @@index([isActive], name: "idx_mitarbeiter_is_active")
+  @@index([departement], name: "idx_mitarbeiter_departement")
+  @@index([verwaltungseinheit], name: "idx_mitarbeiter_verwaltungseinheit")
+  @@map("mitarbeiter")
+}
+
+// ============================================================================
+// Planning & Tracking Tables
+// ============================================================================
+
+model ActualHour {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId       String?   @map("program_id") @db.Uuid
+  projectId       String?   @map("project_id") @db.Uuid
+  bookingDate     DateTime  @map("booking_date") @db.Date
+  employeeName    String?   @map("employee_name")
+  personnelNumber String?   @map("personnel_number")
+  pspElement      String?   @map("psp_element")
+  epicName        String?   @map("epic_name")
+  serviceType     String?   @map("service_type")
+  serviceTypeCode String?   @map("service_type_code")
+  roleName        String?   @map("role_name")
+  fteType         String?   @map("fte_type")
+  senderCostCenter String?  @map("sender_cost_center")
+  accountingText  String?   @map("accounting_text")
+  shortText       String?   @map("short_text")
+  longText        String?   @map("long_text")
+  hours           Decimal?  @db.Decimal
+  calculatedCosts Decimal?  @map("calculated_costs") @db.Decimal
+  hasErrors       Boolean?  @default(false) @map("has_errors")
+  status          String?   @map("status")
+  importDate      DateTime? @map("import_date") @db.Timestamptz(6)
+  isActive        Boolean   @default(true) @map("is_active")
+  createdDate     DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate     DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program         Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project         Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([programId], name: "idx_actual_hours_program_id")
+  @@index([projectId], name: "idx_actual_hours_project_id")
+  @@index([bookingDate], name: "idx_actual_hours_booking_date")
+  @@index([employeeName], name: "idx_actual_hours_employee_name")
+  @@index([personnelNumber], name: "idx_actual_hours_personnel_number")
+  @@index([hasErrors], name: "idx_actual_hours_has_errors")
+  @@map("actual_hours")
+}
+
+enum BaselineType {
+  projekt
+  pi
+}
+
+model Baseline {
+  id            String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId     String?        @map("program_id") @db.Uuid
+  projectId     String?        @map("project_id") @db.Uuid
+  name          String
+  description   String?
+  baselineDate  DateTime       @map("baseline_date") @db.Date
+  snapshotData  Json?          @map("snapshot_data") // JSONB
+  isActive      Boolean        @default(true) @map("is_active")
+
+  createdDate   DateTime       @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate   DateTime       @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program                    Program?          @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project                    Project?          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  budgets                    Budget[]
+  costPlans                  CostPlan[]
+  resourcePlans              ResourcePlan[]
+  projectsWithActiveBaseline Project[]         @relation("ProjectActiveBaseline")
+
+  @@index([programId], name: "idx_baselines_program_id")
+  @@index([projectId], name: "idx_baselines_project_id")
+  @@index([baselineDate], name: "idx_baselines_baseline_date")
+  @@map("baselines")
+}
+
+// Basisplanung: a fully independent table owned by the migration role (it is
+// created by our migration, so there is no foreign-ownership problem like with
+// the legacy "baselines" table). It stores read-only forecast snapshots derived
+// from the other planning pages.
+model Basisplanung {
+  id              String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId       String        @map("program_id") @db.Uuid
+  projectId       String        @map("project_id") @db.Uuid
+  name            String
+  description     String?
+  baselineType    BaselineType  @default(projekt) @map("baseline_type")
+  number          Int
+  piId            String?       @map("pi_id") @db.Uuid
+  baselineDate    DateTime      @map("baseline_date") @db.Date
+  startDate       DateTime?     @map("start_date") @db.Date
+  endDate         DateTime?     @map("end_date") @db.Date
+  stichtag        DateTime?     @map("stichtag") @db.Date
+  personalCosts   Decimal?      @map("personal_costs") @db.Decimal
+  sachmittelCosts Decimal?      @map("sachmittel_costs") @db.Decimal
+  totalCosts      Decimal?      @map("total_costs") @db.Decimal
+  savedBy         String?       @map("saved_by")
+  isActive        Boolean       @default(false) @map("is_active")
+
+  createdDate     DateTime      @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate     DateTime      @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program          Program          @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project          Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  programIncrement ProgramIncrement? @relation(fields: [piId], references: [id], onDelete: SetNull)
+  dataDumpRows     BasisplanungDataDumpRow[]
+
+  @@unique([projectId, number], name: "uq_basisplanungen_project_number")
+  @@index([programId], name: "idx_basisplanungen_program_id")
+  @@index([projectId], name: "idx_basisplanungen_project_id")
+  @@index([piId], name: "idx_basisplanungen_pi_id")
+  @@map("basisplanungen")
+}
+
+// Snapshot rows of the data-dump that were captured when a Basisplanung was
+// created. One row in this table corresponds to one row in the XLSX-Export of
+// the Planung-Tab at the time the Basisplanung was created. The set of rows
+// mirrors exactly what the Steuerung/Berichte → Planung tab would show with
+// the filters applied for that Basisplanung (Programm + Projekt; if a PI is
+// set the rows are additionally restricted to that PI's date window).
+//
+// Deleting a Basisplanung (or its parent Project/Program) cascades to its
+// snapshot rows.
+model BasisplanungDataDumpRow {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  basisplanungId      String   @map("basisplanung_id") @db.Uuid
+
+  // The data-dump columns (mirror DataDumpRow in lib/data-dump-types.ts).
+  // Stored as individual columns so we can filter / aggregate without parsing
+  // a JSON blob.
+  name                String?
+  personalnummer      String?
+  anstellung          String?
+  personaltyp         String?
+  kostentyp           String?
+  kostenart           String?
+  lieferant           String?
+  kostentraeger       String?
+  epic                String?
+  psp                 String?
+  jahr                Int
+  monat               Int
+  tag                 Int
+  planungsversion     String
+  programm            String
+  pi                  String?
+  sprint              String?
+  el_fl               String?
+  projekt             String?
+  projekttyp          String?
+  team                String?
+  rolle               String?
+  einsatzprofil       String?
+  kostenstelle        String?
+  kostenstellenName   String?
+  sachmittelstatus    String?
+  investitionskosten  String?
+  kostensatz          Decimal? @db.Decimal
+  stundenIst          Decimal? @db.Decimal
+  stundenPlan         Decimal? @db.Decimal
+  stundenTotal        Decimal? @db.Decimal
+  kostenIst           Decimal? @db.Decimal
+  kostenPlan          Decimal? @db.Decimal
+  kostenTotal         Decimal? @db.Decimal
+
+  createdDate         DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+
+  // Relations
+  basisplanung        Basisplanung @relation(fields: [basisplanungId], references: [id], onDelete: Cascade)
+
+  @@index([basisplanungId], name: "idx_bpdump_basisplanung_id")
+  @@index([basisplanungId, jahr, monat], name: "idx_bpdump_basisplanung_period")
+  @@index([kostentyp], name: "idx_bpdump_kostentyp")
+  @@index([planungsversion], name: "idx_bpdump_planungsversion")
+  @@map("basisplanung_data_dump_rows")
+}
+
+model Budget {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId      String?        @map("program_id") @db.Uuid
+  projectId      String?        @map("project_id") @db.Uuid
+  name           String
+  description    String?
+  amount         Decimal?       @db.Decimal
+  approvedAmount Decimal?       @map("approved_amount") @db.Decimal
+  serviceType    ServiceType?   @map("service_type")
+  periodType     PeriodType?    @map("period_type")
+  status         BudgetStatus?  @default(planned)
+  fiscalYear     Int?      @map("fiscal_year")
+  year           Int?
+  baselineId     String?   @map("baseline_id") @db.Uuid
+  isActive       Boolean   @default(true) @map("is_active")
+  createdDate    DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate    DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program     Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project     Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  baseline    Baseline? @relation(fields: [baselineId], references: [id], onDelete: SetNull)
+
+  @@index([programId], name: "idx_budgets_program_id")
+  @@index([projectId], name: "idx_budgets_project_id")
+  @@index([serviceType], name: "idx_budgets_service_type")
+  @@index([periodType], name: "idx_budgets_period_type")
+  @@index([status], name: "idx_budgets_status")
+  @@index([year], name: "idx_budgets_year")
+  @@index([baselineId], name: "idx_budgets_baseline_id")
+  @@index([isActive], name: "idx_budgets_is_active")
+  @@map("budgets")
+}
+
+model CostPlan {
+  id                String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId         String?               @map("program_id") @db.Uuid
+  projectId         String?               @map("project_id") @db.Uuid
+  epicId            String?               @map("epic_id") @db.Uuid
+  name              String?
+  description       String?
+  costCategory      String?               @map("cost_category")
+  supplier          String?
+  subject           String?
+  comment           String?
+  contractValue     Decimal?              @map("contract_value") @db.Decimal
+  amount            Decimal?              @db.Decimal
+  periodType        CostPlanPeriodType?   @map("period_type")
+  month             Int?
+  year              Int?
+  status            CostPlanStatus?       @default(planned)
+  isInvestmentCost  Boolean               @default(false) @map("is_investment_cost")
+  baselineId        String?   @map("baseline_id") @db.Uuid
+  isActive          Boolean   @default(true) @map("is_active")
+  createdDate       DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate       DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program        Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project        Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  epic           Epic?     @relation(fields: [epicId], references: [id], onDelete: SetNull)
+  baseline       Baseline? @relation(fields: [baselineId], references: [id], onDelete: SetNull)
+
+  @@index([programId], name: "idx_cost_plans_program_id")
+  @@index([projectId], name: "idx_cost_plans_project_id")
+  @@index([epicId], name: "idx_cost_plans_epic_id")
+  @@index([costCategory], name: "idx_cost_plans_cost_category")
+  @@index([year], name: "idx_cost_plans_year")
+  @@index([month], name: "idx_cost_plans_month")
+  @@index([status], name: "idx_cost_plans_status")
+  @@index([baselineId], name: "idx_cost_plans_baseline_id")
+  @@index([isActive], name: "idx_cost_plans_is_active")
+  @@map("cost_plans")
+}
+
+model Supplier {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@index([name], name: "idx_suppliers_name")
+  @@index([isActive], name: "idx_suppliers_is_active")
+  @@map("suppliers")
+}
+
+model CreditPlan {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId     String?   @map("program_id") @db.Uuid
+  projectId     String?   @map("project_id") @db.Uuid
+  name          String
+  description   String?
+  plannedAmount Decimal?  @map("planned_amount") @db.Decimal
+  plannedDate   DateTime? @map("planned_date") @db.Date
+  isActive      Boolean   @default(true) @map("is_active")
+  createdDate   DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate   DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program       Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project       Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([programId], name: "idx_credit_plans_program_id")
+  @@index([projectId], name: "idx_credit_plans_project_id")
+  @@index([plannedDate], name: "idx_credit_plans_planned_date")
+  @@map("credit_plans")
+}
+
+// ============================================================================
+// Mapping & Support Tables
+// ============================================================================
+
+model ServiceTypeMapping {
+  id                    String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId             String?              @map("program_id") @db.Uuid
+  serviceType           String               @map("service_type")
+  roleId                String?              @map("role_id") @db.Uuid
+  roleName              String?              @map("role_name")
+  description           String?
+  standardCostProfileId String?              @map("standard_cost_profile_id") @db.Uuid
+  fteType               String?              @map("fte_type")
+  isActive              Boolean              @default(true) @map("is_active")
+  createdDate           DateTime             @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate           DateTime             @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program               Program?             @relation(fields: [programId], references: [id], onDelete: Cascade)
+  role                  Role?                @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  standardCostProfile   StandardCostProfile? @relation(fields: [standardCostProfileId], references: [id], onDelete: SetNull)
+
+  @@index([programId], name: "idx_service_type_mappings_program_id")
+  @@index([roleId], name: "idx_service_type_mappings_role_id")
+  @@index([serviceType], name: "idx_service_type_mappings_service_type")
+  @@index([standardCostProfileId], name: "idx_service_type_mappings_standard_cost_profile_id")
+  @@map("service_type_mappings")
+}
+
+model ImportError {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId    String?   @map("program_id") @db.Uuid
+  importDate   DateTime  @map("import_date") @db.Timestamptz(6)
+  errorType    String?   @map("error_type")
+  errorMessage String?   @map("error_message")
+  rowData      Json?     @map("row_data") // JSONB
+  isResolved   Boolean?  @default(false) @map("is_resolved")
+  isActive     Boolean   @default(true) @map("is_active")
+  createdDate  DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate  DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  program      Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId], name: "idx_import_errors_program_id")
+  @@index([importDate], name: "idx_import_errors_import_date")
+  @@index([isResolved], name: "idx_import_errors_is_resolved")
+  @@map("import_errors")
+}
+
+// ============================================================================
+// Junction Tables
+// ============================================================================
+
+model TeamRoleAssignment {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  teamId      String   @map("team_id") @db.Uuid
+  roleId      String   @map("role_id") @db.Uuid
+  programId   String   @map("program_id") @db.Uuid
+  isActive    Boolean  @default(true) @map("is_active")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  role        Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, roleId])
+  @@index([programId], name: "idx_team_role_assignments_program_id")
+  @@map("team_role_assignments")
+}
+
+model TeamCostRateAssignment {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  teamId      String   @map("team_id") @db.Uuid
+  costRateId  String   @map("cost_rate_id") @db.Uuid
+  programId   String?  @map("program_id") @db.Uuid
+  isActive    Boolean  @default(true) @map("is_active")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  costRate    CostRate @relation(fields: [costRateId], references: [id], onDelete: Cascade)
+  program     Program? @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, costRateId])
+  @@index([programId], name: "idx_team_cost_rate_assignments_program_id")
+  @@map("team_cost_rate_assignments")
+}
+
+// ============================================================================
+// Budget Change History Tables
+// ============================================================================
+
+model BudgetChangeHistory {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entityType      String   @map("entity_type") // 'cost_center' or 'epic'
+  entityId        String   @map("entity_id") @db.Uuid
+  entityName      String   @map("entity_name")
+  budget          Decimal? @db.Decimal
+  startDate       DateTime? @map("start_date") @db.Date
+  endDate         DateTime? @map("end_date") @db.Date
+  remark          String   // The justification/reason for the change
+  changedBy       String   @map("changed_by") // User who made the change
+  changedDate     DateTime @default(now()) @map("changed_date") @db.Timestamptz(6)
+  
+  @@index([entityType, entityId], name: "idx_budget_change_history_entity")
+  @@index([changedDate], name: "idx_budget_change_history_date")
+  @@map("budget_change_history")
+}
+
+// ============================================================================
+// User & Permission Tables
+// ============================================================================
+
+model User {
+  id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String?          @unique
+  keycloakSub         String?          @unique @map("keycloak_sub")
+  fullName            String?          @map("full_name")
+  role                String?          @default("user")
+  appRole             String?          @map("app_role")
+  assignedProgramId   String?          @map("assigned_program_id") @db.Uuid
+  defaultProgramId    String?          @map("default_program_id") @db.Uuid
+  isActive            Boolean          @default(true) @map("is_active")
+  createdDate         DateTime         @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate         DateTime         @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  userPermissions     UserPermission[] @relation("UserPermissions")
+  grantedPermissions  UserPermission[] @relation("GrantedPermissions")
+
+  @@index([isActive], name: "idx_users_is_active")
+  @@map("users")
+}
+
+model UserPermission {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  programId     String?   @map("program_id") @db.Uuid
+  projectId     String?   @map("project_id") @db.Uuid
+  role          String    // 'program_owner', 'project_owner', 'resource_planner', 'viewer'
+  grantedBy     String?   @map("granted_by") @db.Uuid
+  grantedDate   DateTime? @default(now()) @map("granted_date") @db.Timestamptz(6)
+  isActive      Boolean   @default(true) @map("is_active")
+  createdDate   DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate   DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  // Relations
+  user          User      @relation("UserPermissions", fields: [userId], references: [id], onDelete: Cascade)
+  grantedByUser User?     @relation("GrantedPermissions", fields: [grantedBy], references: [id], onDelete: SetNull)
+  program       Program?  @relation(fields: [programId], references: [id], onDelete: Cascade)
+  project       Project?  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([userId], name: "idx_user_permissions_user_id")
+  @@index([programId], name: "idx_user_permissions_program_id")
+  @@index([projectId], name: "idx_user_permissions_project_id")
+  @@index([isActive], name: "idx_user_permissions_is_active")
+  @@map("user_permissions")
+}
+
+// ============================================================================
+// Cron jobs
+// ============================================================================
+//
+// Stores the configuration & last-run status of the three "Daten aktualisieren"
+// jobs (projects, cost centers, epics) that are normally triggered manually
+// from the dashboard. Managed via /administration/devtools.
+//
+// `jobType` is the stable identifier the in-process scheduler dispatches on:
+//   "projects"      -> recalculates all project forecasts + Ist-Cost snapshots
+//   "cost-centers"  -> recalculates Ist-Cost snapshots for cost centers
+//   "epics"         -> recalculates Ist-Cost snapshots for epics
+//
+// `schedule` is a 5-field cron expression in the server's local TZ.
+
+enum CronRunStatus {
+  success
+  error
+  running
+}
+
+enum CronMode {
+  combined
+  individual
+}
+
+model CronSettings {
+  id                String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  // Singleton row — guarded via the `singleton` column.
+  singleton         Boolean        @unique @default(true)
+  mode              CronMode       @default(individual)
+  combinedSchedule  String         @default("0 3 * * *") @map("combined_schedule")
+  combinedEnabled   Boolean        @default(false) @map("combined_enabled")
+  combinedLastRunAt        DateTime?      @map("combined_last_run_at") @db.Timestamptz(6)
+  combinedLastRunStatus    CronRunStatus? @map("combined_last_run_status")
+  combinedLastRunMessage   String?        @map("combined_last_run_message")
+  combinedLastRunDurationMs Int?          @map("combined_last_run_duration_ms")
+  combinedNextRunAt        DateTime?      @map("combined_next_run_at") @db.Timestamptz(6)
+  createdDate       DateTime       @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate       DateTime       @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@map("cron_settings")
+}
+
+model CronJob {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  jobType          String         @unique @map("job_type")
+  enabled          Boolean        @default(false)
+  schedule         String         @default("0 3 * * *")
+  lastRunAt        DateTime?      @map("last_run_at") @db.Timestamptz(6)
+  lastRunStatus    CronRunStatus? @map("last_run_status")
+  lastRunMessage   String?        @map("last_run_message")
+  lastRunDurationMs Int?          @map("last_run_duration_ms")
+  nextRunAt        DateTime?      @map("next_run_at") @db.Timestamptz(6)
+  createdDate      DateTime       @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate      DateTime       @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@map("cron_jobs")
+}
+
+model AbsenceSettings {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  // Singleton row — guarded via the `singleton` column.
+  singleton   Boolean   @unique @default(true)
+  // Cutoff day ("Grenztag"): in "Meine Abwesenheiten" absences may only be
+  // booked up to and including this date. Null means no limit.
+  cutoffDate  DateTime? @map("cutoff_date") @db.Date
+  createdDate DateTime  @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime  @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@map("absence_settings")
+}
+
+// Stores the explicit PSP-Element assignment for a Sachmittel row in the
+// Sachmittelplanung (page /planung/sachmittel). A "row" there is a logical
+// grouping of cost_plans records keyed by
+// project_id / cost_category / epic_id / supplier / subject. When the assigned
+// epic exposes more than one PSP element, the user must pick exactly one; that
+// choice is persisted here.
+//
+// NOTE: This is an ADDITIVE table. It does not modify any existing table.
+model SachmittelPspAssignment {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  programId   String?  @map("program_id") @db.Uuid
+  // Stable identifier of the Sachmittel row this assignment belongs to.
+  // Format: `${project_id}-${cost_category}-${epic_id||'none'}-${supplier||'none'}-${subject||'none'}`
+  rowKey      String   @unique @map("row_key")
+  // The selected PSP element (a plain string, matching Epic.pspElements entries).
+  pspElement  String   @map("psp_element")
+  createdDate DateTime @default(now()) @map("created_date") @db.Timestamptz(6)
+  updatedDate DateTime @default(now()) @updatedAt @map("updated_date") @db.Timestamptz(6)
+
+  @@index([programId], name: "idx_sachmittel_psp_assignments_program_id")
+  @@map("sachmittel_psp_assignments")
+}
