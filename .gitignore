@@ -1,1 +1,20 @@
 node_modules/
+
+# regenerated / cache trees (any depth)
+.cache/
+.next/
+.turbo/
+generated/
+
+# build output (workspace root only — nested copies are real source)
+/build/
+/coverage/
+/dist/
+/out/
+/target/
+
+# junk files (any depth)
+.DS_Store
+Thumbs.db
+__MACOSX
+*.log
