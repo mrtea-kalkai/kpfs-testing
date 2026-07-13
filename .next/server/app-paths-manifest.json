@@ -1,9 +1,0 @@
-{
-  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
-  "/steuerung/dashboard/page": "app/steuerung/dashboard/page.js",
-  "/api/user/me/route": "app/api/user/me/route.js",
-  "/icon.png/route": "app/icon.png/route.js",
-  "/api/cron/jobs/route": "app/api/cron/jobs/route.js",
-  "/api/steuerung/dashboard/route": "app/api/steuerung/dashboard/route.js",
-  "/administration/devtools/page": "app/administration/devtools/page.js"
-}
